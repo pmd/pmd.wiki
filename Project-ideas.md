@@ -1,0 +1,74 @@
+This document provides brief descriptions of candidate projects for undergrad students through programs such as Google Summer of Code, or ITBA's final project.
+
+The objective is to define clearly the objective, identified tasks to perform, and expected output.
+
+
+**Please note:** This page is work-in-progress
+
+
+# Full Antlr Support
+PMD currently supports languages with grammars built on JavaCC, by providing base AST node classes, and bridging the XPath capabilities of Saxon to the AST.
+
+The purpose of this project is to provide equivalent support for grammars built with Antlr 4. We expect developers to be able to write rules either as AST visitors or XPath expressions with minimum differences to what they currently do for JavaCC. This would allow to fully support languages that are currently only supported for CPD.
+
+Finally, writing a few rules for an Antlr based language under PMD (such as Swift) as proof of concept.
+
+# Metrics
+
+PMD currently has a code size ruleset, and a couple extra rules such as GodClassRule that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
+
+The goal would be to provide metrics framework directly into the core to gather metrics on compilation units that can be freely accessible by rules. Extra metrics and rules may be added.
+
+The metric gathering should probably work like DFA and type resolution, on a first stage before rules are applied, and only if any active rules needs it.
+
+The metrics are from the book "Object-Oriented Metrics in Practice" (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the GodClassRule should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
+
+# Data Flow Analysis
+
+TODO
+ - I bet, we can find something in this
+area. And if only we first improve the tools to visualize and develop
+rules based on DFA.
+
+# Low hanging fruits
+
+TODO
+maybe we find some (old) bugs…
+
+# Auto fixable issues
+
+PMD is currently able to transverse de AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
+
+The goal of this project is to model fixes for violations, in such way that rules may not only detect violations, but could optionally provide fixes for them.
+
+It would also be needed to implement fixes on a number of existing rules. We could take such fixes from some of the current plugins to bind PMD into some IDEs that already provide them on their own.
+
+These fixes could be exposed on a number of ways:
+
+1.  Through an API, so that IDE integrations can use them.
+2.  Through reports, so that tools such as Arcanist can use them.
+3.  Directly applied onto the files, when PMD is run with a proper flag.
+
+# Complete type resolution
+
+For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
+
+The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
+
+Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
+
+# Clean Code Ruleset
+
+Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
+TODO needs more detail…
+
+# Easy installation packages
+
+There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD including all dependencies.
+
+For many different operating systems, there are many packages. The goal would be, to produce an easier to install package, like a Debian .deb-archive, a Windows install executable, or provide recipies for [Chocolatey](https://chocolatey.org/), [Homebrew](http://brew.sh/), ...
+
+Related bug tickets:
+*   [#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)
+*   [#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)
+*   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
