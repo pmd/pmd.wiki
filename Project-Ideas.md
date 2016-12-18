@@ -13,7 +13,7 @@ PMD currently supports languages with grammars built on JavaCC, by providing bas
 
 The purpose of this project is to provide equivalent support for grammars built with Antlr 4. We expect developers to be able to write rules either as AST visitors or XPath expressions with minimum differences to what they currently do for JavaCC. This would allow to fully support languages that are currently only supported for CPD.
 
-Finally, writing a few rules for an Antlr based language under PMD (such as Swift) as proof of concept.
+Finally, writing a few rules for an Antlr based language under PMD as proof of concept.
 
 **Expected outcomes:** PMD supports one additional language using an Antlr based grammar with a few rules as proof of concept.
 
@@ -22,7 +22,7 @@ Finally, writing a few rules for an Antlr based language under PMD (such as Swif
 
 # Metrics
 
-PMD currently has a code size ruleset, and a couple extra rules such as GodClassRule that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
+PMD currently has a code size ruleset for Java, and a couple extra rules such as GodClassRule that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
 
 The goal would be to provide metrics framework directly into the core to gather metrics on compilation units that can be freely accessible by rules. Extra metrics and rules may be added.
 
