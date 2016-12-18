@@ -15,6 +15,11 @@ The purpose of this project is to provide equivalent support for grammars built 
 
 Finally, writing a few rules for an Antlr based language under PMD (such as Swift) as proof of concept.
 
+**Expected outcomes:** PMD supports one additional language using an Antlr based grammar with a few rules as proof of concept.
+
+**Skills required/preferred:** Java, Understanding compiler construction
+
+
 # Metrics
 
 PMD currently has a code size ruleset, and a couple extra rules such as GodClassRule that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
@@ -25,12 +30,18 @@ The metric gathering should probably work like DFA and type resolution, on a fir
 
 The metrics are from the book "Object-Oriented Metrics in Practice" (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the GodClassRule should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
 
+**Expected outcomes:** 
+
+**Skill required/preferred:**
+
+
 # Data Flow Analysis
 
 TODO
- - I bet, we can find something in this
-area. And if only we first improve the tools to visualize and develop
-rules based on DFA.
+Ideas:
+*   Improve tools to visualize and develop rules based on DFA
+*   Bug fixing, e.g. [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
+
 
 # Low hanging fruits
 
@@ -39,7 +50,7 @@ maybe we find some (old) bugs…
 
 # Auto fixable issues
 
-PMD is currently able to transverse de AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
+PMD is currently able to traverse the AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
 
 The goal of this project is to model fixes for violations, in such way that rules may not only detect violations, but could optionally provide fixes for them.
 
@@ -51,6 +62,11 @@ These fixes could be exposed on a number of ways:
 2.  Through reports, so that tools such as Arcanist can use them.
 3.  Directly applied onto the files, when PMD is run with a proper flag.
 
+**Expected outcome:**
+
+**Skill required/preferred:**
+
+
 # Complete type resolution
 
 For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
@@ -59,10 +75,15 @@ The goal of this project is to fully implement Type Resolution for all node with
 
 Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
 
+**Expected outcome:**
+
+**Skill required/preferred:**
+
+
 # Clean Code Ruleset
 
 Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
-TODO needs more detail…
+TODO needs more detail...
 
 # Easy installation packages
 
@@ -74,3 +95,7 @@ Related bug tickets:
 *   [#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)
 *   [#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
+
+**Expected outcome:**
+
+**Skill required/preferred:**
