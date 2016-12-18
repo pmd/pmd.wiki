@@ -30,7 +30,7 @@ The metric gathering should probably work like DFA and type resolution, on a fir
 
 The metrics are from the book "Object-Oriented Metrics in Practice" (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the GodClassRule should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
 
-**Expected outcomes:** 
+**Expected outcomes:** GodClassRule uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
 
 **Skill required/preferred:**
 
@@ -40,13 +40,19 @@ The metrics are from the book "Object-Oriented Metrics in Practice" (Lanza; Mari
 TODO
 Ideas:
 *   Improve tools to visualize and develop rules based on DFA
-*   Bug fixing, e.g. [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
+*   Bug fixing:
+    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
+    *   [#1487 DFA dont search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
+    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
+    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
+    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
+    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
+    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
+    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
+    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
 
 
-# Low hanging fruits
 
-TODO
-maybe we find some (old) bugs…
 
 # Auto fixable issues
 
@@ -75,6 +81,8 @@ The goal of this project is to fully implement Type Resolution for all node with
 
 Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
 
+Ideally, all the features of type resolution, are exposed to XPath based rules as well.
+
 **Expected outcome:**
 
 **Skill required/preferred:**
@@ -98,4 +106,21 @@ Related bug tickets:
 
 **Expected outcome:**
 
-**Skill required/preferred:**
+**Skills required/preferred:**
+
+# Add Support for TypeScript
+
+See <https://sourceforge.net/p/pmd/bugs/1137/>
+
+**Expected outcome:** CPD supports TypeScript and PMD supports TypeScript. A few basic rules have been created.
+
+**Skills required/preferred:**
+
+# Dead Code Detection
+
+Stumbled across [DCD](https://github.com/pmd/pmd/blob/master/pmd-core/src/main/java/net/sourceforge/pmd/dcd/DCD.java) - maybe worth to put forward?
+
+# Low hanging fruits
+
+TODO
+maybe we find some (old) bugs…
