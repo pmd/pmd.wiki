@@ -51,7 +51,9 @@ Ideas:
     *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
     *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
 
+**Expected outcome:**
 
+**Skills required/preferred:**
 
 
 # Auto fixable issues
@@ -93,6 +95,10 @@ Ideally, all the features of type resolution, are exposed to XPath based rules a
 Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
 TODO needs more detail...
 
+**Expected outcome:**
+
+**Skills required/preferred:**
+
 # Easy installation packages
 
 There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD including all dependencies.
@@ -120,7 +126,15 @@ See <https://sourceforge.net/p/pmd/bugs/1137/>
 
 Stumbled across [DCD](https://github.com/pmd/pmd/blob/master/pmd-core/src/main/java/net/sourceforge/pmd/dcd/DCD.java) - maybe worth to put forward?
 
+**Expected outcome:**
+
+**Skills required/preferred:**
+
 # Low hanging fruits
 
 TODO
 maybe we find some (old) bugs…
+
+**Expected outcome:**
+
+**Skills required/preferred:**
