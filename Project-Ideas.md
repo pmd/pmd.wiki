@@ -5,6 +5,8 @@ The objective is to define clearly the objective, identified tasks to perform, a
 
 **Please note:** This page is work-in-progress
 
+Helpful info: [GSoC Mentoring](http://write.flossmanuals.net/gsoc-mentoring/_draft/_v/1.0/about-this-manual/)
+
 
 # Full Antlr Support
 PMD currently supports languages with grammars built on JavaCC, by providing base AST node classes, and bridging the XPath capabilities of Saxon to the AST.
