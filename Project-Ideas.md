@@ -15,22 +15,37 @@ The purpose of this project is to provide equivalent support for grammars built 
 
 Finally, writing a few rules for an Antlr based language under PMD as proof of concept.
 
-**Expected outcomes:** PMD supports one additional language using an Antlr based grammar with a few rules as proof of concept.
+**Expected outcomes:** PMD supports one additional language using an [Antlr based grammar](https://github.com/antlr/grammars-v4) with a few rules as proof of concept. Swift would be a good candidate, but others would work too.
 
 **Skills required/preferred:** Java, Understanding compiler construction
 
 
+# Complete type resolution for Java
+
+For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
+
+The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
+
+Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
+
+Ideally, all the features of type resolution, are exposed to XPath based rules as well.
+
+**Expected outcome:** All appropriate nodes of the AST can know their produced types. At least one new rule is produced to shows this working. A proper performance analysis has been performed to consider on-demand type resolution.
+
+**Skill required/preferred:** Java, Understanding compiler construction
+
+
 # Metrics
 
-PMD currently has a code size ruleset for Java, and a couple extra rules such as GodClassRule that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
+PMD currently has a code size ruleset for Java, and a couple extra rules such as `GodClassRule` that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
 
 The goal would be to provide metrics framework directly into the core to gather metrics on compilation units that can be freely accessible by rules. Extra metrics and rules may be added.
 
 The metric gathering should probably work like DFA and type resolution, on a first stage before rules are applied, and only if any active rules needs it.
 
-The metrics are from the book "Object-Oriented Metrics in Practice" (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the GodClassRule should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
+The metrics are from the book *"Object-Oriented Metrics in Practice"* (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the `GodClassRule` should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
 
-**Expected outcomes:** GodClassRule uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
+**Expected outcomes:** `GodClassRule` uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
 
 **Skill required/preferred:**
 
@@ -69,21 +84,6 @@ These fixes could be exposed on a number of ways:
 1.  Through an API, so that IDE integrations can use them.
 2.  Through reports, so that tools such as Arcanist can use them.
 3.  Directly applied onto the files, when PMD is run with a proper flag.
-
-**Expected outcome:**
-
-**Skill required/preferred:**
-
-
-# Complete type resolution
-
-For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
-
-The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
-
-Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
-
-Ideally, all the features of type resolution, are exposed to XPath based rules as well.
 
 **Expected outcome:**
 
