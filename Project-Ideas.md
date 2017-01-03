@@ -35,7 +35,7 @@ Ideally, all the features of type resolution, are exposed to XPath based rules a
 **Skill required/preferred:** Java, Understanding compiler construction
 
 
-# Metrics
+# Metrics Framework
 
 PMD currently has a code size ruleset for Java, and a couple extra rules such as `GodClassRule` that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
 
@@ -47,28 +47,7 @@ The metrics are from the book *"Object-Oriented Metrics in Practice"* (Lanza; Ma
 
 **Expected outcomes:** `GodClassRule` uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
 
-**Skill required/preferred:**
-
-
-# Data Flow Analysis
-
-TODO
-Ideas:
-*   Improve tools to visualize and develop rules based on DFA
-*   Bug fixing:
-    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
-    *   [#1487 DFA dont search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
-    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
-    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
-    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
-    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
-    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
-    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
-    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
-
-**Expected outcome:**
-
-**Skills required/preferred:**
+**Skill required/preferred:** Java
 
 
 # Auto fixable issues
@@ -85,19 +64,10 @@ These fixes could be exposed on a number of ways:
 2.  Through reports, so that tools such as Arcanist can use them.
 3.  Directly applied onto the files, when PMD is run with a proper flag.
 
-**Expected outcome:**
+**Expected outcome:** PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
 
-**Skill required/preferred:**
+**Skill required/preferred:** Java
 
-
-# Clean Code Ruleset
-
-Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
-TODO needs more detail...
-
-**Expected outcome:**
-
-**Skills required/preferred:**
 
 # Easy installation packages
 
@@ -110,9 +80,9 @@ Related bug tickets:
 *   [#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
 
-**Expected outcome:**
+**Expected outcome:** Official packages and formulas are made available. Keeping them up to date and published is stream-lined in our Maven build process.
 
-**Skills required/preferred:**
+**Skills required/preferred:** Shell Scripting, Maven usage
 
 # Add Support for TypeScript
 
@@ -129,6 +99,39 @@ Stumbled across [DCD](https://github.com/pmd/pmd/blob/master/pmd-core/src/main/j
 **Expected outcome:**
 
 **Skills required/preferred:**
+
+
+# Data Flow Analysis
+
+TODO
+Ideas:
+*   Improve tools to visualize and develop rules based on DFA
+*   Bug fixing:
+    *   [#174 SingularField rule incorrectly reported violated with switch in method that both assigns and reads field](https://github.com/pmd/pmd/issues/174)
+    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
+    *   [#1487 DFA don't search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
+    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
+    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
+    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
+    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
+    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
+    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
+    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
+
+**Expected outcome:**
+
+**Skills required/preferred:**
+
+
+# Clean Code Ruleset
+
+Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
+TODO needs more detail...
+
+**Expected outcome:**
+
+**Skills required/preferred:**
+
 
 # Low hanging fruits
 
