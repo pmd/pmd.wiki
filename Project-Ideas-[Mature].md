@@ -2,7 +2,7 @@ This document provides brief descriptions of candidate projects for undergrad st
 
 The objective is to define clearly the objective, identified tasks to perform, and expected output.
 
-**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Inception-Project-Ideas)
+**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
 
 Helpful info: [GSoC Mentoring](http://write.flossmanuals.net/gsoc-mentoring/_draft/_v/1.0/about-this-manual/)
 
