@@ -2,8 +2,7 @@ This document provides brief descriptions of candidate projects for undergrad st
 
 The objective is to define clearly the objective, identified tasks to perform, and expected output.
 
-
-**Please note:** This page is work-in-progress
+**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Inception-Project-Ideas)
 
 Helpful info: [GSoC Mentoring](http://write.flossmanuals.net/gsoc-mentoring/_draft/_v/1.0/about-this-manual/)
 
@@ -92,18 +91,11 @@ See <https://sourceforge.net/p/pmd/bugs/1137/>
 
 **Skills required/preferred:**
 
-# Dead Code Detection
-
-Stumbled across [DCD](https://github.com/pmd/pmd/blob/master/pmd-core/src/main/java/net/sourceforge/pmd/dcd/DCD.java) - maybe worth to put forward?
-
-**Expected outcome:**
-
-**Skills required/preferred:**
-
 
 # Data Flow Analysis
 
-TODO
+The Data Flow Analysis framework needs a revamp. There are a number of existing issues and areas of improvement yet to be explored.
+
 Ideas:
 *   Improve tools to visualize and develop rules based on DFA
 *   Bug fixing:
@@ -118,26 +110,6 @@ Ideas:
     *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
     *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
 
-**Expected outcome:**
+**Expected outcome:** *TBD*
 
-**Skills required/preferred:**
-
-
-# Clean Code Ruleset
-
-Provide a preconfigured ruleset which has rules activated, that encourage clean code style. Identify missing rules.
-TODO needs more detail...
-
-**Expected outcome:**
-
-**Skills required/preferred:**
-
-
-# Low hanging fruits
-
-TODO
-maybe we find some (old) bugs…
-
-**Expected outcome:**
-
-**Skills required/preferred:**
+**Skills required/preferred:** Java
