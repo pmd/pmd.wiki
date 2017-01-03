@@ -83,33 +83,3 @@ Related bug tickets:
 
 **Skills required/preferred:** Shell Scripting, Maven usage
 
-# Add Support for TypeScript
-
-See <https://sourceforge.net/p/pmd/bugs/1137/>
-
-**Expected outcome:** CPD supports TypeScript and PMD supports TypeScript. A few basic rules have been created.
-
-**Skills required/preferred:**
-
-
-# Data Flow Analysis
-
-The Data Flow Analysis framework needs a revamp. There are a number of existing issues and areas of improvement yet to be explored.
-
-Ideas:
-*   Improve tools to visualize and develop rules based on DFA
-*   Bug fixing:
-    *   [#174 SingularField rule incorrectly reported violated with switch in method that both assigns and reads field](https://github.com/pmd/pmd/issues/174)
-    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
-    *   [#1487 DFA don't search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
-    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
-    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
-    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
-    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
-    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
-    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
-    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
-
-**Expected outcome:** *TBD*
-
-**Skills required/preferred:** Java
