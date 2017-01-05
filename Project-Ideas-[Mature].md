@@ -4,7 +4,7 @@ The objective is to define clearly the objective, identified tasks to perform, a
 
 **Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
 
-Helpful info: [GSoC Mentoring](http://write.flossmanuals.net/gsoc-mentoring/_draft/_v/1.0/about-this-manual/)
+Helpful info: [GSoC Mentoring](http://write.flossmanuals.net/gsoc-mentoring/_draft/_v/1.0/about-this-manual/) [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
 
 # Full Antlr Support
