@@ -205,6 +205,7 @@ because it'll require parsing of class files. Lots of work here.
 
 *   testng rules: [#1447 Provide TestNG rules similar to the existing JUnit rules](https://sourceforge.net/p/pmd/bugs/1447/)
 
+*   Fully implemented Rule, but not in any ruleset: [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java). Will need test cases!
 
 ## Further thoughts
 
