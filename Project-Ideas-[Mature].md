@@ -25,6 +25,10 @@ For some time PMD has supported Type Resolution, being able to detect the type a
 
 The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
 
+There are some type resolution specific rules (see typeresolution ruleset). Merge these back into the standard rules. In general, a Rule should use TR when it can, and fall back on non-TR approach otherwise. No need for separate Rules for TR/non-TR.
+
+As type resolution depends on a correctly set auxclasspath option, PMD should verify this. It should either fail fast, stating that auxclasspath is not correctly configured or disabling the rules that depend on TR and issues a big warning.
+
 Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
 
 Ideally, all the features of type resolution, are exposed to XPath based rules as well.
