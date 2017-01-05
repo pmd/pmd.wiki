@@ -321,6 +321,8 @@ a more details "official" recommendation?
 Would be also interesting to compare, which tools have which rules by
 default enabled... (maven, gradle, ...)
 
+What about https://readthedocs.org/ ?
+
 
 ## Performance / Incremental Analysis
 
