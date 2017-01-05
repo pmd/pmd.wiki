@@ -5,6 +5,12 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 
 # Data Flow Analysis
 
+Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
+us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
+(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently in CVS
+in the net.sourceforge.pmd.dfa packages, and we're going through it now figuring out what rules we can write
+that use it.  We should be able to use it to simplify some current rules, as well.
+
 The Data Flow Analysis framework needs a revamp. There are a number of existing issues and areas of improvement yet to be explored.
 
 Ideas:
