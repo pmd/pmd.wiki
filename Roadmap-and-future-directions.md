@@ -1,4 +1,4 @@
-This is taken from [future.md](https://github.com/pmd/pmd/blob/d484469fdf43f72fa4b629e8605a4cc0fb0fdf20/src/site/markdown/overview/future.md), enriched with the [mailing list discussions](https://sourceforge.net/p/pmd/mailman/message/35474532/) and moved to the wiki here, so that it might be updated more often...
+This is taken from [future.md](https://github.com/pmd/pmd/blob/d484469fdf43f72fa4b629e8605a4cc0fb0fdf20/src/site/markdown/overview/future.md), enriched with the [mailing list discussions](https://sourceforge.net/p/pmd/mailman/message/35474532/) and moved to the wiki here, so that it hopefully becomes a living document...
 
 ***
 
@@ -22,7 +22,7 @@ The topics listed here will eventually moved to the Project Ideas pages.
 *Please note that, of course, there is no warranty about when those 'features' will be finished, if they ever are.*
 
 
-Mature description available:
+Mature descriptions available:
 
 *   [Full Antlr support](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#full-antlr-support)
 *   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
@@ -31,9 +31,9 @@ Mature description available:
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
 
 Inception phase:
+
 *   Predicatable release cycle: See below
 *   Single Jar release: See below
-*   [Data Flow Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis)
 *   Better symbol analysis: See below.
 *   Miscellaneous changes: See below.
 *   Rule Ideas: See below.
@@ -46,6 +46,10 @@ Inception phase:
 *   UI Tools: See below
 *   Eclipse Plugin: See below
 *   More Languages: See below
+*   [Data Flow Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis)
+*   [Add Support for TypeScript](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#add-support-for-typescript)
+*   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
+*   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
 
 
 
