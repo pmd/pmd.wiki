@@ -33,19 +33,19 @@ Mature descriptions available:
 Inception phase:
 
 *   Predicatable release cycle: [See below](#predictable-release-cycle)
-*   Single Jar release: See below
-*   Better symbol analysis: See below.
-*   Miscellaneous changes: See below.
-*   Rule Ideas: See below.
-*   Further thoughs: See below.
-*   Code Cleanups: See below.
-*   Better documentation: See below.
-*   Performance / Incremental analysis: See below.
-*   Further modularization: See below
-*   Complete XML based language modules: See below
-*   UI Tools: See below
-*   Eclipse Plugin: See below
-*   More Languages: See below
+*   Single Jar release: [See below](#single-jar-release)
+*   Better symbol analysis: [See below](#better-symbol-analysis)
+*   Miscellaneous changes: [See below](#miscellaneous-changes)
+*   Rule Ideas: [See below](#rule-ideas)
+*   Further thoughs: [See below](#further-thoughts)
+*   Code Cleanups: [See below](#code-cleanups)
+*   Better documentation: [See below](#better-documentation)
+*   Performance / Incremental analysis: [See below](#performance--incremental-analysis)
+*   Further modularization: [See below](#further-modularization)
+*   Complete XML based language modules: [See below](#complete-xml-based-language-modules)
+*   UI Tools: [See below](#ui-tools)
+*   Eclipse Plugin: [See below](#eclipse-plugin)
+*   More Languages: [See below](#more-languages)
 *   [Data Flow Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis)
 *   [Add Support for TypeScript](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#add-support-for-typescript)
 *   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
@@ -337,16 +337,13 @@ Performance is a feature. Fast & accurate reports mean high value for low
 cost. There is great unlocked potential to improve PMD’s performance. In
 particular, at least for Java, there are 2 great areas of improvement:
 
-   1.
-
-   Parser: The lookahead on several rules of the grammar ends up looking
+   1. Parser: The lookahead on several rules of the grammar ends up looking
    for too much before committing to parsing it (I found and fixed a couple of
    these already). Unfortunately, finding these and improving the grammar is
    hard. Requires enabling DEBUG_LOOKAHEAD for JavaCC and reading the
    crappy output it prints to decipher what’s going on.
-   2.
 
-   Type Resolution: Even though on 5.5.2 is significantly faster, it’s
+   2. Type Resolution: Even though on 5.5.2 is significantly faster, it’s
    still the slowest step when analyzing large projects and I believe there is
    still room for improvement. This one so far has proved to be easier, just
    requiring a profiler and some patience.
