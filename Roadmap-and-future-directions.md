@@ -32,7 +32,7 @@ Mature descriptions available:
 
 Inception phase:
 
-*   Predicatable release cycle: See below
+*   Predicatable release cycle: [See below](#predictable-release-cycle)
 *   Single Jar release: See below
 *   Better symbol analysis: See below.
 *   Miscellaneous changes: See below.
