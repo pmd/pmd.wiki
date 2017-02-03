@@ -10,6 +10,12 @@ Helpful info:
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
+#### Table of Contents:
+1. [Full Antlr Support](#full-antlr-support) 
+1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
+1. [Metrics Framework](#metrics-framework) 
+1. [Auto fixable issues](#auto-fixable-issues) 
+1. [Easy installation packages](#easy-installation-packages) 
 
 # Full Antlr Support
 
