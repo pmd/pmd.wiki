@@ -12,19 +12,37 @@ Helpful info:
 
 
 # Full Antlr Support
+
+#### Rationale
+
 PMD currently supports languages with grammars built on JavaCC, by providing base AST node classes, and bridging the XPath capabilities of Saxon to the AST.
 
 The purpose of this project is to provide equivalent support for grammars built with Antlr 4. We expect developers to be able to write rules either as AST visitors or XPath expressions with minimum differences to what they currently do for JavaCC. This would allow to fully support languages that are currently only supported for CPD.
 
-Finally, writing a few rules for an Antlr based language under PMD as proof of concept.
+#### Expected deliverables
 
-**Expected outcomes:** PMD supports one additional language using an [Antlr based grammar](https://github.com/antlr/grammars-v4) with a few rules as proof of concept. Swift would be a good candidate, but others would work too.
+PMD supports one additional language using an [Antlr based grammar](https://github.com/antlr/grammars-v4) with a few rules as proof of concept.
 
-**Skills required/preferred:** Java, Understanding compiler construction
+At least 1 rule is written using an XPath expression, and at least 1 rule is written as an AST visitor in Java.
 
+Swift would be a good candidate, but others would work too.
+
+#### Desirable skills
+
+Java, Understanding compiler construction
+
+#### What the student will learn
+
+Better understanding of AST construction. Deep knowledge of XPath. Getting to understand the building blocks for development languages and their caveats.
+
+#### Proposed mentors
+
+[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+[Andreas Dangel](https://github.com/adangel)
 
 # Complete type resolution for Java
 
+#### Rationale
 For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
 
 The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
