@@ -43,6 +43,7 @@ Better understanding of AST construction. Deep knowledge of XPath. Getting to un
 # Complete type resolution for Java
 
 #### Rationale
+
 For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
 
 The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
@@ -55,12 +56,26 @@ Additionally, it would be interesting to explore changes to how type resolution 
 
 Ideally, all the features of type resolution, are exposed to XPath based rules as well.
 
-**Expected outcome:** All appropriate nodes of the AST can know their produced types. At least one new rule is produced to shows this working. A proper performance analysis has been performed to consider on-demand type resolution.
+#### Expected outcome
 
-**Skill required/preferred:** Java, Understanding compiler construction
+All appropriate nodes of the AST can know their produced types. At least one new rule is produced to shows this working. A proper performance analysis has been performed to consider on-demand type resolution.
 
+#### Desirable skills
+
+Java, Understanding compiler construction
+
+#### What the student will learn
+
+Detailed knowledge of Java's type system and resolution rules. Dealing with the Java Language Specification. Profiling ad performance tuning in Java.
+
+#### Proposed mentors
+
+[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+[Andreas Dangel](https://github.com/adangel)
 
 # Metrics Framework
+
+#### Rationale
 
 PMD currently has a code size ruleset for Java, and a couple extra rules such as `GodClassRule` that detect violations based on metrics. However, this is implemented by the rules themselves in isolation.
 
@@ -70,12 +85,25 @@ The metric gathering should probably work like DFA and type resolution, on a fir
 
 The metrics are from the book *"Object-Oriented Metrics in Practice"* (Lanza; Marinescu). There are in total 24 different metrics. As a proof of concept the `GodClassRule` should be refactored to use the new metrics framework and one more rule should be implemented, e.g. to detect Feature Envy methods.
 
-**Expected outcomes:** `GodClassRule` uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
+#### Expected outcomes
 
-**Skill required/preferred:** Java
+`GodClassRule` uses the new metrics framework; other rules, that benefit from the framework, have been identified. The metrics framework is documented.
 
+#### Desirable skills
+
+Java
+
+#### What the student will learn
+
+Better understanding of code metrics available and their use.
+
+#### Proposed mentors
+
+[Andreas Dangel](https://github.com/adangel)
 
 # Auto fixable issues
+
+#### Rationale
 
 PMD is currently able to traverse the AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
 
@@ -89,12 +117,25 @@ These fixes could be exposed on a number of ways:
 2.  Through reports, so that tools such as Arcanist can use them.
 3.  Directly applied onto the files, when PMD is run with a proper flag.
 
-**Expected outcome:** PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
+#### Expected outcome
 
-**Skill required/preferred:** Java
+PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
 
+#### Desirable skills
+
+Java
+
+#### What the student will learn
+
+Deep understanding of the AST representation of source code.
+
+#### Proposed mentors
+
+[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 
 # Easy installation packages
+
+#### Rationale
 
 There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD including all dependencies.
 
@@ -105,7 +146,15 @@ Related bug tickets:
 *   [#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
 
-**Expected outcome:** Official packages and formulas are made available. Keeping them up to date and published is stream-lined in our Maven build process.
+#### Expected outcome
 
-**Skills required/preferred:** Shell Scripting, Maven usage
+Official packages and formulas are made available. Keeping them up to date and published is stream-lined in our Maven build process.
+
+#### Desirable skills
+
+Shell Scripting, Maven usage
+
+#### What the student will learn
+
+Package management, build automation.
 
