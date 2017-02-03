@@ -39,7 +39,7 @@ Java, Understanding compiler construction
 
 #### What the student will learn
 
-Better understanding of AST construction. Deep knowledge of XPath. Getting to understand the building blocks for development languages and their caveats.
+Better understanding of AST construction. Deep knowledge of XPath. Getting to understand the building blocks for development languages and their caveats. Static code analysis basics.
 
 #### Proposed mentors
 
@@ -133,7 +133,7 @@ Java
 
 #### What the student will learn
 
-Better understanding of code metrics available and their use.
+Better understanding of code metrics available in Object Oriented Programming and their use.
 
 #### Proposed mentors
 
