@@ -11,10 +11,10 @@ Helpful info:
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
 #### Table of Contents:
-1. [Full Antlr Support](#full-antlr-support) 
+1. [Full Antlr Support](#full-antlr-support)
+1. [Auto fixable issues](#auto-fixable-issues)  
 1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
 1. [Metrics Framework](#metrics-framework) 
-1. [Auto fixable issues](#auto-fixable-issues) 
 1. [Easy installation packages](#easy-installation-packages) 
 
 # Full Antlr Support
@@ -45,6 +45,38 @@ Better understanding of AST construction. Deep knowledge of XPath. Getting to un
 
 * [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
+
+# Auto fixable issues
+
+#### Rationale
+
+PMD is currently able to traverse the AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
+
+The goal of this project is to model fixes for violations, in such way that rules may not only detect violations, but could optionally provide fixes for them.
+
+It would also be needed to implement fixes on a number of existing rules. We could take such fixes from some of the current plugins to bind PMD into some IDEs that already provide them on their own.
+
+These fixes could be exposed on a number of ways:
+
+1.  Through an API, so that IDE integrations can use them.
+2.  Through reports, so that tools such as Arcanist can use them.
+3.  Directly applied onto the files, when PMD is run with a proper flag.
+
+#### Expected outcome
+
+PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
+
+#### Desirable skills
+
+Java
+
+#### What the student will learn
+
+Deep understanding of the AST representation of source code.
+
+#### Proposed mentors
+
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 
 # Complete type resolution for Java
 
@@ -106,38 +138,6 @@ Better understanding of code metrics available and their use.
 #### Proposed mentors
 
 * [Andreas Dangel](https://github.com/adangel)
-
-# Auto fixable issues
-
-#### Rationale
-
-PMD is currently able to traverse the AST to detect issues. Upon doing so, it knows which tokens are involved in the violation, along with the file, lines and columns involved.
-
-The goal of this project is to model fixes for violations, in such way that rules may not only detect violations, but could optionally provide fixes for them.
-
-It would also be needed to implement fixes on a number of existing rules. We could take such fixes from some of the current plugins to bind PMD into some IDEs that already provide them on their own.
-
-These fixes could be exposed on a number of ways:
-
-1.  Through an API, so that IDE integrations can use them.
-2.  Through reports, so that tools such as Arcanist can use them.
-3.  Directly applied onto the files, when PMD is run with a proper flag.
-
-#### Expected outcome
-
-PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
-
-#### Desirable skills
-
-Java
-
-#### What the student will learn
-
-Deep understanding of the AST representation of source code.
-
-#### Proposed mentors
-
-* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 
 # Easy installation packages
 
