@@ -37,8 +37,8 @@ Better understanding of AST construction. Deep knowledge of XPath. Getting to un
 
 #### Proposed mentors
 
-[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-[Andreas Dangel](https://github.com/adangel)
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+* [Andreas Dangel](https://github.com/adangel)
 
 # Complete type resolution for Java
 
@@ -70,8 +70,8 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 
 #### Proposed mentors
 
-[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-[Andreas Dangel](https://github.com/adangel)
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+* [Andreas Dangel](https://github.com/adangel)
 
 # Metrics Framework
 
@@ -99,7 +99,7 @@ Better understanding of code metrics available and their use.
 
 #### Proposed mentors
 
-[Andreas Dangel](https://github.com/adangel)
+* [Andreas Dangel](https://github.com/adangel)
 
 # Auto fixable issues
 
@@ -131,7 +131,7 @@ Deep understanding of the AST representation of source code.
 
 #### Proposed mentors
 
-[Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 
 # Easy installation packages
 
@@ -158,3 +158,6 @@ Shell Scripting, Maven usage
 
 Package management, build automation.
 
+#### Proposed mentors
+
+* [Andreas Dangel](https://github.com/adangel)
