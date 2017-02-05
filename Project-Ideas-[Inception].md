@@ -3,7 +3,7 @@ This document provides brief descriptions of candidate projects that are still i
 Once mature, these ideas are promoted to [this document](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
 
 
-# Data Flow Analysis
+# Data Flow Analysis and Control Flow Graph
 
 Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
 us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
@@ -26,6 +26,30 @@ Ideas:
     *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
     *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
     *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
+
+Taking this concept further to provide a **Control Flow Graph (CFG)**:
+
+*   Determine the call graph (by whom is this method called)
+*   Not only within a class, but within the complete analyzed context. E.g., one class calls another class.
+*   This allows to develop more complex guarding rules, e.g.: The required check is performed in a super class.
+    See the rule [ApexCRUDViolation](https://pmd.github.io/pmd-5.5.3/pmd-apex/rules/apex/security.html#ApexCRUDViolation):
+    Before performing a SOQL/SOSL/DML operation, an access check must be done. But this check does not need to be
+    in the same class, but can be in a utility class or super class. Having CFG to verify this, will reduce
+    false positives reported by this rule.
+
+Implementation thoughts:
+
+*   Could be greedy: Before executing any rules, the control flow graph has been fully established. This way,
+    the rules, that opt-in for this feature, would see already the full picture and can make a final decision,
+    whether the rule has been violated or not. Pro: simpler for the rules
+
+*   Late binding approach: The call graph is updated with every file, that is analyzed. Rules would only the the call
+    graph of the already analyzed files and do not necessarily have a complete picture. This means, the rules
+    cannot make a final decision about a violation and need to postpone this. The rules would need to collect
+    potential violation candidates. In another run, when the call graph is complete, the rules would be called
+    again for the final decision for violations.
+
+
 
 **Expected outcome:** *TBD*
 
@@ -66,3 +90,14 @@ maybe we find some (old) bugs…
 **Expected outcome:**
 
 **Skills required/preferred:**
+
+# Multiple languages mixed
+
+Some languages, like JSP, allow embedding a different language, e.g. JavaScript.
+PMD should not only be able to check the "outer" language, but it should check the "inner" language, too.
+So, there is some kind of context switching needed in PMD.
+
+Other examples: PHP, VisualForce, Lightning.
+
+See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
+

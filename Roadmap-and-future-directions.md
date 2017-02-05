@@ -46,10 +46,11 @@ Inception phase:
 *   UI Tools: [See below](#ui-tools)
 *   Eclipse Plugin: [See below](#eclipse-plugin)
 *   More Languages: [See below](#more-languages)
-*   [Data Flow Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis)
+*   [Data Flow Analysis and Control Flow Graph](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph)
 *   [Add Support for TypeScript](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#add-support-for-typescript)
 *   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
 *   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
+*   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
 
 
 
