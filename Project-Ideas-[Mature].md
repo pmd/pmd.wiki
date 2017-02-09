@@ -84,7 +84,7 @@ Deep understanding of the AST representation of source code.
 
 For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
 
-The goal of this project is to fully implement Type Resolution for all node with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
+The goal of this project is to fully implement Type Resolution for all nodes with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
 
 There are some type resolution specific rules (see [typeresolution ruleset](https://pmd.github.io/pmd-5.5.3/pmd-java/rules/index.html#Type_Resolution)). Merge these back into the standard rules. In general, a Rule should use TR when it can, and fall back on non-TR approach otherwise. No need for separate Rules for TR/non-TR.
 
@@ -104,7 +104,7 @@ Java, Understanding compiler construction
 
 #### What the student will learn
 
-Detailed knowledge of Java's type system and resolution rules. Dealing with the Java Language Specification. Profiling ad performance tuning in Java.
+Detailed knowledge of Java's type system and resolution rules. Dealing with the Java Language Specification. Profiling and performance tuning in Java.
 
 #### Proposed mentors
 
