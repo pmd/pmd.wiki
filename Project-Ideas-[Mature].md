@@ -154,7 +154,7 @@ Related bug tickets:
 
 #### Expected outcome
 
-Official packages and formulas are made available, at the very least for Homebrew, Chocolatey and Debian. Keeping them up to date and published is stream-lined in our Maven build process. The deb package is hosted at launchpad for at least debian and ubuntu.
+Official packages and formulas are made available, at the very least for Homebrew, Chocolatey and Debian-based Linux. Keeping them up to date and published is stream-lined in our Maven build process. The deb package is hosted at launchpad for at least debian and ubuntu.
 
 #### Desirable skills
 
