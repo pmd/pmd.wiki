@@ -92,7 +92,7 @@ As type resolution depends on a correctly set auxclasspath option, PMD should ve
 
 Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
 
-Ideally, all the features of type resolution, are exposed to XPath based rules as well.
+Ideally, all the features of type resolution are exposed to XPath based rules as well.
 
 #### Expected outcome
 
