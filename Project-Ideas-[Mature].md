@@ -64,7 +64,7 @@ These fixes could be exposed on a number of ways:
 
 #### Expected outcome
 
-PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented.
+PMD is capable of providing fixes for violations through reports, applied directly into the codebase through a new flag (both through CLI and ant), and though report listeners. At least a couple of existing rules start providing autofixes (they can be imported from existing tools such as [the unofficial Eclipse Plugin](https://acanda.github.io/eclipse-pmd/)). The new flags and APIs are documented. The Eclipse plugin exposes these fixes as quick fixes.
 
 #### Desirable skills
 
