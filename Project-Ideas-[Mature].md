@@ -6,6 +6,7 @@ The objective is to define clearly the objective, identified tasks to perform, a
 
 Helpful info:
 
+![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
