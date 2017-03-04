@@ -40,7 +40,7 @@ Swift would be a good candidate, but others would work too.
 
 #### Desirable skills
 
-Java, Understanding compiler construction
+Intermediate Java, Understanding compiler construction
 
 #### What the student will learn
 
@@ -77,7 +77,7 @@ PMD is capable of providing fixes for violations through reports, applied direct
 
 #### Desirable skills
 
-Java
+Intermediate Java
 
 #### What the student will learn
 
@@ -113,7 +113,7 @@ All appropriate nodes of the AST can know their produced types. At least one new
 
 #### Desirable skills
 
-Java, Understanding compiler construction
+Intermediate Java, Understanding compiler construction
 
 #### What the student will learn
 
@@ -146,7 +146,7 @@ A whole family of rules can be implemented, while reusing metrics computation to
 
 #### Desirable skills
 
-Java
+Intermediate Java
 
 #### What the student will learn
 
@@ -179,7 +179,7 @@ Official packages and formulas are made available, at the very least for Homebre
 
 #### Desirable skills
 
-Shell Scripting, Maven usage
+Basic Shell Scripting, Intermediate Maven usage
 
 #### What the student will learn
 
