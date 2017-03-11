@@ -1,4 +1,6 @@
-This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposal, based on [this project proposal](Project-Ideas-[Mature].md#metrics-framework). 
+# Metrics Framework Project Proposal (GSoC 2017)
+
+This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposal, based on [this project idea](Project-Ideas-[Mature].md#metrics-framework). 
 
 ## Rationale
 
@@ -32,14 +34,21 @@ Possible rules could for example tackle such antipatterns as:
 
 ## Proposed approach
 
+#### AST visitor
 A visitor object will **roam the AST** for the project before rules are applied, and after type resolution has done so itself. The visitor will **gather statistics** about the entities of the project and their relations, in the form of counters. Examples of such counters could include :
 * **For methods:** the number of distinct attributes accessed, the number of distinct methods called, the length in lines of code, the maximum nesting level of control structures...
 * **For classes:** the number of accessor methods, of attributes for each visibility, the number of lines of code, the number of methods, the number of overriden methods...
 
-These statistics can be **later used to compute metrics at the request of a rule**, and provide this rule with the result. The computed results will be provided through a **Façade class**. A priori, this façade class and the statistics holder object are **language independent** and could be implemented directly in `pmd-core`, then extended by language specific implementations.
+#### Interface with rules
+* The rules can request a specific metric to be computed from the statistics gathered at the previous stage. **Computations are thus delayed until request**, to save some overhead.
+* The computed results will be provided through a **Façade class**. A priori, this façade class and the statistics holder object are **language independent** and could be implemented directly in `pmd-core`, then extended by language specific implementations.
+* The framework will provide rules with **semantically named statistical thresholds**. For instance, a rule could implement a condition under the form of `ATFD >= ATFD_HIGH` after a static import of ATFD_HIGH. The values used will be taken from existing literature, and implemented in the language-specific part of the framework.
 
-**Computed results can be memoized** to speed up computation should another rule need the same metric. Moreover, **rules that use this framework will be marked**, so that the expensive AST exploration will only be done in the case at least one rule needs it in the currently used ruleset.
+#### Performance
+* **Computed results can be memoized** to speed up computation should another rule need the same metric. 
+* Moreover, **rules that use this framework will be marked**, so that the expensive AST exploration will only be done in the case at least one rule needs it in the currently used ruleset.
 
-The framework could somewhat rely on the Type Resolution framework to compute metrics such as Depth of Inheritance Tree or Average Number of Derived Classes. It could also use Data Flow Analysis to compute the Cyclomatic Complexity of a method for example.
+#### Dependencies
+The framework could somewhat rely on the **Type Resolution** framework to compute metrics such as Depth of Inheritance Tree or Average Number of Derived Classes. It could also use **Data Flow Analysis** to compute the Cyclomatic Complexity of a method for example.
 
 ## Timeline
