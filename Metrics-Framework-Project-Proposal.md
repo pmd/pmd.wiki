@@ -1,4 +1,4 @@
-This project is based on [this project proposal](Project-Ideas-[Mature].md#metrics-framework). 
+This proposal is Clément Fournier's proposal, based on [this project proposal](Project-Ideas-[Mature].md#metrics-framework). 
 
 ## Rationale
 
