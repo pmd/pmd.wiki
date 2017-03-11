@@ -1,4 +1,4 @@
-This proposal is Clément Fournier's proposal, based on [this project proposal](Project-Ideas-[Mature].md#metrics-framework). 
+This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposal, based on [this project proposal](Project-Ideas-[Mature].md#metrics-framework). 
 
 ## Rationale
 
