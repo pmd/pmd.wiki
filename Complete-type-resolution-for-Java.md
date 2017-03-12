@@ -24,25 +24,4 @@
 
 ####Finish PrimaryExpression, PrimaryPrefix and PrimarySuffix
 
-* **ArrayCreationExpression**
-
-* **Literal** -> Prefix[literal]  
-Parser produces a single PrimaryPrefix, already implemented.
-
-* **ClassLiteral** -> Prefix[classLiteral]  
-Parser produces a single PrimaryPrefix, already implemented.
-	
-* **[this](https://goo.gl/miJ5Up)** -> Prefix["this"]
-    * in the body of a class's instance method, constructor, intializer, initializer of an instance variable: type of the enclosing class
-    * in the body of a default method: type of the enclosing interface
-    * denoteing a receiver parameter: already implemented    
-`class Type {
-    void foo(Type this) { }
-}`
-
-* **( Expression )**  
-* **ClassInstanceCreationExpression**  
-* **FieldAccess**  
-* **ArrayAccess**  
-* **MethodInvocation**  
-* **MethodReference**  
+Code examples can be found here at [this repository](https://github.com/WinterGrascph/PMD-complete-type-resolution). 
