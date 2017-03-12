@@ -11,6 +11,19 @@ Helpful info:
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
+
+**Current Status (2017-03-12) of applications / interested students:**
+
+_Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for GSoC also to at most two students._
+
+
+<table><tr><th>Project</th><th>Student</th><th>Possible Mentors</th></tr>
+<tr><td><a href="#complete-type-resolution-for-java">Complete type resolution for Java</a></td><td>Bendegúz Nagy</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td></tr>
+<tr><td><a href="#metrics-framework">Metrics Framework</a></td><td>Clément Fournier</td><td>Andreas Dangel</td></tr>
+<tr><td><a href="#full-antlr-support">Full Antlr Support</a></td><td>Saurabh Anand</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td></tr>
+</table>
+
+
 #### Table of Contents:
 1. [Full Antlr Support](#full-antlr-support)
 1. [Auto fixable issues](#auto-fixable-issues)  
@@ -50,6 +63,10 @@ Better understanding of AST construction. Deep knowledge of XPath. Getting to un
 
 * [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
+
+#### Possible Student
+
+* Saurabh Anand
 
 # Auto fixable issues
 
@@ -124,6 +141,10 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 * [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
 
+#### Possible Student
+
+* Bendegúz Nagy
+
 # Metrics Framework
 
 #### Rationale
@@ -155,6 +176,11 @@ Better understanding of code metrics available in Object Oriented Programming an
 #### Proposed mentors
 
 * [Andreas Dangel](https://github.com/adangel)
+
+#### Possible Student
+
+* Clément Fournier
+
 
 # Easy installation packages
 
