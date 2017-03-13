@@ -16,11 +16,13 @@ PMD's Java module already includes the `GodClassRule` which uses OO metrics to d
 This project tries to address these problems through the creation of a **dedicated Metrics Framework**.
 
 ## Goals
-
 * Create a **unified and documented framework for the computation of OO metrics** in `pmd-java`;
 * **Abstract the functionality of this framework** as much as possible into `pmd-core` to ease the implementation of similar frameworks for other object-oriented languages;
 * Use that framework to **refactor `GodClassRule`** as a proof of concept;
 * Create at least **one additional rule** that uses the framework, for example to detect Feature Envy.
+
+#### Optional goal
+* Enable the framework to provide rules with **semantically named statistical thresholds**. For instance, a rule could implement a condition under the form of `ATFD >= ATFD_HIGH` after a static import of ATFD_HIGH. The values used will be  implemented in the language-specific part of the framework, and will either be taken from existing literature, or computed relatively to the project being examined.
 
 ## Impact
 
@@ -42,7 +44,6 @@ A visitor object will **roam the AST** for the project before rules are applied,
 #### Interface with rules
 * The rules can request a specific metric to be computed from the statistics gathered at the previous stage. **Computations are thus delayed until request**, to save some overhead.
 * The computed results will be provided through a **Façade class**. A priori, this façade class and the statistics holder object are **language independent** and could be implemented directly in `pmd-core`, then extended by language specific implementations.
-* The framework will provide rules with **semantically named statistical thresholds**. For instance, a rule could implement a condition under the form of `ATFD >= ATFD_HIGH` after a static import of ATFD_HIGH. The values used will be taken from existing literature, and implemented in the language-specific part of the framework.
 
 #### Performance
 * **Computed results can be memoized** to speed up computation should another rule need the same metric. 
