@@ -4,9 +4,7 @@ This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposa
 
 ## Rationale
 
-Object-Oriented (OO) systems can be flawed with many *design mistakes* that are specific to their OO nature (so-called ***antipatterns***, or *code smells*). These design flaws usually are caused by a bad application of the principles of OO programming, and can *hinder the maintainability* of large, actively developed code bases. Thus, the quicker they are detected, the better.
-
-**OO metrics** synthesize characteristics of OO entities (classes, methods) and of their relations, and if combined effectively, can *reveal design antipatterns* to the programmer. Their inherent comparability (they're numbers) means that they can be used to form simple and easily understandable detection rules. 
+**OO metrics** synthesize characteristics of OO entities (classes, methods) and of their relations, and if combined efficiently, can reveal to the programmer *design antipatterns* that are specific to OO-systems. Their inherent comparability (they're numbers) means that they can be used to form simple and easily understandable detection rules. 
 
 PMD's Java module already includes the `GodClassRule` which uses OO metrics to detect God Classes. However, two main problems impede the development of metrics-based antipattern detection strategies in PMD:
 
