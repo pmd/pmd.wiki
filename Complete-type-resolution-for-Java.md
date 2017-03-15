@@ -17,7 +17,7 @@
 * Providing complete type resolution makes way for creating much more complex and useful rules which would not be achievable without it.
 
 ## Proposed mentors
-* [Juan Martin Sotuyo Doderof](https://github.com/jsotuyod)
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
 
 # Proposed approach
