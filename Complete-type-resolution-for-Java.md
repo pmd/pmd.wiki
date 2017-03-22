@@ -26,7 +26,10 @@ Code examples can be found here at [this repository](https://github.com/WinterGr
 
 Note: pmd only has to deal with semantically correct code, thus in many cases shortcuts can be taken with this assumption because the task at hand doesn't require to identify uncompilable ambiguity. For example the search can end after finding the first simple name matching a field.
 
-Most expressions fall into being PrimaryExpressions with PrimaryPrefix and one or more PrimarySuffix child nodes. These include: literals, ClassLiterals, this keyword, TypeName.this keyword, expressions in parentheses, class instance creation, field access, array access, method invocation and method references.
+Shorthands for AST nodes: PrimaryExpression == Primary, PrimaryPrefix == Prefix, PrimarySuffix == Suffix
+
+Most expressions fall into being PrimaryExpressions with PrimaryPrefix and one or more PrimarySuffix child nodes. These include: literals, ClassLiterals, this keyword, TypeName.this keyword, expressions in parentheses, class instance creation, field access, array access, method invocation and method references.  
+[Primary expressions](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.8)
 
 Literals, ClassLiterals and expressions in parentheses are already handled by the current implementation.
 
@@ -41,8 +44,7 @@ Not simple name cases consist of Primary.field, super.field, TypeName.super.fiel
 
 Care: fields may shadow type declarations. -> with qualified names (Q.field) Q has to be determined to be an expression or a type first.  
 Care: I've no idea what capture conversion is.  
-Note: this.field is not special, 'this' delegates to determining a primary expression's type.  
-Note: super.field could just as well be 'not special'.  
+Note: this.field, super.field produce PrimaryExpressions where "this" or "super" is in the Prefix.
 
 [Fields](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-FieldAccess) | 
 [Simple names](https://docs.oracle.com/javase/specs/jls/se8/html/jls-6.html#jls-6.5.6.1) | 
@@ -53,8 +55,36 @@ Note: super.field could just as well be 'not special'.
 [Some code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/FieldAccess.java)  
 
 #### Method invocation
+* MethodName example foo(): Primary[Prefix[foo], Suffix[Arguments(0)]]  
+* MethodName example foo(10): Primary[Prefix[foo], Suffix[Arguments(1)[Expression...]]]
+* TypeName example Wat.foo(): Primary[Prefix[Name[wat.foo]], Sufix[Arg...]]
+* ExpressionName example this.foo(10) (or super): Primary[Prefix[this], Suffix[foo], Suffix[Arg...]]
+* Primary example (wat).foo(10): Primary[Prefix[Expr...], Suffix[foo], Suffix[Arg...]]
+* Type arg example (wat).<Bar>foo(10): Primary[Prefix[Expr...], Suffix[MemberSelector[TypeArg...]], Suffix[Arg...]]
+* TypeName.super example Wat.super.foo(10): Primary[Prefix[Name[Wat]], Suffix[super], Suffix[foo], Suffix[Arg..]]  
 
+From the above short list we can conclude the following:
+* Arguments **always** go into the **last** and **separate** PrimarySuffix
+* The part until 'this' or 'super' goes into the Prefix[Name[..]] node, the this and super into a Suffix node, for example TypeName.super.foo.wat() would be Prefix[Name[TypeName]], Suffix[super], Suffix[foo], Suffix[wat].
+* The above point also illustrates that the parts after this or super go into separate Suffix nodes, if there is no 'this' or 'super', then the whole chain goes into one Prefix[Name[...]] node: wat.bar.foo() produces Prefix[wat.bar.foo].
+* Type arguments if present, group with the method name into a single Suffix[MemberSelector] node, for example: wat.bar.<Int>foo() produces Prefix[Name[wat.bar]], Suffix[MemberSelector(foo)[TypeArgs...]]
+* Primary expressions can only be present at the beginning and have the same effect as 'this' and 'super', meaning that the names following it go into separate Suffix nodes and do not group under a Prefix[Name] node.
 
+Note: there can only be one this or super in an expression with the above forms.  
+   
+Determining the type of a method invocation requires finding the invoked method and determining it's return type. The search begins be identifying the type to be searched T, finding all the applicable methods of T with regards to argument compatibility and accessibility, considering matching with the following phases (in order): strict invocation, loose invocation, variable arity invocation. If on of these produce more than one applicable method, then it the most specific one will have to be determined. Finally the type of the method invocation has to be determined taking into account generics and explicit or implicit type arguments.
+Note: type arguments present difficulty, as when they are present, they introduce capture conversion and they require that their upper bounds be determined which is another set of rules.  
 
+[Method invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-MethodInvocation) | 
+[Finding the right Type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.1) | 
+[After finding the right Type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2) | 
+[Potentially applicable methods](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.1) | 
+[1. Strict invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.2) | 
+[2. Loose invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.3) | 
+[3. Variable arity invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.4) | 
+[Most specific method](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.5) | 
+[Method invocation type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.6) |  
+[Some code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/tree/master/src/main/java/com/bende/examples/methods)  
 
-
+### General approach
+The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java.
