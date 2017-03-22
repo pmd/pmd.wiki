@@ -10,12 +10,14 @@ Helpful info:
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
-
+    * April 3 16:00 UTC: All proposals must be submitted
+    * April 3 - 16: Review all submitted student proposals
+    * April 17, 16:00 UTC: Deadline to submit slot requests
+    * May 4, 2017: Student Projects Announced
 
 **Current Status (2017-03-22) of applications / interested students:**
 
 _Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for the GSoC program also to at most two students._
-
 
 <table><tr><th>Project</th><th>Student</th><th>Possible Mentors</th><th>GSoC Proposal</th></tr>
 <tr><td><a href="#complete-type-resolution-for-java">Complete type resolution for Java</a></td><td>Bendegúz Nagy</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td><td></td></tr>
