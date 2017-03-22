@@ -33,11 +33,11 @@ Literals, ClassLiterals and expressions in parentheses are already handled by th
 #### Field access
 Field access is relatively simple compared to method invocations for example. First we have to identify that we are dealing with field access, "field = 10" would produce AST nodes Primary[Prefix["field"]]. Switching on the string in the prefix node, excluding keywords like "this" and "super" should do the trick. Other cases like (...).field are yet again easily distinguishable from other PrimaryExpressions.
 After that, resolution can take two paths depending on if we are dealing with a simple name or not. With simple names the first local variable, parameter or visible field has to searched for.
-Not simple name cases consist of Primary.field, super.field, TypeName.super.field, TypeName.field.
-In case of Primary.field: the type of Primary has to be searched for 'field'.  
-In case of super.field: the innermost (think Nested classes) where this expression occurs has to be searched for 'field'.  
-In case of TypeName.super.field: the first lexically enclosing type declaration's T type has to be searched fro 'field'.  
-In case of TypeName.field, let TypeName be T: if T is a class or interface find static variable, if T is an expression the T is it's declared type and search that.
+Not simple name cases consist of Primary.field, super.field, TypeName.super.field, TypeName.field.  
+* In case of Primary.field: the type of Primary has to be searched for 'field'.  
+* In case of super.field: the innermost (think Nested classes) where this expression occurs has to be searched for 'field'.  
+* In case of TypeName.super.field: the first lexically enclosing type declaration's T type has to be searched fro 'field'.  
+* In case of TypeName.field, let TypeName be T: if T is a class or interface find static variable, if T is an expression the T is it's declared type and search that.
 
 Care: fields may shadow type declarations. -> with qualified names (Q.field) Q has to be determined to be an expression or a type first.  
 Care: I've no idea what capture conversion is.  
