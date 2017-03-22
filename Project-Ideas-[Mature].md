@@ -12,15 +12,19 @@ Helpful info:
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
 
-**Current Status (2017-03-12) of applications / interested students:**
+**Current Status (2017-03-22) of applications / interested students:**
 
-_Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for GSoC also to at most two students._
+_Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for the GSoC program also to at most two students._
 
 
-<table><tr><th>Project</th><th>Student</th><th>Possible Mentors</th></tr>
-<tr><td><a href="#complete-type-resolution-for-java">Complete type resolution for Java</a></td><td>Bendegúz Nagy</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td></tr>
-<tr><td><a href="#metrics-framework">Metrics Framework</a></td><td>Clément Fournier</td><td>Andreas Dangel</td></tr>
-<tr><td><a href="#full-antlr-support">Full Antlr Support</a></td><td>Saurabh Anand</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td></tr>
+<table><tr><th>Project</th><th>Student</th><th>Possible Mentors</th><th>GSoC Proposal</th></tr>
+<tr><td><a href="#complete-type-resolution-for-java">Complete type resolution for Java</a></td><td>Bendegúz Nagy</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td><td></td></tr>
+<tr><td><a href="#metrics-framework">Metrics Framework</a></td><td>Clément Fournier</td><td>Andreas Dangel</td><td>Draft</td></tr>
+<tr><td><a href="#full-antlr-support">Full Antlr Support</a></td><td>Saurabh Anand</td><td>Juan Martin Sotuyo Dodero, Andreas Dangel</td><td></td></tr>
+<tr><td>Clean Code Rules</td><td><a href="https://github.com/pmd/pmd/issues/298">YaroslavTER</a></td><td></td><td></td></tr>
+<tr><td>Easy Installation Packages or Autofixable code</td><td><a href="https://github.com/pmd/pmd/issues/302">Bhargav Thanki</td><td></td><td></td></tr>
+<tr><td>High-level analysis of an Object Oriented system architecture</td><td><a href="https://github.com/pmd/pmd/issues/301">Dmytro Dashenkov</td><td></td><td></td></tr>
+<tr><td>Auto Fixable Issues or the Metrics Framework</td><td><a href="https://github.com/pmd/pmd/issues/304">Jose</td><td></td><td></td></tr>
 </table>
 
 
