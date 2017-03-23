@@ -44,15 +44,16 @@ Not simple name cases consist of Primary.field, super.field, TypeName.super.fiel
 
 Care: fields may shadow type declarations. -> with qualified names (Q.field) Q has to be determined to be an expression or a type first.  
 Care: I've no idea what capture conversion is.  
-Note: this.field, super.field produce PrimaryExpressions where "this" or "super" is in the Prefix.
+Note: this.field, super.field produce PrimaryExpressions where "this" or "super" is in the Prefix.  
+Note: exact AST nodes produced are very similar to method invocations, except that there is no argument and type argument list.
 
 [Fields](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-FieldAccess) | 
 [Simple names](https://docs.oracle.com/javase/specs/jls/se8/html/jls-6.html#jls-6.5.6.1) | 
 [Qualified names](https://docs.oracle.com/javase/specs/jls/se8/html/jls-6.html#jls-6.5.6.2) | 
 [Primary.field](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.11.1) | 
 [super.field](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#15.11.2) | 
-[Capture conversion](https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.10) |  
-[Some code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/FieldAccess.java)  
+[Capture conversion](https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.10) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/FieldAccess.java)  
 
 #### Method invocation
 * MethodName example foo(): Primary[Prefix[foo], Suffix[Arguments(0)]]  
@@ -83,8 +84,29 @@ Note: type arguments present difficulty, as when they are present, they introduc
 [2. Loose invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.3) | 
 [3. Variable arity invocation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.4) | 
 [Most specific method](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.5) | 
-[Method invocation type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.6) |  
-[Some code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/tree/master/src/main/java/com/bende/examples/methods)  
+[Method invocation type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.12.2.6) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/tree/master/src/main/java/com/bende/examples/methods)  
+
+#### This expression
+
+The this expression can play a role in field access, method access and reference to the current object. In each case, it's type has to be determined as follows.
+* Appearing as a primary: in a constructor, instance or default method, instance initializer. In each case it's type is the enclosing type declaration, (this will have interface type in default methods). 'this' will produce the following AST node when it stands alone Primary[Prefix[this]].
+
+Note: 'this' in lambdas have the type of 'this' in the enclosing context.  
+Note: this can also stand to [denote a receiver type](https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.4.1), it is of no interest to us in that position.  
+Note: this can also be an [explicit constructor call](https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.8.7.1), it is of no interest to us in that position.  
+
+[this expression](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.8.3) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ThisExpression.java)
+
+#### Qualified this expression
+
+With the help of a qualified 'this' we can refer to any lexically enclosing type declaration (non-static nested classes). The produced AST node of TypeName.this would be Primary[Prefix[TypeName], Suffix[this]].  
+  
+Care: Qualified this can refer to the current class as well.
+
+[Qualified this](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.8.4) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/QualifiedThisExpression.java)
 
 ### General approach
-The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java.
+The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS rules and the type resolution code side-by-side.
