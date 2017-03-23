@@ -110,6 +110,17 @@ Care: Qualified this can refer to the current class as well.
 
 #### MethodReference expressions
 
+For code examples and produced AST nodes can be found in the 'Code examples' link below.  
+Method references produce AST nodes by the following rules:  
+* 'super' goes into a Suffix
+* If the expression starts with a TypeName, ClassType, ReferenceType, or ExpressionName then the part before 'super' or '::' goes into Prefix[Name[...]]
+* the part after '::' goes into a Suffix[MethodReference['methodName']]
+* if type arguments exist, then they go into a TypeArguments child node under MethodReference
+* the form 'ArrayType :: new' produces a Primary[Prefix[ RefType['array'], MethodReference[new] ]]
+
+Identifying that we are dealing with a method reference is almost like detecting that we are dealing with a method invocation, except there is not Suffix[ArgumentList[...]] at the end.  
+Method references are always poly types, determining their type requires examining the surrounding assignment context, this and inferring the right generic type arguments should be sufficient to type them. Their type is always some functional interface.  
+
 [Method references](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-MethodReference) | 
 [Declaration of a method refernce](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.13.1) | 
 [Type of a method reference](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.13.2) | 
