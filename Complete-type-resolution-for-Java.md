@@ -108,5 +108,8 @@ Care: Qualified this can refer to the current class as well.
 [Qualified this](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.8.4) | 
 [Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/QualifiedThisExpression.java)
 
+#### MethodReference expressions
+
+
 ### General approach
 The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS rules and the type resolution code side-by-side.
