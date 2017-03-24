@@ -126,5 +126,13 @@ Method references are always poly types, determining their type requires examini
 [Type of a method reference](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.13.2) | 
 [Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/MethodReferences.java)
 
+#### ArrayAccess expressions
+
+For code examples and produced AST nodes can be found in the 'Code examples' link below.  
+Array access can be identified by looking at the PrimaryExpression's last child nodes, they will be of type Suffix['[']. The number of these nodes determines the depth of the access. Determining the expressions type boils down to examining the type of the first part (no Suffix['['] nodes), let it be type T[], this just then has to be combined with the depth of the access.
+
+[ArrayAccess expression](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.10.3) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ArrayAccess.java)
+
 ### General approach
 The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS rules and the type resolution code side-by-side.
