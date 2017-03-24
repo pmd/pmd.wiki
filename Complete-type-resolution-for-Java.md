@@ -72,6 +72,7 @@ From the above short list we can conclude the following:
 * Primary expressions can only be present at the beginning and have the same effect as 'this' and 'super', meaning that the names following it go into separate Suffix nodes and do not group under a Prefix[Name] node.
 
 Note: there can only be one this or super in an expression with the above forms.  
+Note: explicit type arguments are ignored if the method involved is not generic.  
    
 Determining the type of a method invocation requires finding the invoked method and determining it's return type. The search begins be identifying the type to be searched T, finding all the applicable methods of T with regards to argument compatibility and accessibility, considering matching with the following phases (in order): strict invocation, loose invocation, variable arity invocation. If on of these produce more than one applicable method, then it the most specific one will have to be determined. Finally the type of the method invocation has to be determined taking into account generics and explicit or implicit type arguments.
 Note: type arguments present difficulty, as when they are present, they introduce capture conversion and they require that their upper bounds be determined which is another set of rules.  
@@ -153,4 +154,5 @@ Class instance creation can be identified by the last child node of the PrimaryE
 [Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ClassInstanceCreation.java)
 
 ### General approach
-The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS and the type resolution code side-by-side.
+The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS and the type resolution code side-by-side.  
+Common subtasks: capture conversion, searching a type for fields and methods, search for type declarations outwards, determine the upper bound of generics, filter annotations.
