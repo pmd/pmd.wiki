@@ -142,5 +142,15 @@ Array creation expressions produce a Primary[Prefix[AllocationExpression[Node co
 [Array creation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.10)
 [Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ArrayCreation.java)
 
+#### Class instance creation expression
+
+Class instance creation can be identified by the last child node of the PrimaryExpression having AllocationExpression as a child node. Identifying the type being instantiated (e.g. the type of the expression) can take the following paths:  
+* new Type() -> Primary[Prefix[AllocationExpression[...]]]: the allocation expression node contains the name of the class
+* Primary.new Type() -> Primary[Prefix[Primary[...], Suffix[AllocationExpression[...]]]: the primary's type has to be determined and then combined with the type in the allocation expression to produce the nested class's type
+* ExpressionName.new Type() ->   // Primary[Prefix[Name[c]], Suffix[AllocationExpression[...]]]: same as above, except the ExpressionName's type has to be determined.
+
+[Class inst. creation expr.](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.9) | 
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ClassInstanceCreation.java)
+
 ### General approach
 The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS and the type resolution code side-by-side.
