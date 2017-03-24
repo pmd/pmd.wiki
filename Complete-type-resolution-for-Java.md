@@ -134,5 +134,13 @@ Array access can be identified by looking at the PrimaryExpression's last child 
 [ArrayAccess expression](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.10.3) | 
 [Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ArrayAccess.java)
 
+#### ArrayCreation expressions
+
+For code examples and produced AST nodes can be found in the 'Code examples' link below.  
+Array creation expressions produce a Primary[Prefix[AllocationExpression[Node containing type, ArrayDimsAndInts[..]]]], thus identifying them is trivial. Returning their type, as stated in a comment in the current implementation would require instantiating an new array with the right dimensions and asking it for it's type.
+
+[Array creation](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.10)
+[Code examples](https://github.com/WinterGrascph/PMD-complete-type-resolution/blob/master/src/main/java/com/bende/examples/ArrayCreation.java)
+
 ### General approach
-The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS rules and the type resolution code side-by-side.
+The general approach to solving this project successfully would be to complete the partially complete research (see above) on produced AST nodes, different cases and exact formal rules on the semantics of Java. Since we are dealing with a precisely defined formal language, each piece of code should have an associated JLS part associated with it, so that we can reason about it that it does in fact implement Java's type resolution rules. With this approach, missing rules should be easily spotted when examining the JLS and the type resolution code side-by-side.
