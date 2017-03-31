@@ -6,8 +6,10 @@ This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposa
 
 ### Context
 PMD's Java module already includes the `GodClassRule` which uses OO metrics (ATFD, WMC, TCC) to detect God Classes. It also includes rules such as `CyclomaticComplexityRule` which calculates the cyclomatic complexity of methods and reports too high values. However, *two main problems* impede the development of other metrics-based antipattern detection strategies in PMD:
+
 * PMD's rules operate only on single compilation units. As such, they *cannot get an overview of the analysed system*, which is necessary for the computation of some relational metrics.
 * The computation of the metrics is for now handled in the rules. That means *metrics computation cannot be shared between rules*, and would induce unnecessary overhead if many rules conditioned violations on the same metrics. It also clutters the rules' code with metric calculation.
+
 This project tries to address these problems through the creation of a dedicated Metrics Framework.
 
 ### Goals
@@ -32,12 +34,16 @@ This project tries to address these problems through the creation of a dedicated
 A visitor object will *roam the AST* of the project before rules are applied, and after type resolution has done so itself. The visitor will *gather statistics* about the entities of the project and their relations, stored in a *dedicated data structure*. So as to provide the data structure with the most reusable information and non-redundant information, the visitor will mainly gather what I call *method and field signatures*. These signatures will comprise the following information:
 * *For methods:* the *visibility* (public, package private, protected, private), the *role* (constructor, getter or setter, static operation, method), and whether the method is *abstract* (a boolean);
 * *For fields:* the *visibility*, whether it is *static* and whether it is *final*.
+
 These signatures can be used to count methods with *e.g.*  a specific role or visibility using *signature filters*. Other information (\eg number of lines of code, number of variables used) can be *inferred from the AST* without needing to be stored in the data holder, as the computation of a metric on an entity can still make use of the AST node of the entity. Many metrics will mix AST exploration with signature matching, *e.g.* to find the number of distinct methods called in the measure method (CINT).
+
 The rationale behind that is that the goal of the AST exploration is to provide the AST nodes that are measured with some insight about entities defined *out* of their compilation unit. After studying the metrics and the type of information they may use, I gather that the main information they need about those entities are what’s contained in those signatures, which mean there’s no need to store much more.
+
 The data structure itself will *reflect the package structure* of the analysed project and can be queried from within metrics to look for specific signatures, or overridden definitions for example.
 
 #### Interface with rules
 The rules can *request a specific metric* to be computed from the statistics gathered at the previous stage. Some metrics will be fully computed beforehand (CC and CM) because they require a second pass on the AST to find usages. Other could be computed beforehand as some other metrics depend on them. This will need to be sorted out later. Regardless of the way and time the metric is calculated, *the interface with rules is uniform*.
+
 The computed results will be provided through a *façade class*. A priori, this façade class and the statistics holder object are *language independent* and could be implemented directly in `pmd-core`, then extended by language specific implementations.
 
 #### Performance
