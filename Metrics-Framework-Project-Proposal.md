@@ -53,8 +53,12 @@ The computed results will be provided through a *façade class*. A priori, this 
 * Care will be taken to make the implementation of the framework \emph{thread-safe}, to allow for several files to be processed in parallel. In particular, the data structure and memoization infrastructure (which could be contained in the data structure itself) will be synchronized.
 * The framework will comply with the PMD's *new caching system*. This will allow incremental computation of metrics. Some metrics, however, will need to be recomputed each time, as they do not depend on the definition of the measured method but on its usages. But this could be made incremental as well, *i.e.*, not all files will be reprocessed, but only those which have changed.
 
-#### Dependency with Type Resolution
-The framework will operate similarly to the Type Resolution framework, that is, through a dedicated visitor and tagged rules. Type Resolution will also play an important role in the operation of the framework, because *some metrics require the ability to determine where the methods which are called in measured methods are defined*. The only way that’s possible is to enable Type Resolution to resolve the type of method invocation and attribute accesses, which is one of the goals of the Complete Type Resolution for Java project, proposed by Bendegúz Nagy.
-
 #### Git workflow
 The project will be developed in a separate development branch (in my own fork). At least during July and August, my work will be merged into the main repository as often as good sense commands. The final deliverables of each month will also be merged at the end of the month.
+
+### Limitation: dependency with Type Resolution
+Type Resolution plays an important role in the determination of most collaboration-related metrics, because *these metrics require the ability to determine where the methods which are called in measured methods are defined*. The only way that’s possible is to enable Type Resolution to resolve the type of method invocation and attribute accesses, which is one of the goals of the Complete Type Resolution for Java project, proposed by Bendegúz Nagy. Some metrics could be written without Type Resolution, but would find a simpler, faster, and more accurate implementation were they to use it.
+			
+Due to this dependency, which could not be foreseen, the scope of my project is conditioned on the completion of Bendegúz's project:
+* Should his project and my own be accepted, my project's scope would include all metrics for certain, and we are ready to adapt our timelines to make that work ;
+* Should only my project be accepted, my project will not include collaboration-related metrics. That would prevent the creation of rules to detect Intensive Coupling, Dispersed Coupling, and Shotgun Surgery until someone fixes Type Resolution. Note that all other metrics could be implemented. Moreover, I'd be ready to work on improving Type Resolution before the start of the coding period, but cannot make promises about my success on that front, as it seems very complex and I've not yet done deep research on this subject. 
