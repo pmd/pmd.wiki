@@ -1,6 +1,36 @@
-# Metrics Framework Project Proposal (GSoC 2017)
+# Metrics Framework Project (GSoC 2017)
 
-This proposal is [Clément Fournier](https://www.github.com/Oowekyala)'s proposal, based on [this project idea](Project-Ideas-[Mature].md#metrics-framework). 
+[Clément Fournier](https://www.github.com/Oowekyala)
+
+## Timeline
+### First coding period (June 1st - June 30th)
+* End-of-month goal: Making a functional visitor object which collects relevant statistics and the data structure to store them
+* Deliverables: Tested visitor object + DS
+* Details:
+    * Week 1: Finals until the 10th
+    * Weeks 2 - 3: Implementation of the visitor and data structure
+    * Week 4 (evaluation): Testing and brushing up
+
+### Second coding period (July 1st - July 28th)
+* End-of-month goal: Setting up the façade of the framework and some metrics. Refactor `GodClassRule` as proof of concept
+* Deliverables: Partial but mostly functional framework + refactored `GodClassRule`
+* Details:
+    * Week 1: Implementation of the bare bones of the façade and some metrics (ATFD, WMC, TCC)
+    * Weeks 2 - 3: Testing and fleshing out of the façade and metrics infrastructure + implementation of the rule tagging system and memoization infrastructure
+    * Week 4: Refactoring of `GodClassRule`
+    * Week 5 (evaluation): Security buffer. If not needed, this will be used to document existing code and add more tests
+
+### Final coding period (July 29th - August 29th)
+* End-of-month goal: Abstracting functionality into `pmd-core`. Implementing all metrics. Demonstrating the use of the framework with a new rule. Complete optional goals if possible.
+* Deliverables: Full documented framework + a new rule using the framework
+* Details:
+    * Week 1: Abstraction into `pmd-core` + implementation of the caching system
+    * Week 2: Writing necessary metrics for the new rule + document metrics creation process
+    * Week 3: Writing additional rule + document the usage of the framework in rules
+    * Week 4: Write additional metrics + brush up on everything (documentation + testing) 
+    * Week 5 (evaluation): Security buffer
+
+
 
 ## The project
 
