@@ -2,6 +2,8 @@
 
 [Clément Fournier](https://www.github.com/Oowekyala)
 
+[GSoC 2017 Final Work Product](https://gist.github.com/oowekyala/819016d5cc9509f88034bbd6bcb986c9)
+
 ## Timeline
 ### First coding period (June 1st - June 30th)
 * End-of-month goal: Making a functional visitor object which collects relevant statistics and the data structure to store them
