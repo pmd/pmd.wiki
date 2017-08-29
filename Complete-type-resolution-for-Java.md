@@ -1,5 +1,8 @@
-# Complete type resolution for java
+# Complete type resolution for java (GSoC 2017)
 #### Proposal by [Bendegúz Nagy](https://github.com/WinterGrascph/) for implementing complete type resolution for Java, based on [this project idea](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java).
+
+[GSoC 2017 Final Work Product](https://github.com/pmd/pmd/commits/master?author=WinterGrascph)
+
 ## Issues
 * Incomplete type resolution: Type resolution is implemented by an AST visitor named [ClassTypeResolver](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/typeresolution/ClassTypeResolver.java). The visitor traverses the whole AST and assigns each node its type. Currently, what's missing is handling ASTPrimaryExpression, ASTPrimaryPrefix and ASTPrimarySuffix correctly.
 
