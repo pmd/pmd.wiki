@@ -449,6 +449,7 @@ See also [Rules Repository](https://jira.sonarsource.com/browse/RSPEC/)
 
 ### Mapping to other tools
 
+TODO
 
 ## Using the rules in custom rulesets
 
@@ -465,12 +466,20 @@ See also [Rules Repository](https://jira.sonarsource.com/browse/RSPEC/)
 
     Note: This will be the preferred way of referencing rules in custom rulesets as it has the advantage, that we could move rules between categories later, without destroying custom rulesets (see 3).
 
+    Alternative:
+
+        <rule ref="pmd-java:JumbledIncrementer" />
+
+    Note: This would introduce a namespace "pmd".
+
 3.  New way, using the primary category:
 
         <rule ref="java-correctness/JumbledIncrementer" />
 
     What to do, when we decide to move the rule into another category? We could still find the rule just by name (as in 2) and print a warning, that the
     rule has been moved.
+
+    Note: not sure, whether we should promote this usage. It would just work right now without any code change, since the pattern resolves to "rulesets/java/correctness.xml/JumbledIncrementer".
 
 4.  Referencing a complete ruleset:
 
