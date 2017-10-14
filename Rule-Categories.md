@@ -525,6 +525,13 @@ should not affect the usage of tags in any way.
 *   These rulesets will be the only ones listed in `ruleset.properties`. Alternatively, we could from now
     on list only the "all.xml" ruleset.
 
+Alternative classpath location:
+
+*   the primary category rulesets will be stored under `/rules/java/<categoryname>.xml`.
+*   That way, they are **inaccessible** via `<rule ref="java-categoryname/RuleName"/>` - preventing points 3 and 4 from above.
+*   There is no way, that the category filename might clash with existing old rulesets...
+
+
 **Tagging Rulesets**
 
 *   stored in classpath like now under `/rulesets/java/tags/<tagname>.xml`
