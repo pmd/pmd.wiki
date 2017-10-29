@@ -16,9 +16,11 @@ These are the proposed categories:
 
 ### Proposed PMD categories
 
+**Note: This is for Java only - but other languages would use the same categories!**
+
 We currently have 284 rules:
 
-*   Error Prone / Bug Risk / Clarity:
+*   Error Prone / Bug Risk / Clarity / Correctness = `errorprone.xml`:
     *   [java-basic/JumbledIncrementer](https://pmd.github.io/pmd/pmd_rules_java_basic.html#jumbledincrementer)
     *   [java-basic/AvoidUsingOctalValues](https://pmd.github.io/pmd/pmd_rules_java_basic.html#avoidusingoctalvalues)
     *   [java-basic/AvoidBranchingStatementAsLastInLoop](https://pmd.github.io/pmd/pmd_rules_java_basic.html#avoidbranchingstatementaslastinloop)
@@ -38,8 +40,6 @@ We currently have 284 rules:
     *   [java-design/ConfusingTernary](https://pmd.github.io/pmd/pmd_rules_java_design.html#confusingternary)
     *   [java-design/UseCollectionIsEmpty](https://pmd.github.io/pmd/pmd_rules_java_design.html#usecollectionisempty)
     *   [java-migrating/ForLoopCanBeForeach](https://pmd.github.io/pmd/pmd_rules_java_migrating.html#forloopcanbeforeach)
-
-*   Correctness:
     *   [java-android/CallSuperFirst](https://pmd.github.io/pmd/pmd_rules_java_android.html#callsuperfirst)
     *   [java-android/CallSuperLast](https://pmd.github.io/pmd/pmd_rules_java_android.html#callsuperlast)
     *   [java-android/DoNotHardCodeSDCard](https://pmd.github.io/pmd/pmd_rules_java_android.html#donothardcodesdcard)
@@ -149,7 +149,7 @@ We currently have 284 rules:
     *   [java-naming/AvoidFieldNameMatchingMethodName](https://pmd.github.io/pmd/pmd_rules_java_naming.html#avoidfieldnamematchingmethodname)
     *   [java-basic/ReturnFromFinallyBlock](https://pmd.github.io/pmd/pmd_rules_java_basic.html#returnfromfinallyblock)
 
-*   Code Style / Naming:
+*   Code Style / Naming = `codestyle.xml`:
     *   [java-controversial/UnnecessaryConstructor](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#unnecessaryconstructor)
     *   [java-controversial/OnlyOneReturn](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#onlyonereturn)
     *   [java-controversial/AtLeastOneConstructor](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#atleastoneconstructor)
@@ -191,7 +191,7 @@ We currently have 284 rules:
     *   [java-braces/ForLoopsMustUseBraces](https://pmd.github.io/pmd/pmd_rules_java_braces.html#forloopsmustusebraces)
     *   [java-comments/CommentDefaultAccessModifier](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentdefaultaccessmodifier)
 
-*   Multithreaded Correctness:
+*   Multithreaded Correctness = `multithreading.xml`:
     *   [java-basic/DoubleCheckedLocking](https://pmd.github.io/pmd/pmd_rules_java_basic.html#doublecheckedlocking)
     *   [java-basic/AvoidThreadGroup](https://pmd.github.io/pmd/pmd_rules_java_basic.html#avoidthreadgroup)
     *   [java-basic/DontCallThreadRun](https://pmd.github.io/pmd/pmd_rules_java_basic.html#dontcallthreadrun)
@@ -203,7 +203,7 @@ We currently have 284 rules:
     *   [java-design/UnsynchronizedStaticDateFormatter](https://pmd.github.io/pmd/pmd_rules_java_design.html#unsynchronizedstaticdateformatter)
     *   [java-j2ee/DoNotUseThreads](https://pmd.github.io/pmd/pmd_rules_java_j2ee.html#donotusethreads)
 
-*   Bad Practice / Best Practice:
+*   Bad Practice / Best Practice = `bestpractices.xml`:
     *   [java-basic/AvoidUsingHardCodedIP](https://pmd.github.io/pmd/pmd_rules_java_basic.html#avoidusinghardcodedip)
     *   [java-controversial/NullAssignment](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#nullassignment)
     *   [java-coupling/LooseCoupling](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#loosecoupling)
@@ -232,7 +232,7 @@ We currently have 284 rules:
     *   [java-migrating/JUnit4SuitesShouldUseSuiteAnnotation](https://pmd.github.io/pmd/pmd_rules_java_migrating.html#junit4suitesshouldusesuiteannotation)
     *   [java-migrating/JUnitUseExpected](https://pmd.github.io/pmd/pmd_rules_java_migrating.html#junituseexpected)
 
-*   Performance / Optimization:
+*   Performance / Optimization = `performance.xml`:
     *   [java-basic/BooleanInstantiation](https://pmd.github.io/pmd/pmd_rules_java_basic.html#booleaninstantiation)
     *   [java-basic/BigIntegerInstantiation](https://pmd.github.io/pmd/pmd_rules_java_basic.html#bigintegerinstantiation)
     *   [java-basic/AvoidUsingShortType](https://pmd.github.io/pmd/pmd_rules_java_basic.html#avoidusingshorttype)
@@ -265,7 +265,32 @@ We currently have 284 rules:
     *   [java-migrating/ShortInstantiation](https://pmd.github.io/pmd/pmd_rules_java_migrating.html#shortinstantiation)
     *   [java-migrating/LongInstantiation](https://pmd.github.io/pmd/pmd_rules_java_migrating.html#longinstantiation)
 
-*   Complexity / Code Size:
+*   Comments / Documentation = `documentation.xml`:
+    *   [java-comments/CommentRequired](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentrequired)
+    *   [java-comments/CommentSize](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentsize)
+    *   [java-comments/CommentContent](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentcontent)
+    *   [java-design/UncommentedEmptyMethodBody](https://pmd.github.io/pmd/pmd_rules_java_design.html#uncommentedemptymethodbody)
+    *   [java-design/UncommentedEmptyConstructor](https://pmd.github.io/pmd/pmd_rules_java_design.html#uncommentedemptyconstructor)
+
+*   Design / API / Complexity / Code Size = `design.xml`:
+    *   [java-coupling/CouplingBetweenObjects](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#couplingbetweenobjects)
+    *   [java-coupling/ExcessiveImports](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#excessiveimports)
+    *   [java-coupling/LoosePackageCoupling](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#loosepackagecoupling)
+    *   [java-coupling/LawOfDemeter](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#lawofdemeter)
+    *   [java-design/UseUtilityClass](https://pmd.github.io/pmd/pmd_rules_java_design.html#useutilityclass)
+    *   [java-design/FinalFieldCouldBeStatic](https://pmd.github.io/pmd/pmd_rules_java_design.html#finalfieldcouldbestatic)
+    *   [java-design/ImmutableField](https://pmd.github.io/pmd/pmd_rules_java_design.html#immutablefield)
+    *   [java-design/ClassWithOnlyPrivateConstructorsShouldBeFinal](https://pmd.github.io/pmd/pmd_rules_java_design.html#classwithonlyprivateconstructorsshouldbefinal)
+    *   [java-design/SingularField](https://pmd.github.io/pmd/pmd_rules_java_design.html#singularfield)
+    *   [java-design/AbstractClassWithoutAnyMethod](https://pmd.github.io/pmd/pmd_rules_java_design.html#abstractclasswithoutanymethod)
+    *   [java-design/GodClass](https://pmd.github.io/pmd/pmd_rules_java_design.html#godclass)
+    *   [java-strictexception/SignatureDeclareThrowsException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#signaturedeclarethrowsexception)
+    *   [java-strictexception/ExceptionAsFlowControl](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#exceptionasflowcontrol)
+    *   [java-strictexception/AvoidThrowingRawExceptionTypes](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidthrowingrawexceptiontypes)
+    *   [java-strictexception/AvoidThrowingNullPointerException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidthrowingnullpointerexception)
+    *   [java-strictexception/AvoidCatchingGenericException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidcatchinggenericexception)
+    *   [java-unnecessary/UselessOverridingMethod](https://pmd.github.io/pmd/pmd_rules_java_unnecessary.html#uselessoverridingmethod)
+    *   [java-controversial/UseObjectForClearerAPI](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#useobjectforclearerapi)
     *   [java-basic/CollapsibleIfStatements](https://pmd.github.io/pmd/pmd_rules_java_basic.html#collapsibleifstatements)
     *   [java-basic/SimplifiedTernary](https://pmd.github.io/pmd/pmd_rules_java_basic.html#simplifiedternary)
     *   [java-codesize/NPathComplexity](https://pmd.github.io/pmd/pmd_rules_java_codesize.html#npathcomplexity)
@@ -293,33 +318,9 @@ We currently have 284 rules:
     *   [java-strictexception/AvoidRethrowingException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidrethrowingexception)
     *   [java-strictexception/AvoidThrowingNewInstanceOfSameException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidthrowingnewinstanceofsameexception)
 
-*   Comments / Documentation:
-    *   [java-comments/CommentRequired](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentrequired)
-    *   [java-comments/CommentSize](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentsize)
-    *   [java-comments/CommentContent](https://pmd.github.io/pmd/pmd_rules_java_comments.html#commentcontent)
-    *   [java-design/UncommentedEmptyMethodBody](https://pmd.github.io/pmd/pmd_rules_java_design.html#uncommentedemptymethodbody)
-    *   [java-design/UncommentedEmptyConstructor](https://pmd.github.io/pmd/pmd_rules_java_design.html#uncommentedemptyconstructor)
 
-*   Design / API
-    *   [java-coupling/CouplingBetweenObjects](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#couplingbetweenobjects)
-    *   [java-coupling/ExcessiveImports](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#excessiveimports)
-    *   [java-coupling/LoosePackageCoupling](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#loosepackagecoupling)
-    *   [java-coupling/LawOfDemeter](https://pmd.github.io/pmd/pmd_rules_java_coupling.html#lawofdemeter)
-    *   [java-design/UseUtilityClass](https://pmd.github.io/pmd/pmd_rules_java_design.html#useutilityclass)
-    *   [java-design/FinalFieldCouldBeStatic](https://pmd.github.io/pmd/pmd_rules_java_design.html#finalfieldcouldbestatic)
-    *   [java-design/ImmutableField](https://pmd.github.io/pmd/pmd_rules_java_design.html#immutablefield)
-    *   [java-design/ClassWithOnlyPrivateConstructorsShouldBeFinal](https://pmd.github.io/pmd/pmd_rules_java_design.html#classwithonlyprivateconstructorsshouldbefinal)
-    *   [java-design/SingularField](https://pmd.github.io/pmd/pmd_rules_java_design.html#singularfield)
-    *   [java-design/AbstractClassWithoutAnyMethod](https://pmd.github.io/pmd/pmd_rules_java_design.html#abstractclasswithoutanymethod)
-    *   [java-design/GodClass](https://pmd.github.io/pmd/pmd_rules_java_design.html#godclass)
-    *   [java-strictexception/SignatureDeclareThrowsException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#signaturedeclarethrowsexception)
-    *   [java-strictexception/ExceptionAsFlowControl](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#exceptionasflowcontrol)
-    *   [java-strictexception/AvoidThrowingRawExceptionTypes](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidthrowingrawexceptiontypes)
-    *   [java-strictexception/AvoidThrowingNullPointerException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidthrowingnullpointerexception)
-    *   [java-strictexception/AvoidCatchingGenericException](https://pmd.github.io/pmd/pmd_rules_java_strictexception.html#avoidcatchinggenericexception)
-    *   [java-unnecessary/UselessOverridingMethod](https://pmd.github.io/pmd/pmd_rules_java_unnecessary.html#uselessoverridingmethod)
-    *   [java-controversial/UseObjectForClearerAPI](https://pmd.github.io/pmd/pmd_rules_java_controversial.html#useobjectforclearerapi)
-
+*   Security = `security.xml`:
+    *   Currently, we have no rules for Java in this category
 
 **Current rulesets**
 
