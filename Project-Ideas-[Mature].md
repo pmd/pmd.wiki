@@ -15,7 +15,7 @@ Helpful info:
 
 **Current Status:**
 
-We are in the process of reviewing your proposals.
+We are in the process of maturing the idea list, this is a draft from carry over ideas from previous years.
 
 _Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for the GSoC program also to at most two students._
 
