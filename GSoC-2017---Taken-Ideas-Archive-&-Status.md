@@ -28,7 +28,6 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 1. [Auto fixable issues](#auto-fixable-issues)  
 1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
 1. [Metrics Framework](#metrics-framework) 
-1. [Easy installation packages](#easy-installation-packages) 
 
 # Full Antlr Support
 
