@@ -34,8 +34,6 @@ For some time PMD has supported Type Resolution, being able to detect the type a
 
 The goal of this project is to fully implement Type Resolution for all nodes with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs' [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
 
-There are some type resolution specific rules (see [typeresolution ruleset](https://pmd.github.io/pmd-5.5.3/pmd-java/rules/index.html#Type_Resolution)). Merge these back into the standard rules. In general, a Rule should use Type Resolution when it can, and fall back on non-TypeResolution approach otherwise. No need for separate Rules for TypeResolution/non-TypeResolution.
-
 As type resolution depends on a correctly set auxclasspath option, PMD should verify this, failing fast if not set at all, and providing proper warnings on missing classes.
 
 Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
