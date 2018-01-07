@@ -24,15 +24,13 @@ The topics listed here will eventually moved to the Project Ideas pages.
 
 Mature descriptions available:
 
-*   [Full Antlr support](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#full-antlr-support)
+*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-&-Status#full-antlr-support)
 *   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
-*   [Metrics framework](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#metrics-framework)
-*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#auto-fixable-issues)
+*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-&-Status#auto-fixable-issues)
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
 
 Inception phase:
 
-*   Predicatable release cycle: [See below](#predictable-release-cycle)
 *   Single Jar release: [See below](#single-jar-release)
 *   Better symbol analysis: [See below](#better-symbol-analysis)
 *   Miscellaneous changes: [See below](#miscellaneous-changes)
@@ -51,105 +49,6 @@ Inception phase:
 *   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
 *   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
 *   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
-
-
-
-## Predictable release cycle
-
-I think it would be easier for users if they knew when new versions are
-coming out. Checkstyle releases ~once a month, Gradle releases ~once a
-month.
-
-Being able to just roll-out whatever we got so far keeps delivering value
-to users.
-
-Of course, this is only doable if releases are automated. Ideally, we would
-be able to do them from Travis.
-
-   - Setting private (secure) config params with all needed credentials to
-   publish artifacts.
-   - Changing the script to run a check on whether to publish after the
-   build or not. For instance, by checking if the current commit corresponds
-   to a release tag.
-
-All we would need to do to trigger a release if properly configured would
-be to push a tag on the release commit for each version to be released. And
-let Travis build, package and upload.
-
-Also, this would allow any developer able to push a tag to perform a
-release, even without direct access to Maven Central.
-
-Uploading to SF will probably require some handwritten curl operations, but
-is probably doable.
-
-The releases are currently semi-automated. The process is described
-under "PMD Release Process" [1] and I've put that into an interactive
-shell script [2].
-This has some simple checks integrated, e.g. executing the built binary.
-If we provide a defined set of files for such an integration test, we
-can automate this, too. Most of the time I spend waiting for uploading
-the artifacts. Since sourceforge had a major outage last year, I started
-to upload the files additionally to github - which I do manually via
-browser. But this can be automated, too, I guess.
-I expect more challenges to execute the maven release on travis... The
-tag is created during release preparation (mvn release:prepare). So,
-this would be executed by a developer/committer. Travis would then need
-to figure out, that mvn release:prepare had been called and execute mvn
-release:perform. Usually, the release plugin stores some parameters in a
-properties file, which is created during mvn release:prepare and this
-won't be available for travis. But - we might be able to simply execute
-"mvn deploy" with the appropriate release profiles from the tag.
-That brings us as far as to a staged repository which contains the
-released artifacts. Currently I manually login to Nexus at Sonatype [3],
-close the staging repo and promote it, so that it will be synced to
-central. If I remember correctly, there are some solutions, to automate
-this last step, too.
-So, probably possible...
-
-[1]: http://pmd.github.io/pmd-5.5.2/customizing/pmd-release-process.html
-[2]: https://github.com/pmd/pmd/blob/master/do-release.sh
-[3]: https://oss.sonatype.org/
-
-
-   - Having Travis figure out mvn release:prepare has been called
-
-Travis set ups the environment variable $TRAVIS_TAG with the name of the
-tag if currently building a tag commit. A simple if [[ ! -z "$TRAVIS_TAG"
-]]; then mvn release:perform; fi will do the charm.
-
-   - Usually, the release plugin stores some parameters in a properties
-   file, which is created during mvn release:prepare and this won’t be
-   available for travis.
-
-I confess I have no idea what this property file contains, but I’m sure it
-can be generated manually and passed to mvn release:perform through
-arguments. If I had some more details I’d gladly put something together.
-
-   - Currently I manually login to Nexus at Sonatype [3], close the staging
-   repo and promote it, so that it will be synced to central. If I remember
-   correctly, there are some solutions, to automate this last step, too.
-
-Yes there are
-<http://central.sonatype.org/pages/apache-maven.html#deploying-to-ossrh-with-apache-maven-introduction>;,
-I’ve done it before. Still, GPG signatures must happen in Travis for this,
-but we can set that up as secure config keys.
-
-   - Uploading to Sourceforge
-
-As I see on the page you shared, it’s already automated with an rsync,
-again, with private / secure config keys for SF credentials should be
-enough.
-
-   - Uploading to Github
-
-Github offes a great API for releases
-<https://developer.github.com/v3/repos/releases/>;. We can generate a token
-<https://github.com/settings/tokens>; with proper permmissions, store it as
-a secure / private Travis setting, and just use curl around (or write a
-small ruby script using octokit <https://github.com/octokit/octokit.rb>; )
-
-If you can get me more info on the property files generated by mvn
-release:prepare I’ll gladly put something together for that.
 
 
 ## Single Jar release
@@ -187,8 +86,6 @@ because it'll require parsing of class files. Lots of work here.
 **These are things which really should be done, but just haven't been gotten to yet:**
 
 *   Enhance Rule Designer to allow testing of the violation suppress Regex and XPath.
-*   Reconcile the util.designer and util.viewer packages.  Two versions of the
-    same thing.  Designer is more up to date, but Viewer has a nice MVC design.
 *   Need a JUnit test to check for "dead" Rules, that is those not used by any RuleSet.
 *   Rule JUnit tests should verify the Test class follows expected naming
     conventions just like the Rules need to.
@@ -214,8 +111,8 @@ because it'll require parsing of class files. Lots of work here.
 work on one of these, check with pmd-devel to see what the current thoughts
 on the topic.**
 
-*   CPD needs work on use of Language.  It currently is hardcoded to only
-    handled Java 1.4.  Integrate CPD needs into core PMD where appropriate.
+*   CPD needs work on use of Language. It currently is hardcoded to only
+    handled Java 1.4. Integrate CPD needs into core PMD where appropriate.
     Otherwise, drive CPD behavior based off of core PMD, instead of duplicating
     some logic.
 
@@ -262,7 +159,6 @@ Some of the code is a bit sloppy:
 
 *   RuleSetFactory is a mess.  It needs to be refactored into something that has layers, or decorators, or something.
 *   Cleanups would be welcome for ConstructorCallsOverridableMethod and DoubleCheckedLocking
-*   The Designer GUI is a bit messed up; the bottom panes look funny.
 *   The grammar has some odd bits:
     *   BlockStatement has an odd hack for class definitions inside methods
     *   enumLookahead() seems like a bit of overkill, can it use Modifiers somehow?
@@ -326,13 +222,10 @@ default enabled... (maven, gradle, ...)
 What about https://readthedocs.org/ ?
 
 
-## Performance / Incremental Analysis
+## Performance
 
 It would be great to have some performance tests, that
-would automatically signal, if the PMD runs slower. Another related
-topic is incremental analysis, see
-[#1538](https://sourceforge.net/p/pmd/bugs/1538/). Credit for this idea
-goes to @jsotuyod.
+would automatically signal, if the PMD runs slower.
 
 Performance is a feature. Fast & accurate reports mean high value for low
 cost. There is great unlocked potential to improve PMD’s performance. In
@@ -348,12 +241,6 @@ particular, at least for Java, there are 2 great areas of improvement:
    still the slowest step when analyzing large projects and I believe there is
    still room for improvement. This one so far has proved to be easier, just
    requiring a profiler and some patience.
-
-These however, will probably have a lower perceived impact than the
-incremental build proposal, since that one would be part of the core,
-affect all languages, and would avoid lots of parsing / type resolution on
-it’s own, so I’d definitely start with incremental analysis before resuming
-incremental improvements.
 
 As for performance testing, I love the idea. Doing it however is
 non-trivial since accurate meditions require:
