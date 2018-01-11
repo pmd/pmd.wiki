@@ -74,7 +74,7 @@ For many different operating systems, there are many packages. The goal would be
 
 Related bug tickets:
 *   [#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)
-*   [#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)
+*   <strike>[#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)</strike> Chocolatey already provides a package: https://chocolatey.org/packages/pmd | https://github.com/AnthonyMastrean/chocolateypackages/tree/master/packages/pmd
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
 
 #### Impact
