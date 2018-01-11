@@ -104,7 +104,7 @@ new feature, new language, gui, ide, new rule, performance
 
 **Contact Methods**
 
-Chat: n/a
+Chat: https://gitter.im/pmd/pmd
 
 Mailing List: https://lists.sourceforge.net/lists/listinfo/pmd-devel
 
