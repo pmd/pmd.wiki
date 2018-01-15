@@ -113,7 +113,7 @@ Being able to easily test against standard projects gives us a better insight in
 
 #### Impact
 
-More stable releases, better confidence, better insight in how much better the analysis results are by looking at report diffs.
+More stable releases, higher confidence, improved insight in how much better the analysis results are by looking at report diffs.
 
 #### Expected outcome
 
