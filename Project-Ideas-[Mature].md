@@ -125,7 +125,7 @@ Once the PR is merged, a new snapshot is uploaded, and a new baseline is stored.
 
 #### Desirable skills
 
-Basic Shell Scripting, Intermediate Programming skills
+Basic Shell Scripting, Basic Ruby
 
 #### What the student will learn
 
