@@ -24,7 +24,7 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 #### Table of Contents:
 1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
 1. [Easy installation packages](#easy-installation-packages) 
-1. [Automated regression tests against real-world projects](#)
+1. [Automated regression tests against real-world projects](#automated-regression-tests-against-real-world-projects)
 
 
 # Complete type resolution for Java
@@ -99,7 +99,7 @@ Package management, build automation.
 * [Andreas Dangel](https://github.com/adangel)
 
 
-# Automated regression tests against real-world projects
+# Automated regression tests against real-world projects
 
 #### Rationale
 
