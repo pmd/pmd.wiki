@@ -24,6 +24,7 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 #### Table of Contents:
 1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
 1. [Easy installation packages](#easy-installation-packages) 
+1. [Automated regression tests against real-world projects](#)
 
 
 # Complete type resolution for Java
@@ -95,4 +96,42 @@ Package management, build automation.
 
 #### Proposed mentors
 
+* [Andreas Dangel](https://github.com/adangel)
+
+
+# Automated regression tests against real-world projects
+
+#### Rationale
+
+As we work on PMD, we add new rules, update the language grammars to newer versions, and improve upon existing rules and analysis subsystems (Control Flow, Symbol Table, Type Resolution, etc.). We try to make our testing of these changes as extensive as possible, but we can come short of imagination, leading to defects after release; which at the very least are false positive / negatives, but can range all the way up to application crashes.
+
+Being able to easily test against standard projects gives us a better insight into how our changes:
+
+* Affect stability
+* Affect performance
+* Affect analysis accurancy
+
+#### Impact
+
+More stable releases, better confidence, better insight in how much better the analysis results are by looking at report diffs.
+
+#### Expected outcome
+
+A list of standard projects are defined (Spring Framework, Hibernate, Solr, etc.), and a specific version is cloned into a Travis build job, analyzed, and the results are compared against a baseline for the last published snapshot.
+
+Failures during analysis fail the build. Analysis diffs are commented back to the Pull Request (using [Danger](https://github.com/danger/danger) or similar) for the reviewer's information.
+
+Once the PR is merged, a new snapshot is uploaded, and a new baseline is stored.
+
+#### Desirable skills
+
+Basic Shell Scripting, Intermediate Programming skills
+
+#### What the student will learn
+
+Build automation, programming skills.
+
+#### Proposed mentors
+
+* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
