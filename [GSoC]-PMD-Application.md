@@ -135,3 +135,6 @@ Chat: https://gitter.im/pmd/pmd
 
 Mailing List: https://lists.sourceforge.net/lists/listinfo/pmd-devel
 
+**Links**
+
+Twitter: https://twitter.com/pmd_analyzer
