@@ -1,5 +1,7 @@
 ## Current Year: 2018
 
+Getting started with the [[Newcomers' Guide]].
+
 ### Project Ideas
 
 See the following pages
