@@ -29,3 +29,8 @@ Goals: Getting to know PMD, being able to build PMD locally, IDE configured
 # 8. Further work
 
 
+
+**References:**
+
+This guide is heavily inspired by https://api.coala.io/en/latest/Developers/Newcomers_Guide.html
+
