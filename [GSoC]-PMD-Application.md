@@ -1,4 +1,4 @@
-https://summerofcode.withgoogle.com/
+[![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)](https://summerofcode.withgoogle.com/)
 
 ## Organization Application
 
