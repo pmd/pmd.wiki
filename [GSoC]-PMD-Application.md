@@ -1,25 +1,33 @@
+https://summerofcode.withgoogle.com/
+
 ## Organization Application
 
 **Why does your org want to participate in Google Summer of Code?**
+
 PMD is a widely used tool. However, the active community is relatively small, although growing fast. Google Summer of Code seems like a wonderful opportunity to keep promoting PMD and building a stronger community. Getting new contributors on board is a really great benefit, even if not the main objective.
 
 PMD is a mature project. The codebase is stable and easy to maintain, yet there are plenty of opportunities to improve and build upon existing features. We believe this provides a great environment on which students may get involved in Open Source and make meaningful contributions.
 
 **How many potential mentors have agreed to mentor this year?**
+
 1-5
 
 **How will you keep mentors engaged with their students?**
+
 The mentors are the most active developers in the community, and are already very engaged with the project with proven sustained participation on all fronts: the codebase, the issue tracker, the wiki, the mailing list, and StackOverflow. The proposed mentors are the ones that suggested applying to Google Summer of Code in the first place, and which have already mentored successful applications in Google Summer of Code 2017. Therefore, there should be no problem keeping them engaged.
 
 **How will you help your students stay on schedule to complete their projects?**
+
 We believe it's fundamental to have a regular checkpoint with the students. We suggest to start with a weekly video chat, to update each other on the progress and discuss next steps. This doesn't need to be a long meeting and it should be similar to a scrum standup meeting. Depending on the performance of the student, this might be done bi-weekly, or every couple days. Of course, if the student is facing any challenges, he can reach out to PMD's mailing list or text the mentor by IM to get a proper response in at most a couple hours.
 
 All proposed ideas for Google Summer of Code are already pretty mature. The mentors have already iterated over them, and even if there is plenty of room for students to work freely, we can provide several lines of parallel work to make sure that, even if they get stuck on one, they can still make progress on another while awaiting response.
 
 **How will you get your students involved in your community during GSoC?**
+
 The students are encouraged to reach out to the mailing list, public wiki and issue tracker and start discussions in the open. This is how the development team currently works, building design docs and proposing changes that way before starting to write code, and would not expect differently from students. This helps to make their work visible to everyone, and benefit from input, suggestions and ideas from the whole community.
 
 **How will you keep students involved with your community after GSoC?**
+
 We plan to integrate the code produced by the students into a released version of PMD as soon as possible. Some of the proposed ideas allow for intermediate deliverables which we would like to see published before Google Summer of Code ends, making their impact on the community visible as early as we can.
 
 Hopefully, during the Google Summer of Code, the students will bond with the mentors and community making them more willing to keep involved, further developing their solutions and working on other projects.
@@ -27,41 +35,59 @@ Hopefully, during the Google Summer of Code, the students will bond with the men
 Their time with us will also let them realize the relevance PMD has on real world projects, both closed and open source, make them discover their own ability to have impact on the work of many others, and feel accomplished.
 
 **For each year your organization has participated, provide the counts of successful and total students. (e.g. 2016: 3/4)**
+
 2017: 2/2
 
 **What year was your project started?**
+
 2002
 
 **Where does your source code live?**
+
 https://github.com/pmd/pmd/
 
 ## Organization Profile
 
 **Name**
+
 PMD
 
 **Website URL**
+
 https://pmd.github.io/
 
 **Tagline**
+
 An extensible cross-language static code analyzer.
 
+**Logo**
+
+[![](https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png)](https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png)
+
+https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png
+
 **Primary Open Source License**
+
 BSD 2-Clause "Simplified" or "FreeBSD" License (BSD-2-Clause)
 
 **Organization Category**
+
 Programming Languages and Development Tools
 
 **Technology Tags**
+
 java, xml, javacc, antlr, xpath
 
 **Topic Tags**
+
 code analysis, code quality, source code analyzer, linter
 
 **Ideas List**
+
 https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D
 
 **Short Description**
+
 PMD keeps an eye on code quality in your project. It understands multiple languages and can be customized to your specific needs.
 
 
@@ -100,6 +126,7 @@ We have two kinds of idea lists:
 You may also suggest a project of your own or take an idea and adjust it. Please make sure to discuss it with us on our [mailing list](https://lists.sourceforge.net/lists/listinfo/pmd-devel) or [issue tracker](https://github.com/pmd/pmd/issues) beforehand.
 
 **Proposal Tags**
+
 new feature, new language, gui, ide, new rule, performance
 
 **Contact Methods**
