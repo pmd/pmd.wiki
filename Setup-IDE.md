@@ -67,5 +67,23 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 
 **TODO**: checkstyle config doesn't seem to work with the latest checkstyle plugin...
 
+## Other settings
+
+*   Consider displaying the white space characters: Window, Preferences; General / Editors / Text Editors: Show whitespace characters
+*   Insert spaces for tabs also in text files: Window, Preferences; General / Editors / Text Editors: Insert spaces for tabs
+
+## Known Issues
+
+*   pmd-scala project is in error: If you don't want to work on scala, then you can simply close the project.
+*   pmd-apex, pmd-ui and other projects are missing the project "pmd-apex-jorje". The project is actually existing,
+    but it is not a java project in eclipse.
+
+    Workaround:
+
+    1.   Build the project once from outside eclipse: `$ ./mvnw clean install -f pmd-apex-jorje/pom.xml`
+         This installs the dependency in your local maven repository.
+    2.   In eclipse, close the project "pmd-apex-jorje". That way, eclipse will use the jar file from the
+         local maven repository instead of the project.
+
 # IntelliJ
 
