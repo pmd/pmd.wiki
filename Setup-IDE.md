@@ -53,6 +53,16 @@ To verify, that the basics work, right-click on the `pmd-java` project and selec
 
 ## Checkstyle
 
+We are going to install two plugins: The checkstyle plugin itself and the m2e-code-quality plugin, which seamlessly activates and configures checkstyle in eclipse according to the maven configuration of PMD.
+
+1.  Menu `Help`, `Install New Software...`
+2.  Enter the URL `http://eclipse-cs.sourceforge.net/update/` into the text field and press enter.
+3.  Select the checkbox for "Checkstyle" and click `Next`
+4.  Restart eclipse if you are requested to do so.
+5.  Install the next plugin for the URL `http://m2e-code-quality.github.com/m2e-code-quality/site/latest`
+6.  This time, select only "Checkstyle configuration plugin for M2Eclipse" and click `Next`
+7.  Restart eclipse if you are requested to do so.
+
 
 
 # IntelliJ
