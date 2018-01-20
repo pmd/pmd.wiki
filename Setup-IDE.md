@@ -6,7 +6,7 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
 1.  The first step is, to clone the repository to get the code:
 
-    `$ git clone https://github.com/pmd/pmd`
+    `$ git clone https://github.com/pmd/pmd.git`
 
     This creates the subfolder `pmd`, into which the repository is cloned.
 
@@ -15,6 +15,11 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
     _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
 
 2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed.
+
+3.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
+    for configuring IDE:
+
+    `$ git clone https://github.com/pmd/build-tools.git`
 
 # Eclipse
 
@@ -35,7 +40,16 @@ Now all PMD projects are imported. This might take a while. All the projects wil
 To verify, that the basics work, right-click on the `pmd-java` project and select `Run As -> JUnit Test`. If everything is well, the project will be built and the unit tests are executed.
 
 
-## Code Templates
+## Code Templates, Formatter
+
+1.  Menu `Window` -> `Preferences`
+2.  Under `Java / Code Style / Code Templates`:
+    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-codetemplates.xml` from the "build-tools" repository.
+3.  Under `Java / Code Style / Formatter`:
+    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-code-formatter.xml` from the "build-tools" repository.
+4.  Under `Java / Code Style / Clean Up`:
+    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-code-cleanup.xml` from the "build-tools" repository.
+5.  Click `Apply and Close`
 
 ## Checkstyle
 
