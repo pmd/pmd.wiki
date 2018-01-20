@@ -4,32 +4,41 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
 # Preparation
 
-The first step is, to clone the repository to get the code:
+1.  The first step is, to clone the repository to get the code:
 
-`$ git clone https://github.com/pmd/pmd`
+    `$ git clone https://github.com/pmd/pmd`
 
-This creates the subfolder `pmd`, into which the repository is cloned.
+    This creates the subfolder `pmd`, into which the repository is cloned.
 
-This first step is needed regardless which IDE you are going to use.
+    This first step is needed regardless which IDE you are going to use.
 
-_Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
+    _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
+
+2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed.
 
 # Eclipse
 
 1.  Download the latest [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads/eclipse-packages/)
 2.  Install it by extract it into a directory of your choice
 3.  Start `eclipse`. You'll be asked for a workspace. It's recommended to use a extra, separate new workspace for PMD, because you'll import many projects. Otherwise you might clutter your existing workspace with PMD projects.
-4.  Select menu `File`, `Import...`. In the dialog, select `Maven / Existing Maven Projects` and click `Next`.
-5.  As `Root Directory` select the directory, into which PMD's repository has been cloned.
-6.  Then click `Select All` and then `Finish`.
+4.  Close the welcome screen, if it is shown.
+5.  Select menu `File`, `Import...`. In the dialog, select `Maven / Existing Maven Projects` and click `Next`.
+6.  As `Root Directory` select the directory, into which PMD's repository has been cloned.
+7.  Then click `Select All` and then `Finish`.
 
-Now all PMD projects are imported. This might take a while.
+You might be asked about a missing m2e connectors for the scala plugin. You can simply select `Resolve All Later` and ignore this problem for now.
+
+Now all PMD projects are imported. This might take a while. All the projects will appear on the left inside the `Package Explorer`.
+
+## Running unit tests
+
+To verify, that the basics work, right-click on the `pmd-java` project and select `Run As -> JUnit Test`. If everything is well, the project will be built and the unit tests are executed.
+
 
 ## Code Templates
 
 ## Checkstyle
 
-## Running unit tests
 
 
 # IntelliJ
