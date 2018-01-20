@@ -62,8 +62,10 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 5.  Install the next plugin for the URL `http://m2e-code-quality.github.com/m2e-code-quality/site/latest`
 6.  This time, select only "Checkstyle configuration plugin for M2Eclipse" and click `Next`
 7.  Restart eclipse if you are requested to do so.
+8.  Finally right click on one project in the package explorer. Select `Maven / Update project...` in the context 
+    menu. In the dialog, select all projects and click `OK`.
 
-
+**TODO**: checkstyle config doesn't seem to work with the latest checkstyle plugin...
 
 # IntelliJ
 
