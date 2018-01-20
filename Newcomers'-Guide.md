@@ -73,9 +73,17 @@ add the label "is:WIP" (work in progress) to the pull request.
 
 # 7. Wait for the review
 
+Now you need to wait a bit. One of the maintainers or other contributors will have a look at your pull request.
+There are two possible outcomes of the review:
+* The PR is accepted as is and is finally merged into the master branch.
+* The PR is not accepted in the first round and some changes are requested. In that case, you can add additionally commits to your branch and push the branch afterwards. Let the reviewer know, that you have fixed/changed the PR.
 
+While you are waiting for the review, you can also have a look at other PRs and review those. This not only helps the maintainers, it's also another way to learn PMD's code base.
 
 # 8. Further work
+
+**Awesome!** Your pull request has been accepted.
+Now you can go on with another issue or with a new feature.
 
 
 
