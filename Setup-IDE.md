@@ -114,3 +114,8 @@ Right click in the editor window and select "Run as -> Java Application".
 *   Right click on "pmd-java" and do the same (generate sources)
 *   Right click on "pmd-java" and select "Run 'All Tests'"
 
+
+## Known Issues
+
+*   Some compilation errors: IntelliJ doesn't seem to automatically run the "generate sources" phase for the sub modules. You'll need to execute this manually.
+*   If not all modules are appearing, maybe the wrong maven profile has been selected. To fix this, go to menu `File -> Project Structure...` and select on the left side "Modules". Use the plus button, to add any missing module.
