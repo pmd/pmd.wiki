@@ -65,12 +65,22 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 8.  Finally right click on one project in the package explorer. Select `Maven / Update project...` in the context 
     menu. In the dialog, select all projects and click `OK`.
 
-**TODO**: checkstyle config doesn't seem to work with the latest checkstyle plugin...
+**TODO**: checkstyle config doesn't seem to work with the latest checkstyle plugin... See [build-tools#5](https://github.com/pmd/build-tools/issues/5).
 
 ## Other settings
 
 *   Consider displaying the white space characters: Window, Preferences; General / Editors / Text Editors: Show whitespace characters
 *   Insert spaces for tabs also in text files: Window, Preferences; General / Editors / Text Editors: Insert spaces for tabs
+
+## Executing the Designer
+
+Open the class `net.sourceforge.pmd.util.fxdesigner.Designer` via menu "Navigate / Open Type...". Make sure, the class is from the `fxdesigner` package.
+
+The Designer uses JavaFX. But due to a big in Java9, JavaFX is not available. Therefore, you first need to add
+a java8 JRE to eclipse: Menu `Window`, `Preferences`. Then under "Java / Installed JREs" use the "Add..." button to
+add a java8 JRE.
+
+Right click in the editor window and select "Run as -> Java Application".
 
 ## Known Issues
 
@@ -85,5 +95,22 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
     2.   In eclipse, close the project "pmd-apex-jorje". That way, eclipse will use the jar file from the
          local maven repository instead of the project.
 
-# IntelliJ
+# IntelliJ IDEA
+
+1.  Download the community edition of IntelliJ IDEA from [jetbrains](https://www.jetbrains.com/idea/download/).
+2.  Install it, that means, extract the archive
+3.  Start it with `bin/idea.sh`
+4.  In the startup dialog, choose `Import Project` and select the folder, into which PMD's repository has been cloned.
+5.  Confirm, that you want to import the project from external Maven model.
+6.  You can keep the default settings.
+7.  In the dialog `Select Profiles`, make sure, to select the following maven profiles:
+    `jdk8-modules`. Otherwise, not all PMD modules will be available.
+8.  In a later dialog, select the path to your installed Java JDK. Use at least Java 8.
+9.  Finish the wizard and wait a bit, until all PMD modules appear on the left.
+
+## Running Unit Tests
+
+*   Right click on "pmd-core" and select "Maven -> Generate Sources and Update Folders"
+*   Right click on "pmd-java" and do the same (generate sources)
+*   Right click on "pmd-java" and select "Run 'All Tests'"
 
