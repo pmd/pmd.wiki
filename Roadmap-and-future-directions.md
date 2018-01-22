@@ -24,30 +24,40 @@ The topics listed here will eventually moved to the Project Ideas pages.
 
 Mature descriptions available:
 
-*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#full-antlr-support)
 *   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
-*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-&-Status#auto-fixable-issues)
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
+*   [Automated regression tests against real-world projects](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#automated-regression-tests-against-real-world-projects)
 
 Inception phase:
 
-*   Single Jar release: [See below](#single-jar-release)
-*   Miscellaneous changes: [See below](#miscellaneous-changes)
-*   Rule Ideas: [See below](#rule-ideas)
-*   Further thoughs: [See below](#further-thoughts)
-*   Code Cleanups: [See below](#code-cleanups)
-*   Better documentation: [See below](#better-documentation)
-*   Performance / Incremental analysis: [See below](#performance--incremental-analysis)
-*   Further modularization: [See below](#further-modularization)
-*   Complete XML based language modules: [See below](#complete-xml-based-language-modules)
-*   UI Tools: [See below](#ui-tools)
-*   Eclipse Plugin: [See below](#eclipse-plugin)
-*   More Languages: [See below](#more-languages)
+*   [Single Jar release](#single-jar-release)
+*   [Miscellaneous changes](#miscellaneous-changes)
+*   [Rule Ideas](#rule-ideas)
+*   [Further thoughts](#further-thoughts)
+*   [Code Cleanups](#code-cleanups)
+*   [Better documentation](#better-documentation)
+*   [Performance / Incremental analysis](#performance--incremental-analysis)
+*   [Further modularization](#further-modularization)
+*   [Complete XML based language modules](#complete-xml-based-language-modules)
+*   [UI Tools](#ui-tools)
+*   [Eclipse Plugin](#eclipse-plugin)
+*   [More Languages](#more-languages)
 *   [Data Flow Analysis and Control Flow Graph](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph)
 *   [Add Support for TypeScript](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#add-support-for-typescript)
 *   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
 *   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
 *   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
+*   [UI - New improved Designer](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---new-improved-designer)
+*   [UI - RuleSet Builder](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---ruleset-builder)
+*   [Support Java 10](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-java-10)
+*   [Security Rules for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#security-rules-for-java)
+*   [Support Language Server Protocol](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-language-server-protocol)
+*   [Multifile Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multifile-analysis)
+
+Archive / Taken:
+
+*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#full-antlr-support)
+*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#auto-fixable-issues)
 
 
 ## Single Jar release
