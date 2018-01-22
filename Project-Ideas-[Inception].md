@@ -2,6 +2,21 @@ This document provides brief descriptions of candidate projects that are still i
 
 Once mature, these ideas are promoted to [this document](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
 
+# Table of Contents
+
+*   [Data Flow Analysis and Control Flow Graph](#data-flow-analysis-and-control-flow-graph)
+*   [Add Support for TypeScript](#add-support-for-typescript)
+*   [Dead Code Detection](#dead-code-detection)
+*   [Clean Code Ruleset](#clean-code-ruleset)
+*   [Multiple languages mixed](#multiple-languages-mixed)
+*   [UI - New improved Designer](#ui---new-improved-designer)
+*   [UI - RuleSet Builder](#ui---ruleset-builder)
+*   [Support Java 10](#support-java-10)
+*   [Security Rules for Java](#security-rules-for-java)
+*   [Support Language Server Protocol](#support-language-server-protocol)
+*   [Multifile Analysis](#multifile-analysis)
+
+
 
 # Data Flow Analysis and Control Flow Graph
 
