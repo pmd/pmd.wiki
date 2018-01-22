@@ -146,3 +146,14 @@ https://microsoft.github.io/language-server-protocol/
 
 Vision: PMD as a Service.
 
+# Multifile Analysis
+
+Currently PMD analyzes source file by source file. If it would have an overview of the whole project (all files that are being currently analyzed), we could improve
+
+*   Metrics - some metrics depend on the whole project, e.g. they relate the class size to the project size like number of classes.
+*   Better symbol analysis:
+    
+    Currently PMD only looks at one source file at a time. Instead, it should resolve symbols across classes. This
+    will eliminate some open bugs and enable a lot more rules to be written. However, it'll taken some doing, because 
+    it'll require parsing of class files. Lots of work here.
+
