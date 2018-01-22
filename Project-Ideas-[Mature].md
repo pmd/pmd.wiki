@@ -126,6 +126,8 @@ Failures during analysis fail the build. Analysis diffs are commented back to th
 
 Once the PR is merged, a new snapshot is uploaded, and a new baseline is stored.
 
+The analysis is automated via a travis job, that is automatically executed for each push to the repository and each pull request. It should also be possible to run the same analysis locally and a vendor lock-in into travis should be avoided.
+
 #### Desirable skills
 
 Basic Shell Scripting, Basic Ruby
