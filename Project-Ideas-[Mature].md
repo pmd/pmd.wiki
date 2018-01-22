@@ -2,9 +2,11 @@ This document provides brief descriptions of candidate projects for undergrad st
 
 The objective is to define clearly the objective, identified tasks to perform, and expected output.
 
-**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D) and on the more general [Roadmap page](https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions). Older ideas, already taken can be found [here for 2017](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status).
+**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found at [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D) and on the more general [Roadmap page](https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions).
 
-Helpful info:
+Older ideas, already taken can be found at [GSoC 2017 Taken Ideas Archive & Status](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status).
+
+**Helpful info:**
 
 ![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
 * [General PMD GSoC Page](https://github.com/pmd/pmd/wiki/%5BGSoC%5D-Google-Summer-of-Code)
