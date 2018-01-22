@@ -104,6 +104,8 @@ Package management, build automation.
 
 # Automated regression tests against real-world projects
 
+See also [#360](https://github.com/pmd/pmd/issues/360)
+
 #### Rationale
 
 As we work on PMD, we add new rules, update the language grammars to newer versions, and improve upon existing rules and analysis subsystems (Control Flow, Symbol Table, Type Resolution, etc.). We try to make our testing of these changes as extensive as possible, but we can come short of imagination, leading to defects after release; which at the very least are false positive / negatives, but can range all the way up to application crashes.
