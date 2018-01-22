@@ -32,7 +32,6 @@ Mature descriptions available:
 Inception phase:
 
 *   Single Jar release: [See below](#single-jar-release)
-*   Better symbol analysis: [See below](#better-symbol-analysis)
 *   Miscellaneous changes: [See below](#miscellaneous-changes)
 *   Rule Ideas: [See below](#rule-ideas)
 *   Further thoughs: [See below](#further-thoughts)
@@ -74,18 +73,11 @@ CPD support, that is, leave out those that only have CPD support.
 
 
 
-## Better symbol analysis
-
-Currently PMD only looks at one source file at a time.  Instead, it should resolve symbols across classes.
-This will eliminate some open bugs and enable a lot more rules to be written. However, it'll taken some doing,
-because it'll require parsing of class files. Lots of work here.
-
 
 ## Miscellaneous changes
 
 **These are things which really should be done, but just haven't been gotten to yet:**
 
-*   Enhance Rule Designer to allow testing of the violation suppress Regex and XPath.
 *   Need a JUnit test to check for "dead" Rules, that is those not used by any RuleSet.
 *   Rule JUnit tests should verify the Test class follows expected naming
     conventions just like the Rules need to.
@@ -109,7 +101,7 @@ because it'll require parsing of class files. Lots of work here.
 
 **These are food for thought, perhaps future items.  If you think you'd like to
 work on one of these, check with pmd-devel to see what the current thoughts
-on the topic.**
+are on the topic.**
 
 *   CPD needs work on use of Language. It currently is hardcoded to only
     handled Java 1.4. Integrate CPD needs into core PMD where appropriate.
@@ -132,7 +124,7 @@ on the topic.**
     node.  For example, ASTStatement.jjtGetParent() to return a JavaNode,
     instead of a Node.  This is a rather huge change, as the Node interface is
     one of the pervasive things in the PMD code base.  Is the extra work of using
-    the Node interface with properly with generics, worth the omission of
+    the Node interface properly with generics, worth the omission of
     occasional some casting?
 
 *   Should multiple Languages be able to claim a single source file?  Imagine
@@ -142,7 +134,8 @@ on the topic.**
     mapping is not 1-1, but 1-many, we'd need to deal with this accordingly.
 
 *   Additional changes to Rule organization within RuleSets as discussed on
-    [this forum thread](https://sourceforge.net/p/pmd/discussion/188194/thread/b840897c/).
+    [this forum thread](https://sourceforge.net/p/pmd/discussion/188194/thread/b840897c/):
+    Separate Rule and RuleRefs, e.g. categories only contain rules, all other rulesets only contain rule refs. But what about custom rules?
     
 *   Figure out a way to allow Rules to deal with parentheses and blocks, which
     introduce certain repetitive (and generally ignorable for most Rules)
@@ -151,7 +144,7 @@ on the topic.**
     "normalized" AST structure can be created which will make the AST appear
     consistent regardless of how many parens are presented, or how many blocks
     have been created (e.g. default block inserted, duplicates collapsed).
-    This should be configurable on per Rule basis similar to TR and SymbolTable.
+    This should be configurable on per Rule basis similar to TypeResolution and SymbolTable.
 
 ## Code cleanups
 
