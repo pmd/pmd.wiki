@@ -62,7 +62,6 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 * [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 * [Andreas Dangel](https://github.com/adangel)
 
-#### Possible Student
 
 
 # Easy installation packages
