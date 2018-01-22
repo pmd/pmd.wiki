@@ -1,3 +1,6 @@
+![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
+
+
 ## Current Year: 2018
 
 Getting started with the [[Newcomers' Guide]].
@@ -10,10 +13,15 @@ See the following pages
 *   [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
 *   [[Roadmap and future directions|Roadmap and future directions]]
 
+### Helpful info
+* [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
+* [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
+
+
 ### Timeline
 https://developers.google.com/open-source/gsoc/timeline
 
-> **January 4 17:00 UTC 	Mentoring organizations can begin submitting applications to Google**
+> --> **January 4 17:00 UTC 	Mentoring organizations can begin submitting applications to Google** <--
 >
 > January 23 17:00 UTC 	Mentoring organization application deadline
 >
