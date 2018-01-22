@@ -116,7 +116,7 @@ An innovative approach allows to define PMD rules using a single XPath expressio
 **Application Instructions**
 
 Although PMD is a mature project there are plenty of opportunities to improve and build upon existing features.
-We've collected already many ideas in our [Wiki](https://github.com/pmd/pmd/wiki).
+We've collected already many ideas in our [Wiki](https://github.com/pmd/pmd/wiki/%5BGSoC%5D-Google-Summer-of-Code).
 
 We have two kinds of idea lists:
 
