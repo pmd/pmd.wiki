@@ -2,27 +2,6 @@ This document provides brief descriptions of candidate projects for undergrad st
 
 The objective is to define clearly the objective, identified tasks to perform, and expected output.
 
-**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found [here](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
-
-Helpful info:
-
-![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
-* [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
-* [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
-* [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
-    * April 3 16:00 UTC: All proposals must be submitted
-    * April 3 - 16: Review all submitted student proposals
-    * April 17, 16:00 UTC: Deadline to submit slot requests
-    * May 4, 2017: Student Projects Announced
-
-**Current Status:**
-
-We are in the process of reviewing your proposals.
-
-_Please note, that we expect to have only limited seats available for GSoC. We have only two mentors, which limits the students, we can accept for the GSoC program also to at most two students._
-
-
-
 #### Table of Contents:
 1. [Full Antlr Support](#full-antlr-support)
 1. [Auto fixable issues](#auto-fixable-issues)  
