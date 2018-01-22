@@ -71,9 +71,9 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 
 There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD including all dependencies.
 
-For many different operating systems, there are many packages. The goal would be, to produce an easier to install package, like a Debian .deb-archive, a Windows install executable, or provide recipies for [Chocolatey](https://chocolatey.org/), [Homebrew](http://brew.sh/), ...
+For many different operating systems, there are many packages. The goal would be, to produce an easier to install package, like a Debian .deb-archive, a Windows install executable (e.g. via [nullsoft scriptable install system](http://nsis.sourceforge.net), or provide recipies for [Chocolatey](https://chocolatey.org/), [Homebrew](http://brew.sh/), [Fink](http://finkproject.org), [Snappy](https://snapcraft.io/)...
 
-Related bug tickets:
+Related (old) feature requests:
 *   [#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)
 *   <strike>[#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)</strike> Chocolatey already provides a package: https://chocolatey.org/packages/pmd | https://github.com/AnthonyMastrean/chocolateypackages/tree/master/packages/pmd
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
@@ -84,11 +84,14 @@ Easier access by developers to PMD. Keeping up to date with latest versions is f
 
 #### Expected outcome
 
-Official packages and formulas are made available, at the very least for Homebrew, Chocolatey and Debian-based Linux. Keeping them up to date and published is stream-lined in our Maven build process. The deb package is hosted at launchpad for at least debian and ubuntu.
+Official packages and formulas are made available for at least one system.
+Keeping them up to date and published is stream-lined in our Maven build process.
+The deb package would be hosted at launchpad for at least debian and ubuntu, other packages could be hosted
+for download at our sourceforge space or at bintray.
 
 #### Desirable skills
 
-Basic Shell Scripting, Intermediate Maven usage
+Basic Shell Scripting, Intermediate Maven usage, Multi-OS
 
 #### What the student will learn
 
