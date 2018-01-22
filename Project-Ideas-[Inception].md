@@ -7,11 +7,11 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 
 Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
 us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
-(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently in CVS
-in the net.sourceforge.pmd.dfa packages, and we're going through it now figuring out what rules we can write
+(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently
+in the [net.sourceforge.pmd.lang.java.dfa](https://github.com/pmd/pmd/tree/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/dfa) packages, and we're going through it now figuring out what rules we can write
 that use it.  We should be able to use it to simplify some current rules, as well.
 
-The Data Flow Analysis framework needs a revamp. There are a number of existing issues and areas of improvement yet to be explored.
+The Data Flow Analysis framework needs a revamp, since it has not been updated for java > 1.5 (e.g. it doesn't support foreach loops). There are a number of existing issues and areas of improvement yet to be explored.
 
 Ideas:
 *   Improve tools to visualize and develop rules based on DFA
@@ -32,7 +32,7 @@ Taking this concept further to provide a **Control Flow Graph (CFG)**:
 *   Determine the call graph (by whom is this method called)
 *   Not only within a class, but within the complete analyzed context. E.g., one class calls another class.
 *   This allows to develop more complex guarding rules, e.g.: The required check is performed in a super class.
-    See the rule [ApexCRUDViolation](https://pmd.github.io/pmd-5.5.3/pmd-apex/rules/apex/security.html#ApexCRUDViolation):
+    See the rule [ApexCRUDViolation](https://pmd.github.io/latest/pmd_rules_apex_security.html#apexcrudviolation):
     Before performing a SOQL/SOSL/DML operation, an access check must be done. But this check does not need to be
     in the same class, but can be in a utility class or super class. Having CFG to verify this, will reduce
     false positives reported by this rule.
@@ -82,15 +82,6 @@ TODO needs more detail...
 **Skills required/preferred:**
 
 
-# Low hanging fruits
-
-TODO
-maybe we find some (old) bugs…
-
-**Expected outcome:**
-
-**Skills required/preferred:**
-
 # Multiple languages mixed
 
 Some languages, like JSP, allow embedding a different language, e.g. JavaScript.
@@ -100,4 +91,58 @@ So, there is some kind of context switching needed in PMD.
 Other examples: PHP, VisualForce, Lightning.
 
 See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
+
+
+# UI - New improved Designer
+
+The Designer is a UI developer tool, that helps in writing new PMD rules or examine existing rules. It supports all the languages PMD supports and provides the source as an abstract syntax tree (AST). You can write XPath expressions that are executed directly against the AST in order to develop new XPath based rules.
+
+With PMD 6, we have now a JavaFX based Designer which provided a modern base for further enhancements.
+
+Issue [#714](https://github.com/pmd/pmd/issues/714) lists already a couple of improvements.
+
+# UI - RuleSet Builder
+
+If users want to create a custom ruleset (which is recommended), they need to manually compose such a ruleset in a text/xml editor. There is no GUI support at the moment.
+
+The eclipse plugin comes closes to such a UI tool, but it is not very intuitive to use.
+
+A Graphical ruleset builder would support the user in
+
+a) create a custom ruleset using built-in rules
+b) configure the rules to their own needs (e.g. set property values, set include/exclude patterns)
+c) support custom rules (will need some classpath/classloader magic)
+d) validate/migrate old rulesets, e.g. migrating from PMD 5.x to PMD 6, where we moved the rules into categories.
+
+It would allow to simply create your own custom ruleset by selecting the rules you want. Similar like the configuration of checkstyle within eclipse.
+
+# Support Java 10
+
+See [#743](https://github.com/pmd/pmd/issues/743)
+
+The most important change in Java 10 will be [JEP 286: Local-Variable Type Inference](http://openjdk.java.net/jeps/286):
+
+```
+var list = new ArrayList<String>();  // infers ArrayList<String>
+var stream = list.stream();          // infers Stream<String>
+```
+
+This change is impacting type resolution support.
+
+# Security Rules for Java
+
+We currently have no rule for the security category for Java.
+
+Examples for such:
+
+*   https://github.com/GDSSecurity/GDS-PMD-Security-Rules (Note: this is GPL licensed...)
+*   [OWASP](https://www.owasp.org/) provides a top-10 list of security issues (e.g. SQL injection)
+*   (In)correct usage of the java cryptography APIs (e.g. hard-coded passwords, usage of weak algorithms, ...)
+
+
+# Support Language Server Protocol
+
+https://microsoft.github.io/language-server-protocol/
+
+Vision: PMD as a Service.
 
