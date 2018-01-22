@@ -24,7 +24,7 @@ The topics listed here will eventually moved to the Project Ideas pages.
 
 Mature descriptions available:
 
-*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-&-Status#full-antlr-support)
+*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#full-antlr-support)
 *   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
 *   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-&-Status#auto-fixable-issues)
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
