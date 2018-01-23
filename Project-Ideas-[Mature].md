@@ -10,6 +10,7 @@ Older ideas, already taken can be found at [GSoC 2017 Taken Ideas Archive & Stat
 
 ![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
 * [General PMD GSoC Page](https://github.com/pmd/pmd/wiki/%5BGSoC%5D-Google-Summer-of-Code)
+* [Newcomers' Guide](https://github.com/pmd/pmd/wiki/Newcomers%27-Guide)
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
