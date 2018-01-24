@@ -21,11 +21,11 @@ See the following pages
 ### Timeline
 https://developers.google.com/open-source/gsoc/timeline
 
-> --> **January 4 17:00 UTC 	Mentoring organizations can begin submitting applications to Google** <--
+> January 4 17:00 UTC 	Mentoring organizations can begin submitting applications to Google
 >
 > January 23 17:00 UTC 	Mentoring organization application deadline
 >
-> January 23 - February 11 	Google program administrators review organization applications
+> --> **January 23 - February 11 	Google program administrators review organization applications** <--
 >
 > February 12 	List of accepted mentoring organizations published
 >
