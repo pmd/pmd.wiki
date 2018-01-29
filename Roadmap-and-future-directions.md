@@ -28,6 +28,8 @@ Mature descriptions available:
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
 *   [Automated regression tests against real-world projects](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#automated-regression-tests-against-real-world-projects)
 *   [Support Java 10](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#support-java-10)
+*   [UI - New improved Designer](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#ui---new-improved-designer)
+
 
 Inception phase:
 
@@ -48,7 +50,6 @@ Inception phase:
 *   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
 *   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
 *   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
-*   [UI - New improved Designer](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---new-improved-designer)
 *   [UI - RuleSet Builder](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---ruleset-builder)
 *   [Security Rules for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#security-rules-for-java)
 *   [Support Language Server Protocol](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-language-server-protocol)
