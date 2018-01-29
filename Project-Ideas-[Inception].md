@@ -133,7 +133,7 @@ It would allow to simply create your own custom ruleset by selecting the rules y
 
 # Support Java 10
 
-Implement Java 10's Local-Variable Type Inference
+**Implement Java 10's Local-Variable Type Inference**
 
 
 **Rationale**
@@ -179,7 +179,7 @@ Using a fresh Java 10 feature, Dealing with Java Language Specification
 
 *    This project is also in our issue tracker: See [#743](https://github.com/pmd/pmd/issues/743)
 *    [JEP 286: Local-Variable Type Inference](http://openjdk.java.net/jeps/286)
-*    [Java 10 downloads](http://jdk.java.net/10/) (pre-releases)
+*    [Java 10 downloads](http://jdk.java.net/10/) (pre-releases), [Java 10 project](http://openjdk.java.net/projects/jdk/10/)
 
 
 # Security Rules for Java
