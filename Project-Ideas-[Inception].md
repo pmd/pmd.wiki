@@ -9,7 +9,6 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 *   [Dead Code Detection](#dead-code-detection)
 *   [Clean Code Ruleset](#clean-code-ruleset)
 *   [Multiple languages mixed](#multiple-languages-mixed)
-*   [UI - New improved Designer](#ui---new-improved-designer)
 *   [UI - RuleSet Builder](#ui---ruleset-builder)
 *   [Security Rules for Java](#security-rules-for-java)
 *   [Support Language Server Protocol](#support-language-server-protocol)
@@ -105,41 +104,6 @@ So, there is some kind of context switching needed in PMD.
 Other examples: PHP, VisualForce, Lightning.
 
 See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
-
-
-# UI - New improved Designer
-
-#### Rationale
-
-The Designer is a UI developer tool, that helps in writing new PMD rules or examine existing rules. It supports all the languages PMD supports and displays the source as an abstract syntax tree (AST). You can write XPath expressions that are executed directly against the AST in order to develop new XPath based rules.
-
-With PMD 6, we have now a JavaFX based Designer which provides a modern base for further enhancements.
-The issue [#714](https://github.com/pmd/pmd/issues/714) lists already a couple of improvements.
-
-#### Impact
-
-The Designer is essential in gaining new contributions and rules. It is an important tool during the complete
-process of developing new rules and bugfixing existing rules. Since the Designer is language agnostic, it the one
-tool that can be used for all languages PMD supports.
-
-#### Expected Outcome
-
-An easy to use Designer GUI application. A documentation (updated documentation) on how to use it, like an example guide of creating a new rule with the help of the designer.
-
-#### Desirable Skills
-
-Java, JavaFX, XPath, Interest in getting to now additional languages (Apex, PLSQL, JavaScript, ...)
-
-#### What the student will learn
-
-JavaFX GUI design, Integration of an existing Java tool (in this case PMD) via its API
-
-
-#### Proposed Mentors
-
-*   [Andreas Dangel](https://github.com/adangel)
-
-
 
 # UI - RuleSet Builder
 
