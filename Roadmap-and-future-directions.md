@@ -27,6 +27,7 @@ Mature descriptions available:
 *   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
 *   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
 *   [Automated regression tests against real-world projects](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#automated-regression-tests-against-real-world-projects)
+*   [Support Java 10](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#support-java-10)
 
 Inception phase:
 
@@ -49,7 +50,6 @@ Inception phase:
 *   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
 *   [UI - New improved Designer](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---new-improved-designer)
 *   [UI - RuleSet Builder](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---ruleset-builder)
-*   [Support Java 10](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-java-10)
 *   [Security Rules for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#security-rules-for-java)
 *   [Support Language Server Protocol](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-language-server-protocol)
 *   [Multifile Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multifile-analysis)
