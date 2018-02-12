@@ -25,11 +25,11 @@ https://developers.google.com/open-source/gsoc/timeline
 >
 > January 23 17:00 UTC 	Mentoring organization application deadline
 >
-> --> **January 23 - February 11 	Google program administrators review organization applications** <--
+> January 23 - February 11 	Google program administrators review organization applications
 >
 > February 12 	List of accepted mentoring organizations published
 >
-> February 12 - March 12 	Potential student participants discuss application ideas with mentoring organizations
+> --> **February 12 - March 12 	Potential student participants discuss application ideas with mentoring organizations** <--
 >
 > March 12 16:00 UTC 	Student application period begins
 >
