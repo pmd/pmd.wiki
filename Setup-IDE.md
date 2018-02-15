@@ -137,12 +137,12 @@ If you don't have the Checkstyle plugin:
 Once you have the Checkstyle plugin:
 
 * Open `File > Settings` and navigate to "Other settings > Checkstyle" on the left
+* Make sure to select the latest Checkstyle version and click Apply
 * Add a configuration file with the Add button on the right
-* Tick "Use a Checkstyle file accessible via HTTP" and enter the following URL:
+* Choose a descriptive name, then tick "Use a Checkstyle file accessible via HTTP" and enter the following URL:
 ```
 https://raw.githubusercontent.com/pmd/build-tools/master/config/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
 ```
-* The config file currently fails to load, see [pmd/build-tools#6](https://github.com/pmd/build-tools/issues/6)
 
 ## Formatter and inspection configuration
 
