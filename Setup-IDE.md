@@ -2,6 +2,14 @@ This guide explains, how to import PMD into your favorite IDE and start hacking.
 
 _Note: this is WIP - once this documentation is matured, it will be moved to the official documentation._
 
+# Table of Contents
+
+1. [Preparation](#preparation)
+2. [Eclipse](#eclipse) 
+3. [IntelliJ Idea](#intellij-idea)
+
+
+
 # Preparation
 
 1.  The first step is, to clone the repository to get the code:
@@ -20,6 +28,8 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
     for configuring IDE:
 
     `$ git clone https://github.com/pmd/build-tools.git`
+
+4.  To make sure your Maven environment is set-up, run once `mvn install`. This will help with Maven IDE integrations. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
 
 # Eclipse
 
@@ -76,9 +86,8 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 
 Open the class `net.sourceforge.pmd.util.fxdesigner.Designer` via menu "Navigate / Open Type...". Make sure, the class is from the `fxdesigner` package.
 
-The Designer uses JavaFX. But due to a big in Java9, JavaFX is not available. Therefore, you first need to add
-a java8 JRE to eclipse: Menu `Window`, `Preferences`. Then under "Java / Installed JREs" use the "Add..." button to
-add a java8 JRE.
+The Designer uses JavaFX. But due to a bug in Java9, JavaFX is not available. Therefore, you first need to add
+a java8 JRE to eclipse: Menu `Window`, `Preferences`. Then under "Java / Installed JREs" use the "Add..." button to add a java8 JRE.
 
 Right click in the editor window and select "Run as -> Java Application".
 
@@ -110,12 +119,49 @@ Right click in the editor window and select "Run as -> Java Application".
 
 ## Running Unit Tests
 
+* Open a terminal (Alt + F12 for the integrated terminal) and execute `mvn compile`  
 *   Right click on "pmd-core" and select "Maven -> Generate Sources and Update Folders"
 *   Right click on "pmd-java" and do the same (generate sources)
 *   Right click on "pmd-java" and select "Run 'All Tests'"
+* You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9. 
 
+## Setting up Checkstyle
+
+If you don't have the Checkstyle plugin:
+
+* Open `File > Settings` and navigate to "Plugins" on the left
+* Click on "Browse repositories" on the bottom
+* Search for "Checkstyle-IDEA" and click "Install"
+* When done, restart IJ
+
+Once you have the Checkstyle plugin:
+
+* Open `File > Settings` and navigate to "Other settings > Checkstyle" on the left
+* Add a configuration file with the Add button on the right
+* Tick "Use a Checkstyle file accessible via HTTP" and enter the following URL:
+```
+https://raw.githubusercontent.com/pmd/build-tools/master/config/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
+```
+* The config file currently fails to load, see [pmd/build-tools#6](https://github.com/pmd/build-tools/issues/6)
+
+## Formatter and inspection configuration
+
+Take some time to tweak your code style settings (formatter) so that it conforms with our Checkstyle config. To do that, go to `File > Settings` then navigate to "Editor > Code Style > Java".
+
+Similarly, configure your inspections so that they conform to the code style, for example flagging switch statements with no `default` case. This takes some time but can make your code much cleaner.
+To do that, go to `File > Settings` then navigate to "Inspections > Java".
+ 
+
+## Running the designer
+
+* We recommend creating and saving a new run configuration (see [IJ doc](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html)), using the "Application" template. On IJ < 2017.3, there is also a "JavaFX Application" template.
+* When editing the run configuration, add `-v` to the program arguments, to get debug output
+* Be sure to use the classpath of the `pmd-ui` module
 
 ## Known Issues
 
-*   Some compilation errors: IntelliJ doesn't seem to automatically run the "generate sources" phase for the sub modules. You'll need to execute this manually.
-*   If not all modules are appearing, maybe the wrong maven profile has been selected. To fix this, go to menu `File -> Project Structure...` and select on the left side "Modules". Use the plus button, to add any missing module.
+*   Some compilation errors: IntelliJ doesn't seem to automatically run the "generate sources" phase for the sub-modules. You'll need to execute this manually: `mvn generate-sources`
+* When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath when running. You need to run `mvn process-resources -pl pmd-ui`. 
+* As a quickfix for the two problems above, `mvn compile` is quick to execute when your Ivy dependency cache is up-to-date.
+*   If not all modules are appearing, maybe the wrong maven profile has been selected. To fix this, go to menu `View > Maven Projects` and tick the right profiles for your jdk configuration. If you're using JRE 8 (recommended with IJ for PMD), you should tick `jdk8-modules` and `jdk9-disabled`.
+* If, when building the whole project, IJ fails on `pmd-scala`, remove the module from `File > Project Structure...` .
