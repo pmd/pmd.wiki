@@ -52,7 +52,7 @@ Full Type Resolution greatly empowers PMD to perform far more complex and accura
 
 #### Expected outcome
 
-All appropriate nodes of the AST can know their produced types. At least one new rule is produced to shows this working. A proper performance analysis has been performed to consider on-demand type resolution.
+All appropriate nodes of the AST can know their produced types. At least one new rule is produced to shows this working. A proper performance analysis has been performed to consider on-demand type resolution. The code is documented.
 
 #### Desirable skills
 
@@ -228,3 +228,4 @@ JavaFX GUI design, Integration of an existing Java tool (in this case PMD) via i
 #### Proposed Mentors
 
 *   [Andreas Dangel](https://github.com/adangel)
+*   [Clément Fournier](https://github.com/oowekyala)
