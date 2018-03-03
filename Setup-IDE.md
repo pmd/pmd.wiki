@@ -24,12 +24,13 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
 2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed.
 
-3.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
+3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integrations. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
+
+4.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
     for configuring IDE:
 
     `$ git clone https://github.com/pmd/build-tools.git`
 
-4.  To make sure your Maven environment is set-up, run once `mvn install`. This will help with Maven IDE integrations. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
 
 # Eclipse
 
