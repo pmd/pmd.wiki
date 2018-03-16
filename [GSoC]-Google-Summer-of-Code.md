@@ -29,9 +29,9 @@ https://developers.google.com/open-source/gsoc/timeline
 >
 > February 12 	List of accepted mentoring organizations published
 >
-> --> **February 12 - March 12 	Potential student participants discuss application ideas with mentoring organizations** <--
+> February 12 - March 12 	Potential student participants discuss application ideas with mentoring organizations
 >
-> March 12 16:00 UTC 	Student application period begins
+> --> **March 12 16:00 UTC 	Student application period begins** <--
 >
 > March 27 16:00 UTC 	Student application deadline
 >
