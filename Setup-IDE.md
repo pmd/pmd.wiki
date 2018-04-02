@@ -24,9 +24,9 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
     _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
 
-2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed.
+2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java9 in order to build PMD - older java versions are not supported.
 
-3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integrations. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
+3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integration. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
 
 4.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
     for configuring IDE:
@@ -112,21 +112,16 @@ Right click in the editor window and select "Run as -> Java Application".
 1.  Download the community edition of IntelliJ IDEA from [jetbrains](https://www.jetbrains.com/idea/download/).
 2.  Install it, that means, extract the archive
 3.  Start it with `bin/idea.sh`
-4.  In the startup dialog, choose `Import Project` and select the folder, into which PMD's repository has been cloned.
-5.  Confirm, that you want to import the project from external Maven model.
-6.  You can keep the default settings.
-7.  In the dialog `Select Profiles`, make sure, to select the following maven profiles:
-    `jdk8-modules`. Otherwise, not all PMD modules will be available.
-8.  In a later dialog, select the path to your installed Java JDK. Use at least Java 8.
-9.  Finish the wizard and wait a bit, until all PMD modules appear on the left.
+4.  In the startup dialog, choose `Import Project` and select the folder, into which PMD's repository has been cloned. Make sure, you have previously build PMD on command line via `./mvnw install`, as described in the prepration.
+5.  Select "Import from external model" and choose "Maven" down below.
+6.  You can keep the default settings, you also don't need to select any profiles.
+7.  In a later dialog, select the path to your installed Java JDK. You have to use at least Java 9 here.
+8.  Finish the wizard and wait a bit, until all PMD modules appear on the left.
 
 ## Running Unit Tests
 
-* Open a terminal (Alt + F12 for the integrated terminal) and execute `mvn compile`  
-*   Right click on "pmd-core" and select "Maven -> Generate Sources and Update Folders"
-*   Right click on "pmd-java" and do the same (generate sources)
 *   Right click on "pmd-java" and select "Run 'All Tests'"
-* You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9. 
+*   You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9. 
 
 ## Setting up Checkstyle
 
@@ -162,9 +157,7 @@ To do that, go to `File > Settings` then navigate to "Inspections > Java".
 * Be sure to use the classpath of the `pmd-ui` module
 
 ## Known Issues
-
-*   Some compilation errors: IntelliJ doesn't seem to automatically run the "generate sources" phase for the sub-modules. You'll need to execute this manually: `mvn generate-sources`
+*   Some compilation errors: If you didn't build PMD from command line outside of IDEA, then the sources, that are usually generated during the build, are not available. You can right click on the PMD project and select "Maven -> Generate Sources and Update Folders". It seems, that IDEA doesn't use the correct JDK when executing this command. Try again - it seems, it works on the second try only. After that, the folder are there, but IDEA doesn't use them. Select "Maven -> Reimport".
 * When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath when running. You need to run `mvn process-resources -pl pmd-ui`. 
 * As a quickfix for the two problems above, `mvn compile` is quick to execute when your Ivy dependency cache is up-to-date.
-*   If not all modules are appearing, maybe the wrong maven profile has been selected. To fix this, go to menu `View > Maven Projects` and tick the right profiles for your jdk configuration. If you're using JRE 8 (recommended with IJ for PMD), you should tick `jdk8-modules` and `jdk9-disabled`.
 * If, when building the whole project, IJ fails on `pmd-scala`, remove the module from `File > Project Structure...` .
