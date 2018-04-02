@@ -1,4 +1,6 @@
-This guide explains, how to import PMD into your favorite IDE and start hacking.
+This guide explains, how to import the source code of PMD into your favorite IDE and start hacking on PMD.
+
+This guide does not explain, how to use a PMD plugin in your favorite IDE, for this see, please see [Plugins](https://pmd.github.io/#plugins) and [Tools / Integrations](https://pmd.github.io/latest/pmd_userdocs_tools.html).
 
 _Note: this is WIP - once this documentation is matured, it will be moved to the official documentation._
 
