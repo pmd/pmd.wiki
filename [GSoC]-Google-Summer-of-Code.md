@@ -33,9 +33,9 @@ https://developers.google.com/open-source/gsoc/timeline
 >
 > March 12 16:00 UTC 	Student application period begins
 >
-> --> **March 27 16:00 UTC 	Student application deadline** <--
+> March 27 16:00 UTC 	Student application deadline
 >
-> April 23 16:00 UTC 	Accepted student proposals announced
+> --> **April 23 16:00 UTC 	Accepted student proposals announced** <--
 >
 > Community Bonding Period 	Students get to know mentors, read documentation, get up to speed to begin working on their projects
 >
