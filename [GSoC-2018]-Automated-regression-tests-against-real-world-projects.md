@@ -8,7 +8,7 @@
 * End-of-period goal: Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) to a gem + getting the original html diff report
 * Deliverables: A flexible and easily extensible code organization structure + original html diff report
 * Details
-  * Week1: Further design structure of the tool + Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure
+  * Week1: Further design structure of the tool + Determine the list of standard projects with specific branch/tag + Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure
   * Week2: Adding test cases for every module + Executing system commands more securely( Now I'm just using the backquote in ruby to execute the command )
   * Week3: Adding the ability to upload and download the baseline
   * Week4: Finishing the _mode_ option of the tool + the test cases for the _mode_ option
