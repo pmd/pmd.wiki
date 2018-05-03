@@ -1,10 +1,14 @@
 # Automated regression tests against real-world projects(GSoC 2018)
 ## Timeline
+### Community Bonding Period
+* Learning ruby and gem
+* Working with the Mentor on refining the project plan e.g. preliminary design structure of the tool and structure of the baseline
+* Investigating the feasibility of various options e.g. generating xref file or just simply refering to wherever the standard project is hosted
 ### First coding period (May 15, 2018 - June 15, 2018)
 * End-of-period goal: Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) to a gem + getting the original html diff report
 * Deliverables: A flexible and easily extensible code organization structure + original html diff report
 * Details
-  * Week1: Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure
+  * Week1: Further design structure of the tool + Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure
   * Week2: Adding test cases for every module + Executing system commands more securely( Now I'm just using the backquote in ruby to execute the command )
   * Week3: Adding the ability to upload and download the baseline
   * Week4: Finishing the _mode_ option of the tool + the test cases for the _mode_ option
@@ -15,5 +19,41 @@
 * Details
   * Week1: Adding more details to the diff report e.g. the time spent executing PMD on each project, timestamp and information about base and patch
   * Week2: Generating xref files for the diff report + the test cases for report details module
-  * Week3 & Week$: Parsing the changes in PMD + generating configuration dynamically
+  * Week3 & Week4: Parsing the changes in PMD + generating configuration dynamically
                     Some complex parsing may be skipped if time is short.
+## The project
+### Proposed approach
+**The project structure**  
+pmd-regression-tester  
+├── bin  
+│   └── pmd-regression-tester　　　　　<- command-line interface  
+├── config  
+│   ├── all-java.xml  
+│   ├── SOME_PMD_CONFIG.xml  
+│   ├── projectsList.txt　　　　　　　　<- contains list of standard projects  
+├── lib  
+│   ├── builders  
+│   │   ├── pmd_report_builder.rb　　　 <- Builds xml PMD reports on standard projects in the list  
+│   │   ├── diff_builder.rb　　　　　　　<- Compares base and patch PMD xml reports and generate diff intermediate results  
+│   │   ├── html_report_builder.rb　　　 <- Builds diff html reports based on intermediate results  
+│   │   ├── link_builder.rb　　　　　　　<- Builds the link points to the line of the source file which causes violations  
+│   │   └── summary_report_builder.rb　<- Aggregate diff reports for all projects  
+│   ├── parsers  
+│   │   ├── options.rb　　　　　　　　 <- Parses CLI options  
+│   │   └── projects_parser.rb　　　　　<- Parses projectsList.txt  
+│   ├── mode  
+│   │   ├── online.rb　　　　　　　　　<- The mode downloads PMD reports of master/base branch rather than generating it locally  
+│   │   ├── local.rb　　　　　　　　　　<- The mode generates both base and patch reports locally  
+│   │   └── single.rb　　　　　　　　　 <- The mode just generates patch reports  
+│   ├── project.rb　　　　　　　　　　<- Contains information about the standard project  
+│   ├── runner.rb　　　　　　　　　　<- Knits all libraries  
+│   └── violation.rb　　　　　　　　　<- Contains information about the pmd violation  
+├── resource  
+│   └── css  
+│       ├── maven-base.css  
+│       └── maven-theme.css  
+├── test  
+├── LICENSE  
+└── README.md  
+
+
