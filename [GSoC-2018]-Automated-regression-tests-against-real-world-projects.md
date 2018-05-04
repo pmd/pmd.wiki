@@ -1,4 +1,7 @@
 # Automated regression tests against real-world projects(GSoC 2018)
+
+***
+
 ## Timeline
 ### Community Bonding Period
 * Learning ruby and gem
@@ -26,28 +29,29 @@
 **The project structure**  
 pmd-regression-tester  
 ├── bin  
-│   └── pmd-regression-tester　　　　　<- command-line interface  
+│   └── pmd-regression-tester　　<- command-line interface  
 ├── config  
 │   ├── all-java.xml  
 │   ├── SOME_PMD_CONFIG.xml  
-│   ├── projectsList.txt　　　　　　　　<- contains list of standard projects  
+│   ├── projectsList.txt　　<- contains list of standard projects  
 ├── lib  
 │   ├── builders  
-│   │   ├── pmd_report_builder.rb　　　 <- Builds xml PMD reports on standard projects in the list  
-│   │   ├── diff_builder.rb　　　　　　　<- Compares base and patch PMD xml reports and generate diff intermediate results  
-│   │   ├── html_report_builder.rb　　　 <- Builds diff html reports based on intermediate results  
-│   │   ├── link_builder.rb　　　　　　　<- Builds the link points to the line of the source file which causes violations  
-│   │   └── summary_report_builder.rb　<- Aggregate diff reports for all projects  
+│   │   ├── pmd_config_builder.rb　　<- Builds dynamic PMD configs based on the change in patch  
+│   │   ├── pmd_report_builder.rb　　<- Builds xml PMD reports on standard projects in the list  
+│   │   ├── diff_builder.rb　　<- Compares base and patch PMD xml reports and generate diff intermediate results  
+│   │   ├── html_report_builder.rb　　<- Builds diff html reports based on intermediate results  
+│   │   ├── link_builder.rb　　<- Builds the link points to the line of the source file which causes violations  
+│   │   └── summary_report_builder.rb　　<- Aggregate diff reports for all projects  
 │   ├── parsers  
-│   │   ├── options.rb　　　　　　　　 <- Parses CLI options  
-│   │   └── projects_parser.rb　　　　　<- Parses projectsList.txt  
+│   │   ├── options.rb　　<- Parses CLI options  
+│   │   └── projects_parser.rb　　<- Parses projectsList.txt  
 │   ├── mode  
-│   │   ├── online.rb　　　　　　　　　<- The mode downloads PMD reports of master/base branch rather than generating it locally  
-│   │   ├── local.rb　　　　　　　　　　<- The mode generates both base and patch reports locally  
-│   │   └── single.rb　　　　　　　　　 <- The mode just generates patch reports  
-│   ├── project.rb　　　　　　　　　　<- Contains information about the standard project  
-│   ├── runner.rb　　　　　　　　　　<- Knits all libraries  
-│   └── violation.rb　　　　　　　　　<- Contains information about the pmd violation  
+│   │   ├── online.rb　<- The mode downloads PMD reports of master/base branch rather than generating it locally  
+│   │   ├── local.rb　　<- The mode generates both base and patch reports locally  
+│   │   └── single.rb　　<- The mode just generates patch reports  
+│   ├── project.rb　　<- Contains information about the standard project  
+│   ├── runner.rb　　<- Knits all libraries  
+│   └── violation.rb　　<- Contains information about the pmd violation  
 ├── resource  
 │   └── css  
 │       ├── maven-base.css  
@@ -55,5 +59,18 @@ pmd-regression-tester
 ├── test  
 ├── LICENSE  
 └── README.md  
+　　
 
-
+**The format of baseline**  
+baseline  
+├── summary.info  
+├── STANDARD_PROJECT_NAME_1  
+│   ├── report.info  
+│   └── pmd_report.xml    
+├── ......................  
+│   ├── report.info  
+│   └── pmd_report.xml    
+└── STANDARD_PROJECT_NAME_n  
+　 ├── report.info  
+　 └── pmd_report.xml  
+If we use dynamic configuration, `diff_builder` only need to filter out the rules that are not in the dynamic configuration.
