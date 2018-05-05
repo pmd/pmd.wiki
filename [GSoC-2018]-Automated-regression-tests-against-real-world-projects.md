@@ -24,6 +24,15 @@
   * Week2: Generating xref files for the diff report + the test cases for report details module
   * Week3 & Week4: Parsing the changes in PMD + generating configuration dynamically
                     Some complex parsing may be skipped if time is short.
+
+### Third coding period (​July 14, 2018 - August 14, 2018​)
+* End-of-period goal:  Deploy the report to the public and run the travis job successfully
+* Deliverables: ​The dangerfile + the complete travis job + documentation page
+* Details
+  * Week1: Learning danger + run danger with the tool locally
+  * Week2: Integration into travis ci + Uploading diff report to [GCS](https://docs.travis-ci.com/user/deployment/gcs/)
+  * Week3: Testing + fixing issues and bugs
+  * Week4: Writing documentation of the regression tester tool in https://pmd.github.io/pmd/ under "Developer Documentation"
 ## The project
 ### Proposed approach
 **The project structure**  
