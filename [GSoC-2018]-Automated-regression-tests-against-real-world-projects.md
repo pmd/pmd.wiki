@@ -30,8 +30,8 @@
 * Deliverables: ​The dangerfile + the complete travis job + documentation page
 * Details
   * Week1: Learning danger + run danger with the tool locally
-  * Week2: Integration into travis ci + Uploading diff report to [GCS](https://docs.travis-ci.com/user/deployment/gcs/)
-iIdeally, we need to upload reports to places where static pages can be displayed, e.g. github page. So we can watch the report online instead of downloading it and then browsing.
+  * Week2: Integration into travis ci + Uploading diff report to [GCS](https://docs.travis-ci.com/user/deployment/gcs/)  
+Ideally, we need to upload reports to places where static pages can be displayed, e.g. github page. So we can watch the report online instead of downloading it and then browsing.
   * Week3: Testing + fixing issues and bugs
   * Week4: Writing documentation of the regression tester tool in https://pmd.github.io/pmd/ under "Developer Documentation"
 ## The project
