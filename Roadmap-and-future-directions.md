@@ -39,7 +39,7 @@ Inception phase:
 *   [Further thoughts](#further-thoughts)
 *   [Code Cleanups](#code-cleanups)
 *   [Better documentation](#better-documentation)
-*   [Performance / Incremental analysis](#performance--incremental-analysis)
+*   [Performance](#performance)
 *   [Further modularization](#further-modularization)
 *   [Complete XML based language modules](#complete-xml-based-language-modules)
 *   [UI Tools](#ui-tools)
