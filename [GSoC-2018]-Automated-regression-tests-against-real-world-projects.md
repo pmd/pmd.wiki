@@ -37,6 +37,8 @@ Ideally, we need to upload reports to places where static pages can be displayed
 ## The project
 ### Proposed approach
 **The project structure**  
+
+```
 pmd-regression-tester  
 ├── bin  
 │   └── pmd-regression-tester　　<- command-line interface  
@@ -69,9 +71,11 @@ pmd-regression-tester
 ├── test  
 ├── LICENSE  
 └── README.md  
-　　
+```
 
 **The format of baseline**  
+
+```
 baseline  
 ├── summary.info  
 ├── STANDARD_PROJECT_NAME_1  
@@ -83,4 +87,6 @@ baseline
 └── STANDARD_PROJECT_NAME_n  
 　 ├── report.info  
 　 └── pmd_report.xml  
+```
+
 If we use dynamic configuration, `diff_builder` only need to filter out the rules that are not in the dynamic configuration.
