@@ -11,9 +11,10 @@
 * End-of-period goal: Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) to a gem + getting the original html diff report
 * Deliverables: A flexible and easily extensible code organization structure + original html diff report
 * Details
-  * Week1: Further design structure of the tool + Determine the list of standard projects with specific branch/tag + Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure
+  * Week1: Further design structure of the tool + Determine the list of standard projects with specific branch/tag + Refactoring the [script](https://github.com/djydewang/pmd-regression-tester/blob/master/run.rb) with the gem structure  
+    Status: Determining the list of standard items was deferred until the diff report can be generated.
   * Week2: Adding test cases for every module + Executing system commands more securely( Now I'm just using the backquote in ruby to execute the command )
-  * Week3: Adding the ability to upload and download the baseline
+  * Week3: Adding the ability to upload and download the baseline + Use bundler for dependency management and Investigate into ruby + unit testing and mocking frameworks + Check ruby code style with [Robocop](https://github.com/bbatsov/rubocop)
   * Week4: Finishing the _mode_ option of the tool + the test cases for the _mode_ option
 
 ### Second coding period (June 16, 2018 - July 13, 2018)
@@ -35,6 +36,8 @@ Ideally, we need to upload reports to places where static pages can be displayed
   * Week3: Testing + fixing issues and bugs
   * Week4: Writing documentation of the regression tester tool in https://pmd.github.io/pmd/ under "Developer Documentation"
 ## The project
+### Open Issues
+We execute PMD just on the source code of standard projects now, but specifiying the classpath for libraries used by the source code is also crucial for the type resolution. 
 ### Proposed approach
 **The project structure**  
 
@@ -89,4 +92,3 @@ baseline
 　 └── pmd_report.xml  
 ```
 
-If we use dynamic configuration, `diff_builder` only need to filter out the rules that are not in the dynamic configuration.
