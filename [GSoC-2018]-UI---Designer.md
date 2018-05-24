@@ -14,8 +14,9 @@
 and load and edit the XPath expression of XPath rules.
 
 ### Third Coding Period (July 14,2018 - August 14,2018)
-*End of Period Goal - Work on the Documentation for the designer.
-*Details
+* End of Period Goal - Work on the Documentation for the designer.
+
+* Details
     * Creating a Documentation with main features of the designer.
     * A Short Video Tutorial on using the designer for the first time.
 
