@@ -6,8 +6,8 @@
 * End of Period Goal -  To Implement three new features for the Designer. 
 * Details
     * Week 1 - Remove the need for refreshAST button. 
-    * Week 2-3 - Setting Up AuxClassPath. 
-    * Week 3-4 - Clean Up of XML AST. 
+    * Week 2-3 - Setting Up AuxClassPath
+    * Week 3-4 - Clean Up of XML AST/generate XPath to this node, as an easier starting point for new rules 
 
 ### Second Coding Period (June 16, 2018 - July 13, 2018)
 * End of Period Goal - Implement a feature allowing users to evaluate a rule, 
