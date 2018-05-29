@@ -2,15 +2,15 @@ This document provides brief descriptions of candidate projects for undergrad st
 
 The objective is to define clearly the objective, identified tasks to perform, and expected output.
 
-**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found at [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/ProjectIdeas-Inception) and on the more general [Roadmap page](https://github.com/pmd/pmd/wiki/ProjectRoadmap).
+**Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found at [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D) and on the more general [Roadmap page](https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions).
 
-Older ideas, already taken can be found at [GSoC 2017 Taken Ideas Archive & Status](https://github.com/pmd/pmd/wiki/TakenIdeasArchive).
+Older ideas, already taken can be found at [GSoC 2017 Taken Ideas Archive & Status](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status).
 
 **Helpful info:**
 
 ![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
-* [General PMD GSoC Page](https://github.com/pmd/pmd/wiki/GoogleSummerOfCode)
-* [Newcomers' Guide](https://github.com/pmd/pmd/wiki/NewcomersGuide)
+* [General PMD GSoC Page](https://github.com/pmd/pmd/wiki/%5BGSoC%5D-Google-Summer-of-Code)
+* [Newcomers' Guide](https://github.com/pmd/pmd/wiki/Newcomers%27-Guide)
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline) 2018

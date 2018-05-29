@@ -1,4 +1,4 @@
-# Automated regression tests against real-world projects (GSoC 2018)
+# Automated regression tests against real-world projects(GSoC 2018)
 
 ***
 

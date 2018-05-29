@@ -1,5 +1,5 @@
 # Complete type resolution for java (GSoC 2017)
-#### Proposal by [Bendegúz Nagy](https://github.com/WinterGrascph/) for implementing complete type resolution for Java, based on [this project idea](https://github.com/pmd/pmd/wiki/ProjectIdeas-Mature#complete-type-resolution-for-java).
+#### Proposal by [Bendegúz Nagy](https://github.com/WinterGrascph/) for implementing complete type resolution for Java, based on [this project idea](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java).
 
 [GSoC 2017 Final Work Product](https://github.com/pmd/pmd/commits/master?author=WinterGrascph)
 
