@@ -120,8 +120,8 @@ We've collected already many ideas in our [[Wiki|Google-Summer-of-Code]].
 
 We have two kinds of idea lists:
 
-* [Project Ideas [Mature]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D) are ready to use ideas that can be tackled immediately.
-* [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D) are ideas, that need some additional effort to properly define goals. There is even the [Roadmap](https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions) with more topics.
+* [[Project Ideas [Mature]|Project-Ideas-%5BMature%5D]] are ready to use ideas that can be tackled immediately.
+* [[Project Ideas [Inception]|Project-Ideas-%5BInception%5D]] are ideas, that need some additional effort to properly define goals. There is even the [Roadmap](https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions) with more topics.
 
 You may also suggest a project of your own or take an idea and adjust it. Please make sure to discuss it with us on [gitter](https://gitter.im/pmd/pmd), on our [mailing list](https://lists.sourceforge.net/lists/listinfo/pmd-devel) or [issue tracker](https://github.com/pmd/pmd/issues) beforehand.
 
