@@ -55,7 +55,7 @@ This project tries to address these problems through the creation of a dedicated
 * Provide custom commands to *access metrics in XPath rules*.
 
 ### Impact for PMD
-* The project will provide programmers who write rules with a *straightforward interface* to delegate the computation of various OO metrics. The simplicity of the interface is demonstrated on [this page](https://github.com/Oowekyala/pmd-metrics-framework-wiki/wiki/Overview-of-a-possible-implementation).
+* The project will provide programmers who write rules with a *straightforward interface* to delegate the computation of various OO metrics. The simplicity of the interface is demonstrated on [this page](https://github.com/oowekyala/pmd-metrics-framework-wiki/wiki/Overview-of-a-possible-implementation).
 * A *whole family of rules* could be implemented, tackling such antipatterns as Refused Parent Bequest, Feature Envy, or Tradition Breaker. This would give PMD an edge over similar software (*e.g.*  Checkstyle, inFusion).
 * *Performance constraints* on rules that use metrics will be minimized as metrics won’t need to be recomputed several times.
 * Rules that use metrics would be *made absolutely clearer*, decluttering them from the actual computation of the metrics.
