@@ -9,8 +9,8 @@ Getting started with the [[Newcomers' Guide]].
 
 See the following pages
 
-*   [[Project Ideas [Mature]|Project-Ideas-%5BMature%5D]]
-*   [[Project Ideas [Inception]|Project-Ideas-%5BInception%5D]]
+*   [Project Ideas [Mature]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
+*   [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
 *   [[Roadmap and future directions|Roadmap and future directions]]
 
 ### Helpful info

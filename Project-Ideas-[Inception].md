@@ -1,6 +1,6 @@
 This document provides brief descriptions of candidate projects that are still in their inception stage. As such, the exact scope, expected output and required knowledge to tackle such projects may still be unknown.
 
-Once mature, these ideas are promoted to [[this document|Project-Ideas-[Mature]]]
+Once mature, these ideas are promoted to [this document](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
 
 # Table of Contents
 

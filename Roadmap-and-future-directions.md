@@ -15,7 +15,7 @@ See also [CONTRIBUTING.md](https://github.com/pmd/pmd/blob/master/CONTRIBUTING.m
 ## Roadmap
 
 This roadmap contains all the different bigger ideas, that PMD's developers have in mind right now.
-Some topics are in the works already, some can be picked. See also [[Project Ideas [Inception]|Project-Ideas-[Inception]]] and [Project Ideas [Mature]|Project-Ideas-[Mature]]].
+Some topics are in the works already, some can be picked. See also [Project Ideas [Inception]](Project-Ideas-%5BInception%5D) and [Project Ideas [Mature]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D).
 
 The topics listed here will eventually moved to the Project Ideas pages.
 
@@ -24,11 +24,11 @@ The topics listed here will eventually moved to the Project Ideas pages.
 
 Mature descriptions available:
 
-*   [[Complete type resolution for Java|Project-Ideas-[Mature]#complete-type-resolution-for-java]]
-*   [[Easy installation packages|Project-Ideas-[Mature]#easy-installation-packages]]
-*   [[Automated regression tests against real-world projects|Project-Ideas-[Mature]#automated-regression-tests-against-real-world-projects]]
-*   [[Support Java 10|Project-Ideas-[Mature]#support-java-10]]
-*   [[UI - New improved Designer|Project-Ideas-[Mature]#ui---new-improved-designer]]
+*   [Complete type resolution for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#complete-type-resolution-for-java)
+*   [Easy installation packages](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#easy-installation-packages)
+*   [Automated regression tests against real-world projects](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#automated-regression-tests-against-real-world-projects)
+*   [Support Java 10](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#support-java-10)
+*   [UI - New improved Designer](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#ui---new-improved-designer)
 
 
 Inception phase:
@@ -45,21 +45,21 @@ Inception phase:
 *   [UI Tools](#ui-tools)
 *   [Eclipse Plugin](#eclipse-plugin)
 *   [More Languages](#more-languages)
-*   [[Data Flow Analysis and Control Flow Graph|Project-Ideas-[Inception]#data-flow-analysis-and-control-flow-graph]]
-*   [[Add Support for TypeScript|Project-Ideas-[Inception]#add-support-for-typescript]]
-*   [[Dead Code Detection|Project-Ideas-[Inception]#dead-code-detection]]
-*   [[Clean Code Ruleset|Project-Ideas-[Inception]#clean-code-ruleset]]
-*   [[Multiple languages mixed|Project-Ideas-[Inception]#multiple-languages-mixed]]
-*   [[UI - RuleSet Builder|Project-Ideas-[Inception]#ui---ruleset-builder]]
-*   [[Security Rules for Java|Project-Ideas-[Inception]#security-rules-for-java]]
-*   [[Support Language Server Protocol|Project-Ideas-[Inception]#support-language-server-protocol]]
-*   [[Multifile Analysis|Project-Ideas-[Inception]#multifile-analysis]]
+*   [Data Flow Analysis and Control Flow Graph](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph)
+*   [Add Support for TypeScript](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#add-support-for-typescript)
+*   [Dead Code Detection](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#dead-code-detection)
+*   [Clean Code Ruleset](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#clean-code-ruleset)
+*   [Multiple languages mixed](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multiple-languages-mixed)
+*   [UI - RuleSet Builder](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---ruleset-builder)
+*   [Security Rules for Java](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#security-rules-for-java)
+*   [Support Language Server Protocol](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#support-language-server-protocol)
+*   [Multifile Analysis](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#multifile-analysis)
 
 Archive / Taken:
 
-*   [[Full Antlr support|Taken-Ideas-Archive#full-antlr-support]]
-*   [[Auto fixable issues|Taken-Ideas-Archive#auto-fixable-issues]]
-*   [[Metrics Framework|Taken-Ideas-Archive#metrics-framework]]
+*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#full-antlr-support)
+*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#auto-fixable-issues)
+*   [Metrics Framework](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#metrics-framework)
 
 
 ## Single Jar release
