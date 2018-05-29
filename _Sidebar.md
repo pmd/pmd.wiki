@@ -7,7 +7,7 @@
     * [Project Ideas (mature stage)](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
     * [[Taken Ideas Archive and Status|Taken-Ideas-Archive]]
     * Previous editions
-      * [[Metrics Framework (2017)|[GSoC17]-Metrics-Framework]]
+      * [[Metrics Framework (2017)|[GSoC-2017]-Metrics-Framework]]
       * [[Java Type Resolution (2017)|[GSoC-2017]-Complete-type-resolution-for-Java]]
   * [[Project roadmap and feature ideas|Roadmap-and-future-directions]]
   
