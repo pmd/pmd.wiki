@@ -3,8 +3,8 @@
     * [[Automated regression tests against real-world projects (ongoing)|[GSoC-2018]-Automated-regression-tests-against-real-world-projects]]
     * [[Rule designer project (ongoing)|[GSoC-2018]-Rule-Designer]]
     * [[PMD 2018 Application|[GSoC]-PMD-Application]]
-    * [[Project ideas (inception stage)|Project-Ideas-[Inception]]]
-    * [[Project ideas (mature stage)|Project-Ideas-[Mature]]]
+    * [[Project ideas (inception stage)|Project-Ideas-[Inception%5D]]
+    * [[Project ideas (mature stage)|Project-Ideas-[Mature%5D]]
     * [[Taken Ideas Archive and Status|Taken-Ideas-Archive]]
     * Previous editions
       * [[Metrics Framework (2017)|[GSoC17]-Metrics-Framework]]
