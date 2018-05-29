@@ -57,9 +57,9 @@ Inception phase:
 
 Archive / Taken:
 
-*   [Full Antlr support](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#full-antlr-support)
-*   [Auto fixable issues](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#auto-fixable-issues)
-*   [Metrics Framework](https://github.com/pmd/pmd/wiki/%5BGSoC-2017%5D-Taken-Ideas-Archive-and-Status#metrics-framework)
+*   [[Full Antlr support|Taken-Ideas-Archive#full-antlr-support]]
+*   [[Auto fixable issues|Taken-Ideas-Archive#auto-fixable-issues]]
+*   [[Metrics Framework|Taken-Ideas-Archive#metrics-framework]]
 
 
 ## Single Jar release
