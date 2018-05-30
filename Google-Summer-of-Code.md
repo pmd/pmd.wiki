@@ -30,3 +30,4 @@ The data used for the application can be found on the page [[PMD Application|[GS
 ### 2017
 * [[Taken Ideas Archive & Status|Taken-Ideas-Archive]]
 * [[Metrics Framework Project Proposal|[GSoC 2017] Metrics Framework ]]
+* [[Java Type Resolution|[GSoC 2017] Complete type resolution for Java]]
