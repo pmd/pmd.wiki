@@ -28,5 +28,5 @@ The data used for the application can be found on the page [[PMD Application|[GS
 ## Previous Years
 
 ### 2017
-* [[Taken Ideas Archive & Status|[GSoC-2017]-Taken-Ideas-Archive-and-Status]]
-* [[Metrics Framework Project Proposal|[GSoC 2017] Metrics Framework Project Proposal]]
+* [[Taken Ideas Archive & Status|Taken-Ideas-Archive]]
+* [[Metrics Framework Project Proposal|[GSoC 2017] Metrics Framework ]]
