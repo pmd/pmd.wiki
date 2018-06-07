@@ -41,6 +41,7 @@ Ideally, we need to upload reports to places where static pages can be displayed
 ### Open Issues
 * We execute PMD just on the source code of standard projects now, but specifiying the classpath for libraries used by the source code is also crucial for the type resolution. 
 * About new rules PR, we need to perform a special regression test on it later since new rules introduce new configurations which old version pmd cannot support.
+* Now PmdTester only supports single-threading, we can improve it by using multi-threading to generate diff reports.
 ### Proposed approach
 **The project structure**  
 
