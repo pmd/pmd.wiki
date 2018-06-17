@@ -1,5 +1,6 @@
   * [[Introduction|Home]]
   * [[Google Summer of Code|Google-Summer-of-Code]]
+    * [[Newcomers' Guide]]
     * [[Automated regression tests against real-world projects (ongoing)|[GSoC-2018]-Automated-regression-tests-against-real-world-projects]]
     * [[Rule designer project (ongoing)|[GSoC-2018]-Rule-Designer]]
     * [[PMD 2018 Application|[GSoC]-PMD-Application]]

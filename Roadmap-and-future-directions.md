@@ -24,7 +24,7 @@ The topics listed here will eventually moved to the Project Ideas pages.
 
 Mature descriptions available:
 
-*   [[Complete type resolution for Java|Project-Ideas-%5BMature%5D#complete-type-resolution-for-java]]
+*   [[Complete type resolution for Java|Project-Ideas-[Mature]#complete-type-resolution-for-java]]
 *   [[Easy installation packages|Project-Ideas-%5BMature%5D#easy-installation-packages]]
 *   [[Automated regression tests against real-world projects|Project-Ideas-%5BMature%5D#automated-regression-tests-against-real-world-projects]]
 *   [[Support Java 10|Project-Ideas-%5BMature%5D#support-java-10]]
