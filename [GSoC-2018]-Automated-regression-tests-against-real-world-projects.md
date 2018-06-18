@@ -21,13 +21,21 @@
     Status: Finished all modes except 'online' mode which involves downloading baseline. And downloading baseline should be completed in second coding period.
   * Week5: As a buffer in case the previous plan cannot be completed on time.
 ### Second coding period (June 16, 2018 - July 13, 2018)
-* End-of-period goal: Polishing the diff report and generating configuration dynamically
-* Deliverables: The polished diff report + The module to generate configuration dynamically
+* End-of-period goal: Polishing the diff report, create initial baseline, online mode. Optional: generating configuration dynamically
+* Deliverables: The polished diff report, working online mode, a documented way to update the baseline. Optional: The module to generate configuration dynamically
 * Details
-  * Week1: Adding more details to the diff report e.g. the time spent executing PMD on each project, timestamp and information about base and patch
-  * Week2: Generating xref files for the diff report + the test cases for report details module
-  * Week3 & Week4: Parsing the changes in PMD + generating configuration dynamically
-                    Some complex parsing may be skipped if time is short.
+  * Week1:
+    * Adding more details to the diff report e.g. the time spent executing PMD on each project, timestamp and information about base and patch
+    * Specify baseline format (zip archive, included files) and how to create the initial baseline
+    * Online mode (download the baseline and create diff report)
+  * Week2:
+    * Continue online mode implementation
+    * Generating xref files for the diff report + the test cases for report details module
+  * Week3 & Week4:
+    * Parsing the changes in PMD: e.g. which rules are affected
+    * generating configuration dynamically: rule set with only the changed rules instead of all-java.xml
+    * integrate with baseline: do we need special baselines or can we reuse existing baselines?
+    * Some complex parsing may be skipped if time is short.
 
 ### Third coding period (​July 14, 2018 - August 14, 2018​)
 * End-of-period goal:  Deploy the report to the public and run the travis job successfully
