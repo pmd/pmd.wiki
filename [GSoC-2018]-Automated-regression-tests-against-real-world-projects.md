@@ -26,7 +26,7 @@
 * Details
   * Week1:
     * Adding more details to the diff report e.g. the time spent executing PMD on each project, timestamp and information about base and patch
-    * Specify baseline format (zip archive, included files) and how to create the initial baseline
+    * Specify baseline format (zip archive, included files) and how to create the initial baseline. Baselines probably will exist here: https://sourceforge.net/projects/pmd/files/pmd-regression-tester/
     * Online mode (download the baseline and create diff report)
   * Week2:
     * Continue online mode implementation
@@ -46,11 +46,22 @@
 Ideally, we need to upload reports to places where static pages can be displayed, e.g. github page. So we can watch the report online instead of downloading it and then browsing.
   * Week3: Testing + fixing issues and bugs
   * Week4: Writing documentation of the regression tester tool in https://pmd.github.io/pmd/ under "Developer Documentation"
+
 ## The project
+
 ### Open Issues
-* We execute PMD just on the source code of standard projects now, but specifiying the classpath for libraries used by the source code is also crucial for the type resolution. 
+
+* We execute PMD just on the source code of standard projects now, but specifying the classpath for libraries used by the source code is also crucial for the type resolution. 
 * About new rules PR, we need to perform a special regression test on it later since new rules introduce new configurations which old version pmd cannot support.
 * Now PmdTester only supports single-threading, we can improve it by using multi-threading to generate diff reports.
+* Where to host the diff report for each PR? (It should be free for open source projects)
+  * http://chunk.io/
+  * http://curldu.mp/
+  * https://surge.sh/
+  * a dedicated github repo
+  * https://bintray.com/
+  * [GCS](https://docs.travis-ci.com/user/deployment/gcs/) (there is a "Always Free Usage" possibility...)
+
 ### Proposed approach
 **The project structure**  
 
