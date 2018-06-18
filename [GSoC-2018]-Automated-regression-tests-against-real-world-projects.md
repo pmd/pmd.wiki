@@ -17,7 +17,8 @@
     Status: Finished
   * Week3: Adding the ability to upload and download the baseline + Use bundler for dependency management and Investigate into ruby + unit testing and mocking frameworks + Check ruby code style with [Robocop](https://github.com/bbatsov/rubocop)  
     Status: Upload and download the baseline is delayed to the fifth week in first coding period.
-  * Week4: Finishing the _mode_ option of the tool + the test cases for the _mode_ option
+  * Week4: Finishing the _mode_ option of the tool + the test cases for the _mode_ option  
+    Status: Finished all modes except 'online' mode which involves downloading baseline. And downloading baseline should be completed in second coding period.
   * Week5: As a buffer in case the previous plan cannot be completed on time.
 ### Second coding period (June 16, 2018 - July 13, 2018)
 * End-of-period goal: Polishing the diff report and generating configuration dynamically
