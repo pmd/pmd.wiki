@@ -103,16 +103,16 @@ pmd-regression-tester
 **The format of baseline**  
 
 ```
-baseline  
-├── summary.info  
+branch_name  
+├── branch_info.json  
 ├── STANDARD_PROJECT_NAME_1  
-│   ├── report.info  
+│   ├── report_info.json  
 │   └── pmd_report.xml    
 ├── ......................  
-│   ├── report.info  
+│   ├── report_info.json  
 │   └── pmd_report.xml    
 └── STANDARD_PROJECT_NAME_n  
-　 ├── report.info  
+　 ├── report_info.info  
 　 └── pmd_report.xml  
 ```
 
