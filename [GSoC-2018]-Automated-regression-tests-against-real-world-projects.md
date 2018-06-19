@@ -30,7 +30,7 @@
     * Online mode (download the baseline and create diff report)
   * Week2:
     * Continue online mode implementation
-    * Generating xref files for the diff report + the test cases for report details module
+    * Verify the links to the sources of the projects works (make sure there is a test case)
   * Week3 & Week4:
     * Parsing the changes in PMD: e.g. which rules are affected
     * generating configuration dynamically: rule set with only the changed rules instead of all-java.xml
