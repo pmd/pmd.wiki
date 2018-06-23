@@ -135,4 +135,4 @@ The tool creates the following folders:
 * ...
 
 This produces this report:
-http://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
+https://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
