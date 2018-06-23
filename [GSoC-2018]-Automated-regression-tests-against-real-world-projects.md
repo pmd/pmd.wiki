@@ -63,7 +63,8 @@ Ideally, we need to upload reports to places where static pages can be displayed
   * [GCS](https://docs.travis-ci.com/user/deployment/gcs/) (there is a "Always Free Usage" possibility...)
 
 ### Proposed approach
-**The project structure**  
+
+#### The project structure
 
 ```
 pmd-regression-tester  
@@ -100,7 +101,7 @@ pmd-regression-tester
 └── README.md  
 ```
 
-**The format of baseline**  
+#### The format of baseline
 
 ```
 branch_name  
@@ -116,3 +117,22 @@ branch_name
 　 └── pmd_report.xml  
 ```
 
+## Example
+
+```
+git clone https://github.com/pmd/pmd
+git clone https://github.com/pmd/pmd-regression-tester.git
+cd pmd-regression-tester
+bundle install
+bundle exec bin/pmdtester -r ../pmd -b master -p pmd_releases/6.4.0 -c config/all-java.xml -l config/project-list.xml
+```
+
+### Ouput
+
+The tool creates the following folders:
+
+* `target/...`:
+* ...
+
+This produces this report:
+http://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
