@@ -106,6 +106,7 @@ pmd-regression-tester
 ```
 branch_name  
 ├── branch_info.json  
+├── config.xml  
 ├── STANDARD_PROJECT_NAME_1  
 │   ├── report_info.json  
 │   └── pmd_report.xml    
@@ -131,8 +132,26 @@ bundle exec bin/pmdtester -r ../pmd -b master -p pmd_releases/6.4.0 -c config/al
 
 The tool creates the following folders:
 
-* `target/...`:
-* ...
+```
+target  
+├── repositories         <- the analyzed projects are cloned here  
+│   ├── PROJECT_NAME_1  
+│   ├── ......  
+│   └── PROJECT_NAME_n  
+└── reports  
+    ├── BASE_BRANCH_NAME      <- the base baseline is placed here  
+    ├── PATCH_BRANCH_NAME      <- the patch baseline is placed here  
+    └── diff  
+        ├── index.xml <- the summary report of diff reports  
+        ├── base_config.xml  <- the resources of the summary report
+        ├── patch_config.xml  <- the resources fo the summary report
+        ├── css  <- css reources are placed here  
+        ├── PROJECT_NAME_1  
+            └── index.xml   <- the diff report of PROJECT_1  
+        ├── .......  
+        └── PROJECT_NAME_n  
+            └── index.xml   <- the diff report of PROJECT_N  
+```
 
 This produces this report:
 https://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
