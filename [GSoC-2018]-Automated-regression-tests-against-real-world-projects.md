@@ -51,6 +51,8 @@ Ideally, we need to upload reports to places where static pages can be displayed
 
 ### Open Issues
 
+Issues for this project and beyond...
+
 * We execute PMD just on the source code of standard projects now, but specifying the classpath for libraries used by the source code is also crucial for the type resolution. 
 * About new rules PR, we need to perform a special regression test on it later since new rules introduce new configurations which old version pmd cannot support.
 * Now PmdTester only supports single-threading, we can improve it by using multi-threading to generate diff reports.
@@ -61,6 +63,7 @@ Ideally, we need to upload reports to places where static pages can be displayed
   * a dedicated github repo
   * https://bintray.com/
   * [GCS](https://docs.travis-ci.com/user/deployment/gcs/) (there is a "Always Free Usage" possibility...)
+* Support other languages. Current focus is Java.
 
 ### Proposed approach
 
