@@ -122,13 +122,29 @@ branch_name
 ```
 
 ## Example
-
+### Install
 ```
 git clone https://github.com/pmd/pmd
 git clone https://github.com/pmd/pmd-regression-tester.git
 cd pmd-regression-tester
 bundle install
+```
+### Run local mode
+```
+# install pmd-regression-tester
 bundle exec bin/pmdtester -r ../pmd -b master -p pmd_releases/6.4.0 -c config/all-java.xml -l config/project-list.xml
+```
+### Run online mode
+```
+# install pmd-regression-tester
+bundle exec bin/pmdtester -r ../pmd -b master -p pmd_releases/6.4.0 -m online
+```
+### Generate baseline
+```
+# install pmd-regression-tester
+bundle exec bin/pmdtester -r ../pmd -p master -c config/all-java.xml-l config/project-list.xml -m single -f
+cd target/reports
+zip -q -r master-baseline.zip master/
 ```
 
 ### Ouput
