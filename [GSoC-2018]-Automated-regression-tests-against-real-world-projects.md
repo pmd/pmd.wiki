@@ -174,3 +174,13 @@ target
 
 This produces this report:
 https://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
+
+### Planning for dynamic configuration
+* Basic requirements  
+Determine whether the changes in the two branches of pmd affect the java rules
+  * If no effect, e.g.changes only appear in docs or modify rules in other languages, PmdTester exit with code 0 which means there is no difference.
+  * If affect the java rules, go to generate the configuration dynamically.
+* Dymatical configuration  
+  * Calculate which Java rules are affected(In the beginning, in the complex case we assumed that all the rules were affected)
+  * Generate the dymatical configuration
+  * About the baseline of online mode, we can still download the original baseline(generated with all java rules) and then filter the last diff report with the dymatical configuration.
