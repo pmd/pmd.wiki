@@ -178,9 +178,12 @@ https://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
 ### Planning for dynamic configuration
 * Basic requirements  
 Determine whether the changes in the two branches of pmd affect the java rules
-  * If no effect, e.g.changes only appear in docs or modify rules in other languages, PmdTester exit with code 0 which means there is no difference.
-  * If affect the java rules, go to generate the configuration dynamically.
+  * If no effect, e.g.changes only appear in docs or modify rules in other languages, PmdTester exit with code 0 which means no java rules have been changed.
+  * If some java rules have been changed, go to generate the configuration dynamically.
 * Dymatical configuration  
-  * Calculate which Java rules are affected(In the beginning, in the complex case we assumed that all the rules were affected)
-  * Generate the dymatical configuration
-  * About the baseline of online mode, we can still download the original baseline(generated with all java rules) and then filter the last diff report with the dymatical configuration.
+  * Figure out: which ruleset(e.g. design ruleset) has been changed.
+    * Java-based rules: check directory `pmd/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/RULESET_NAME`  
+    * Xpath-based rules: check ruleset file `pmd/pmd-java/src/main/resources/category/java/RULESET_NAME.xml`  
+    * If there are other directories(e.g. /pmd/core) related to the java rule, and the contents of the files in the directory have been changed, then we assume that all java rules have been changed.  
+  * Generate the dynamic configuration from e.g. a ruleset, which contains all rulesets (similar to all-java.xml): We select only the rulesets by name  
+  * Creating a subset of the baseline, selecting only the violations by the changed rulesets  
