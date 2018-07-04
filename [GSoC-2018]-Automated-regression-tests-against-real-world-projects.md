@@ -180,7 +180,7 @@ https://chunk.io/adangel/2e9e4bc8f6b840459e3dfc1770d68ed6/index.html
 Determine whether the changes in the two branches of pmd affect the java rules
   * If no effect, e.g.changes only appear in docs or modify rules in other languages, PmdTester exit with code 0 which means no java rules have been changed.
   * If some java rules have been changed, go to generate the configuration dynamically.
-* Dymatical configuration  
+* Dynamic configuration  
   * Figure out: which ruleset(e.g. design ruleset) has been changed.
     * Java-based rules: check directory `pmd/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/RULESET_NAME`  
     * Xpath-based rules: check ruleset file `pmd/pmd-java/src/main/resources/category/java/RULESET_NAME.xml`  
