@@ -21,8 +21,8 @@
     Status: Finished all modes except 'online' mode which involves downloading baseline. And downloading baseline should be completed in second coding period.
   * Week5: As a buffer in case the previous plan cannot be completed on time.
 ### Second coding period (June 16, 2018 - July 13, 2018)
-* End-of-period goal: Polishing the diff report, create initial baseline, online mode. Optional: generating configuration dynamically
-* Deliverables: The polished diff report, working online mode, a documented way to update the baseline. Optional: The module to generate configuration dynamically
+* End-of-period goal: Polishing the diff report, create initial baseline, online mode, release pmdtester. Optional: generating configuration dynamically
+* Deliverables: The polished diff report, working online mode, a documented way to update the baseline, pmdtester gem. Optional: The module to generate configuration dynamically
 * Details
   * Week1:
     * Adding more details to the diff report e.g. the time spent executing PMD on each project, timestamp and information about base and patch
