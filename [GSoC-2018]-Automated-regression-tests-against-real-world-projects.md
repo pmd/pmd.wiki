@@ -41,10 +41,9 @@
 * End-of-period goal:  Deploy the report to the public and run the travis job successfully
 * Deliverables: ​The dangerfile + the complete travis job + documentation page
 * Details
-  * Week1: Learning [danger](https://danger.systems/ruby/) + run danger with the tool locally
-  * Week2: Integration into travis ci + Uploading diff report to [GCS](https://docs.travis-ci.com/user/deployment/gcs/)  
-Ideally, we need to upload reports to places where static pages can be displayed, e.g. github page. So we can watch the report online instead of downloading it and then browsing.
-  * Week3: Testing + fixing issues and bugs
+  * Week1: Releasing pmdtester + looking into creating baseline scripts (PR for pmd/pmd) + Learning [danger](https://danger.systems/ruby/)
+  * Week2: Integrating the tool into travis ci + Uploading diff report to [chunk.io](http://chunk.io/) + Running danger for pull request  
+  * Week3: Creating explicitly PRs which we don't merge and deliberately break something in PMD to test pmdtester + fixing issues and bugs
   * Week4: Writing documentation of the regression tester tool in https://pmd.github.io/pmd/ under "Developer Documentation"
 
 ## The project
@@ -64,6 +63,7 @@ Issues for this project and beyond...
   * https://bintray.com/
   * [GCS](https://docs.travis-ci.com/user/deployment/gcs/) (there is a "Always Free Usage" possibility...)
 * Support other languages. Current focus is Java.
+* Support comparing the two stacktraces of PMDException and highlighting the differences within - that way, it's easier to see, what the diff is.
 
 ### Proposed approach
 
