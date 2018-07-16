@@ -41,7 +41,7 @@
 * End-of-period goal:  Deploy the report to the public and run the travis job successfully
 * Deliverables: ​The dangerfile + the complete travis job + documentation page
 * Details
-  * Week1: Learning danger + run danger with the tool locally
+  * Week1: Learning [danger](https://danger.systems/ruby/) + run danger with the tool locally
   * Week2: Integration into travis ci + Uploading diff report to [GCS](https://docs.travis-ci.com/user/deployment/gcs/)  
 Ideally, we need to upload reports to places where static pages can be displayed, e.g. github page. So we can watch the report online instead of downloading it and then browsing.
   * Week3: Testing + fixing issues and bugs
