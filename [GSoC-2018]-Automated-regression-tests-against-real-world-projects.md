@@ -52,7 +52,7 @@
 
 Issues for this project and beyond...
 
-* We execute PMD just on the source code of standard projects now, but specifying the classpath for libraries used by the source code is also crucial for the type resolution. 
+* We execute PMD just on the source code of standard projects now, but specifying the classpath for libraries used by the source code is also crucial for the type resolution. See [#48](https://github.com/pmd/pmd-regression-tester/issues/48) 
 * About new rules PR, we need to perform a special regression test on it later since new rules introduce new configurations which old version pmd cannot support.
 * Now PmdTester only supports single-threading, we can improve it by using multi-threading to generate diff reports. See [#46](https://github.com/pmd/pmd-regression-tester/issues/46)
 * Where to host the diff report for each PR? (It should be free for open source projects)
