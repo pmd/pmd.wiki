@@ -63,7 +63,7 @@ Issues for this project and beyond...
   * https://bintray.com/
   * [GCS](https://docs.travis-ci.com/user/deployment/gcs/) (there is a "Always Free Usage" possibility...)
 * Support other languages. Current focus is Java.
-* Support comparing the two stacktraces of PMDException and highlighting the differences within - that way, it's easier to see, what the diff is.
+* Support comparing the two stacktraces of PMDException and highlighting the differences within - that way, it's easier to see, what the diff is. Partially addressed with [#39](https://github.com/pmd/pmd-regression-tester/pull/39/). See [#49](https://github.com/pmd/pmd-regression-tester/issues/49)
 
 ### Proposed approach
 
