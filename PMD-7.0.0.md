@@ -28,7 +28,7 @@ Details to be filled...
 > *    The whole "discardable node" thing seems wasteful
 > *    Does ExtendsList need that 'extendsMoreThanOne' thing?
 > *    ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
-> *    ClassOrInterfaceType gloms together dotted names... is that the right thing to do?
+> *    ClassOrInterfaceType gloms together dotted names... is that the right thing to do? -> #1150 #1367
 > *    Some complicated annotations are currently broken
 
 (from https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions#code-cleanups)
