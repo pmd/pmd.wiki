@@ -170,7 +170,7 @@ e.g.
 
 Whatever the actual syntax, having the first child of the property tag represents the whole value 
 is important to keep the parser simple and extensible. Different names (here "seq" and "value") 
-could address different value parsers, which would make it extensible, eg by having a syntax for maps:
+could address different value parsers, so we could add some new syntaxes without breaking the old ones. E.g. we could have a syntax for maps:
 ```xml
   <map>
     <key>hello world</key>
