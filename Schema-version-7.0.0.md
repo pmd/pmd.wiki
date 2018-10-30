@@ -223,6 +223,7 @@ in the manner described at the end of #973.
 * Since the amount of things needed to build a property is fixed (a value, description, name and type),
   we can remove the overengineered PropertyDescriptorField solution and simplify greatly the properties 
   framework.
+* Should we add a `uiOrder` attribute? I don't see a compelling reason why not 
   
 Examples:
 
