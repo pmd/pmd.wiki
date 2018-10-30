@@ -1,5 +1,6 @@
   * [[Introduction|Home]]
   * [[PMD 7.0.0|PMD-7.0.0]]
+  * [[Discussion: new schema|Schema-version-7.0.0]]
   * [[Google Summer of Code|Google-Summer-of-Code]]
     * [[Newcomers' Guide]]
     * [[Automated regression tests against real-world projects (ongoing)|[GSoC-2018]-Automated-regression-tests-against-real-world-projects]]
