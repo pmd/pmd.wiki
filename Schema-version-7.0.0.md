@@ -224,7 +224,7 @@ in the manner described at the end of #973.
   
 Examples:
 
-```
+```xml
  <property-def name="strings" type="List[String]" description="strings">
      <default>
          <!-- The empty sequence -->
@@ -236,7 +236,7 @@ Examples:
 Note that I add a `default` intermediary element, so that if we add some
  other configurable things (e.g. validators) to property defs, we may add it as a child.
 
-``` 
+```xml 
 <!-- "default" is forbidden for this one -->
  <blank-property-def name="s" type="Integer" description="a description" />
 
