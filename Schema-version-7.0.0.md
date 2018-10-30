@@ -46,7 +46,7 @@ Key:
 | maximumLanguageVersion 	| :cyclone:        	| :cyclone:       	| :x:                     	| ?                       	|
 | since                  	| :cyclone:       	| :cyclone:       	| :cyclone:              	| ?                       	|
 | externalInfoUrl        	| :cyclone:        	| :cyclone:        	| :cyclone:              	| ??                      	|
-| deprecated             	| :cyclone:        	| :cyclone:        	| :cyclone:              	| :cyclone                  |
+| deprecated             	| :cyclone:        	| :cyclone:        	| :cyclone:              	| :cyclone:                  |
 | language               	| ? (1)         	| :full_moon:      	| :x:             	        | :x:                      	|
 | name                   	| :full_moon:       | :full_moon:      	| :cyclone:              	| :x:                      	|
 | ref                    	| :x:            	| :x:           	| :full_moon:              	| :full_moon:               |
