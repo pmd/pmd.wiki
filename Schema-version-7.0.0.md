@@ -185,7 +185,7 @@ or for an arbitrary bean:
       <field1>hello world</field1>
     </foo>
   </bean>
-```xml
+```
 
 
 We could even represent the null value with `<null/>`, since it doesn't have a consistent representation 
