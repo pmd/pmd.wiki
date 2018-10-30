@@ -176,7 +176,7 @@ could address different value parsers, which would make it extensible, eg by hav
     <key>hello world</key>
     <key2> world</key2>
   </map>
-```xml
+```
 
 or for an arbitrary bean:
 ```xml
