@@ -82,7 +82,8 @@ I think each of these use cases could use a separate element.
 
 XPath rules could use some syntactic sugar / tighter validation.
 * The xpath property is always required, it could become an element
-* The class is always XPathRule, we could make that implicit and forbid the attribute.
+* The class is always XPathRule (or ApexXPathRule), we could make that implicit and forbid the attribute.
+  I think we should let each language plug in its implementation transparently for the user.
 * On XPath rule declarations properties cannot be overriden, except for violationSuppressXPath and -Regex.
   XPath declarations are also the only place where it makes sense to declare properties in the XML. In all other 
   places (references, java rules), the properties can never be used. This should be enforced by the schema.
