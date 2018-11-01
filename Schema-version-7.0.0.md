@@ -57,7 +57,7 @@ Key:
 | description            	| :full_moon:       | :full_moon:      	| :cyclone:              	| :x:               	    |
 | exclude                	| :x:      	        | :x:              	| :x:             	        | :cyclone:                	|
 | example                	| :cyclone:        	| :cyclone:        	| :cyclone:              	| :x:                   	|
-| properties             	| Only overrides 	| Only definitions 	| Only overrides        	| :x:                   	|
+| properties             	| Only overrides 	| Definitions+overrides (4)| Only overrides        	| :x:                   	|
 
 (1) language is currently optional for Java rules, since some superclasses like AbstractJavaRule declare the language in java.
     I think it may be good to choose one strategy, but not have both at the same time, that is, either require the attribute or 
@@ -68,6 +68,8 @@ Key:
 (3) I think dfa and typeresolution attributes should be dropped from the schema. 
     Ideally we'd use annotations in java rules and detect dependencies automatically for XPath.
     We could put that on the plan.
+
+(4) XPath rule defs may assign a value to a property available on all rules, e.g. codeclimate multipliers for Apex, or violationSupress___
 
 I think each of these use cases could use a separate element.
 
