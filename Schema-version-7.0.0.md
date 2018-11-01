@@ -75,6 +75,8 @@ I think each of these use cases could use a separate element.
 ### Cosmetic, free changes
 
 * `priority` is turned into an attribute for consistency
+* `deprecated` is turned into an element. This can allow adding additional metadata, e.g.
+specifying the replacement rule.
 * `example` elements are wrapped into an `examples` element for consistency with properties.
 
 
