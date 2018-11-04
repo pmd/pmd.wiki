@@ -37,6 +37,13 @@ Details to be filled...
 # New schema
 * Goal: better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference. Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
 
+See [[Discussion: new schema|Schema-version-7.0.0]]
+
+# Property framework
+
+See [[Discussion: property framework|Property-framework-7-0-0]]
+
+
 # Logo
 
 # Logging

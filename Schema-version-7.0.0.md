@@ -216,8 +216,7 @@ I actually see three use cases:
 | description        	| :x:                 	| :full_moon:         	| :full_moon:        	|
 
 The third one is not implemented in PMD for now. A blank property has no default value and requires
-to be overridden by the user, else an config error is reported. This allows implementing "abstract" rules,
-in the manner described at the end of #973.
+to be overridden by the user, else a config error is reported. This is described [here](https://github.com/pmd/pmd/wiki/Property-framework-7-0-0#blank-properties)
 
 * The three would their own element, e.g. `property`, `property-def`, and `blank-property-def`.
 * As noted previously, property definitions may only occur in the properties section of an XPath rule.
