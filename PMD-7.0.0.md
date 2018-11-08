@@ -33,6 +33,7 @@ Details to be filled...
 
 (from https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions#code-cleanups)
 
+* Should we stop supporting Java < 1.5? This would allow us to simplify the parser, the main advantage being that "assert" and "enum" would be tokens (for now they're &lt;IDENTIFIER>, and we're forced to do a lookahead at each use site). But it would also remove jdk version checks for some annotations, generics, varargs, foreach loop, etc. Public support for 1.5 ended in 2009, paid customer support ended in 2015.
 
 # New schema
 * Goal: better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference. Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
