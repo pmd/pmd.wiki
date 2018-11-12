@@ -53,6 +53,8 @@ See [[Discussion: property framework|Property-framework-7-0-0]]
 
 # Public API
 * Breaking API changes: https://github.com/pmd/pmd/issues/881
+* Clearly define private/public API: https://github.com/pmd/pmd/issues/995
+
 
 # Remove Jaxen
 * rulechain: Transforming XPath expressions to use the rulechain with Saxon
