@@ -60,6 +60,9 @@ See [[Discussion: property framework|Property-framework-7-0-0]]
     * [#1244](https://github.com/pmd/pmd/issues/1244)
 * boolean comparison @Private=’true’... -> drop compatibility? autofix?
 
+# CLI
+* I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
+
 # GUI and other tooling
 * Maybe rewrite CPD GUI in JavaFX?
 * RuleSet Editor?
