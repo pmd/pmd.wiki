@@ -73,13 +73,114 @@ Key:
 
 I think each of these use cases could use a separate element.
 
-
 ### Cosmetic, free changes
 
 * `priority` is turned into an attribute for consistency
-* `deprecated` is turned into an element. This can allow adding additional metadata, e.g.
-specifying the replacement rule.
 * `example` elements are wrapped into an `examples` element for consistency with properties.
+
+### Deprecated element
+
+The `deprecated` attribute lacks some flexibility. Our warnings just mention that the rule will be removed without specifying a replacement rule. I think we should turn it into an element to allow mentioning some additional metadata, e.g.
+
+```xml
+<deprecated since="6.6.0">
+  <replacement>
+    <rule-reference ref="category/java/design.xml/CyclomaticComplexity"/>
+  </replacement>
+</deprecated>
+```
+
+* The `replacement` element is optional, but in the most common case there is a replacement for a rule.
+* The inside of the element is a full-on rule reference node. When the deprecated rule is referenced, it's not instantiated, but instead *the replacement rule-reference is instantiated*.
+  * This allows e.g. mapping the configuration of the deprecated rule to the properties of the replacement rule. E.g. for StdCyclomaticComplexity, the replacement rule is CyclomaticComplexity with the cyclo option `ignoreBooleanPaths`. The replacement rule could thus be (modulo changes to the property syntax, described below)
+
+```xml
+    <rule-reference ref="category/java/design.xml/CyclomaticComplexity">
+      <properties>
+        <property name="cycloOptions">
+          <value>ignoreBooleanPaths</value>
+        </property>
+      </properties>
+    </rule-reference>
+```
+
+That scheme would allow us 
+  * To remove the implementations of the deprecated rules and use the newer rules instead everywhere, transparently to the user. We can remove the old rule class from the codebase.
+  * To actually know of a whole `rule-reference` tag that is functionally equivalent to the deprecated rule, which means we can suggest the user to just copy-paste the replacement XML inside his ruleset when migrating.
+
+#### Avoiding duplicate replacement rules
+
+* When eg *n* rules are deprecated because they're all merged into a newer rule that handles all their use cases, what do we do? We could include the *n* replacement rules and override their names with those of the deprecated rule.
+  * E.g. if the user has the following in their ruleset:
+```xml
+<rule-reference ref=".../ForLoopsMustUseBraces " />
+<rule-reference ref=".../IfElseStmtsMustUseBraces" />
+<rule-reference ref=".../IfStmtsMustUseBrace" />
+<rule-reference ref=".../WhileLoopsMustUseBraces" />
+```
+  The correct replacement would be just
+```xml
+<rule-reference ref=".../ControlStatementBraces" />
+```
+  and not
+```xml
+<rule-reference name="ForLoopsMustUseBraces" ref=".../ControlStatementBraces " />
+<rule-reference name="IfElseStmtsMustUseBraces" ref=".../ControlStatementBraces" />
+<rule-reference name="IfStmtsMustUseBrace" ref=".../ControlStatementBraces" />
+<rule-reference name="WhileLoopsMustUseBraces" ref=".../ControlStatementBraces" />
+```
+  On the other hand, if the ruleset includes the following (taken from [the blank properties example](https://github.com/pmd/pmd/wiki/Property-framework-7-0-0#use-case)):
+```xml
+<rule-reference ref=".../LocalInterfaceSessionNamingConvention"/>
+<rule-reference ref=".../MDBAndSessionBeanNamingConvention" />
+```
+Then the correct replacement would keep each rule distinct because they are presumed to do different things:
+```xml
+<!-- Notice the name overriding to keep them distinct-->
+<rule-reference name="LocalInterfaceSessionNamingConvention" ref=".../ClassHierarchyNamingConvention">
+  <properties>some properties A</properties>
+</rule-reference>
+<rule-reference name="MDBAndSessionBeanNamingConvention" ref=".../ClassHierarchyNamingConvention" >
+<properties>some properties B</properties>
+</rule-reference>
+```
+
+For that reason, when mapping deprecated rules to their replacement:
+* If several rules are mapped to the exact same rule, taking property values into account, then we suggest to replace them all with a single rule
+* If several rules are mapped to the same rule, but properties are different, then we suggest to replace *each* with the replacement rule (and the name overriding is not optional)
+
+
+
+#### A more sophisticated property mapping
+
+(low priority)
+
+Similarly, if the `reportLevel` for the deprecated rule was set, it can be mapped to the newer properties of the replacement rule (classReportLevel, methodReportLevel), e.g.
+```xml
+    <rule-reference ref="category/java/design.xml/CyclomaticComplexity">
+      <properties>
+        <property name="cycloOptions">...</property>
+        <property name="classReportLevel">
+          <expression>$reportLevel * 8</expression>
+        </property>
+        <property name="methodReportLevel">
+          <expression>$reportLevel</expression>
+        </property>
+      </properties>
+    </rule-reference>
+```
+Note that these expressions are exactly what's used in the newer class to map the older property, see:
+
+https://github.com/pmd/pmd/blob/0023e5b0d33054c18b84765d1cb96ad56dc17e19/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/design/CyclomaticComplexityRule.java#L86-L99 
+
+Implementation-wise, mapping properties with an arbitrary expression is possible without too much hassle. XPath allows to compute arbitrary expressions, not just node sequences, so `1+2` is a valid XPath expression[(\*)](#xpathExprNote), and so is `$variable * 2 + 4`. The replacement of a deprecated rule by its replacement rule would thus consist of the following steps:
+* For each `expression` element:
+  * Make Saxon run their content as an XPath expression, with the properties of the deprecated rule in the DynamicContext (so `$reportLevel` would refer to the property of the deprecated rule that was set by the user)
+  * Convert the result back to an Element (eg. a `seq` or a `value`, as defined by our [property value schema](#property-values))
+  * Replace the `expression` element with the result Element in the children of the `property` tag
+* Hand the whole `replacement/rule-reference` element to the normal rule reference parser.
+  
+<a name="xpathExprNote">(\*)</a>: SaxonXPathRuleQuery currently fails with a ClassCastException when the XPath evaluates to e.g. a number, because we assume that only nodes may be returned, instead of handling the error
 
 
 ### XPath rules
