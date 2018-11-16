@@ -24,7 +24,7 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
     _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
 
-2.  Make sure, you have [Java Platform (JDK) 9](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java9 in order to build PMD - older java versions are not supported.
+2.  Make sure, you have [Java Platform (JDK) 10](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java10 in order to build PMD - older java versions are not supported.
 
 3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integration. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
 
@@ -57,11 +57,11 @@ To verify, that the basics work, right-click on the `pmd-java` project and selec
 
 1.  Menu `Window` -> `Preferences`
 2.  Under `Java / Code Style / Code Templates`:
-    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-codetemplates.xml` from the "build-tools" repository.
+    Click `Import...` and choose the file `eclipse/pmd-eclipse-codetemplates.xml` from the "build-tools" repository.
 3.  Under `Java / Code Style / Formatter`:
-    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-code-formatter.xml` from the "build-tools" repository.
+    Click `Import...` and choose the file `eclipse/pmd-eclipse-code-formatter.xml` from the "build-tools" repository.
 4.  Under `Java / Code Style / Clean Up`:
-    Click `Import...` and choose the file `config/eclipse/pmd-eclipse-code-cleanup.xml` from the "build-tools" repository.
+    Click `Import...` and choose the file `eclipse/pmd-eclipse-code-cleanup.xml` from the "build-tools" repository.
 5.  Click `Apply and Close`
 
 ## Checkstyle
@@ -78,7 +78,6 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 8.  Finally right click on one project in the package explorer. Select `Maven / Update project...` in the context 
     menu. In the dialog, select all projects and click `OK`.
 
-**TODO**: checkstyle config doesn't seem to work with the latest checkstyle plugin... See [build-tools#5](https://github.com/pmd/build-tools/issues/5).
 
 ## Other settings
 
