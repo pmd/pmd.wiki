@@ -138,7 +138,7 @@ Once you have the Checkstyle plugin:
 * Add a configuration file with the Add button on the right
 * Choose a descriptive name, then tick "Use a Checkstyle file accessible via HTTP" and enter the following URL:
 ```
-https://raw.githubusercontent.com/pmd/build-tools/master/config/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
+https://raw.githubusercontent.com/pmd/build-tools/master/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
 ```
 
 ## Formatter and inspection configuration
