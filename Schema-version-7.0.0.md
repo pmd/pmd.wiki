@@ -1,3 +1,13 @@
+TOC:
+* [Rule element](#rule-element)
+  * [Cosmetic, free changes](#cosmetic-free-changes)
+  * [Deprecated element](#deprecated-element)
+  * [Documentation tags](#documentation-tags)
+  * [XPath rules](#xpath-rules)
+* [Properties](#properties)
+  * [Property values](#property-values)
+  * [Property definitions](#property-definitions)
+
 ## Rule element
 
 Current schema excerpt:
@@ -182,6 +192,63 @@ Implementation-wise, mapping properties with an arbitrary expression is possible
   
 <a name="xpathExprNote">(\*)</a>: SaxonXPathRuleQuery currently fails with a ClassCastException when the XPath evaluates to e.g. a number, because we assume that only nodes may be returned, instead of handling the error
 
+### Documentation tags
+
+I already proposed this in 6.0.0, and I think it's worth it. In [that old proposal](https://github.com/pmd/pmd/issues/610) I described what I then called
+* "primary categories" -> our current rule categories
+* "secondary categories" -> this is what I reintroduce now under the name "documentation tag", to avoid confusion.
+
+We already have categories (eight per language). Some rules are however related, without being placed inside the same category.
+"Documentation tags" is a way to tag related rules, in order to discover them easily, even if they're split across categories.
+Even within one category, tags can be useful to group related rules. 
+
+E.g. naming related rules are all in the codestyle category. They're obviously related. To make this clear, we'd add them all a tag
+"naming". You could then search for "naming" on the website, or click on the "naming" tag to display all rules related to "naming".
+We could have other tags like "exception handling", "control flow", etc.
+
+Implementation wise:
+* Add an interface DocumentationTag, with the simple methods `String getDisplayName()`, `String getDescription()` and `String getId()` for now. Two
+tags are considered equal iff their id is equal. The other methods are used to render documentation
+* Add a `Set<DocumentationTag> getDocumentationTags()` on the Rule interface. Tags don't participate in rule equality.
+* Add an enum `StandardDocumentationTags`, enumerating tags that we use for built-in rules
+  * Categories each have a corresponding `StandardDocumentationTags`, populated implicitly on our built-in rules
+* Add an XML element `tags` on rule definitions and references, allowing to specify tags as a comma separated list of ids.
+  * Tags can be overridden by rule references
+  * E.g. `<tags ids="naming" />`
+* When parsing a rule node, we try to match the ids with our standard tags's ids. If they're non-standard, then an instance 
+of UserDocumentationTag is created instead.
+* Add a test that asserts that built-in rules only mention standard categories
+
+
+Use cases:
+* Documentation
+* Discovery and grouping of rules on the website (the tags feature native to our Jekyll theme can be useful)
+* Ruleset import, filtering by tag (user tags may be used as well, but only standard tags are documented on our website):
+```xml
+<!-- Only those rules with the "naming" tag are imported. -->
+<ruleset-import ref="...">
+  <tag-filters>
+    <tags ids="naming" /> <!-- The same element that we use to define tags on rules -->
+  </tag-filters>
+</ruleset-import>
+```
+  * Programmatically: `RuleSet filtered = myRuleset.selectRules(StandardDocumentationTags.NAMING)`
+
+It's that simple.
+
+Bonus: for basically free we can have a very complete intersection/union system to filter tags:
+```xml
+  <!-- Selects rules that have both errorprone AND controlflow tags -->
+  <tag-filters>
+    <tags ids="controlflow,errorprone" />
+  </tag-filters>
+
+  <!-- Selects rules that have (both errorprone AND controlflow tags) OR have the naming tag-->
+  <tag-filters>
+    <tags ids="controlflow,errorprone" />
+    <tags ids="naming" />
+  </tag-filters>
+```
 
 ### XPath rules
 
