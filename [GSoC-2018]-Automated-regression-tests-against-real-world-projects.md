@@ -1,5 +1,9 @@
 # Automated regression tests against real-world projects(GSoC 2018)
 
+[Binguo Bao](https://github.com/djydewang/)
+
+[GSoC 2018 Final Work Product](https://gist.github.com/djydewang/37aa8b99fb56889dc4b570aaa62d541a)
+
 ***
 
 ## Timeline
