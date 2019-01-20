@@ -9,7 +9,7 @@ The objective is to define clearly the objective, identified tasks to perform, a
 1. [Metrics Framework](#metrics-framework) 
 1. [Automated regression tests against real-world projects](#automated-regression-tests-against-real-world-projects)
 1. [Support Java 10](#support-java-10)
-1. [UI - New improved Designer](#ui-new-improved-designer)
+1. [UI - New improved Designer](#ui---new-improved-designer)
 
 # Full Antlr Support
 
