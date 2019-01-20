@@ -11,7 +11,7 @@
     * Previous editions
       * [[Metrics Framework (2017)|[GSoC-2017]-Metrics-Framework]]
       * [[Java Type Resolution (2017)|[GSoC-2017]-Complete-type-resolution-for-Java]]
-      * [[Automated regression tests against real-world projects (ongoing)|[GSoC-2018]-Automated-regression-tests-against-real-world-projects]]
-      * [[Rule designer project (ongoing)|[GSoC-2018]-Rule-Designer]]
+      * [[Automated regression tests against real-world projects (2018)|[GSoC-2018]-Automated-regression-tests-against-real-world-projects]]
+      * [[Rule designer project (2018)|[GSoC-2018]-Rule-Designer]]
   * [[Project roadmap and feature ideas|Roadmap-and-future-directions]]
   
