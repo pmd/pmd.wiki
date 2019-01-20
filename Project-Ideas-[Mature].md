@@ -4,18 +4,22 @@ The objective is to define clearly the objective, identified tasks to perform, a
 
 **Please note:** This page shows ideas that have matured enough and are ready to be taken on. Inception stage ideas can be found at [Project Ideas [Inception]](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D) and on the more general [[Roadmap page|Roadmap-and-future-directions]].
 
-Older ideas, already taken can be found at [[GSoC 2017 Taken Ideas Archive & Status|Taken-Ideas-Archive]].
+Older ideas, already taken can be found at [[Taken Ideas Archive & Status|Taken-Ideas-Archive]].
 
 **Helpful info:**
 
 ![Google Summer of Code Logo](https://developers.google.com/open-source/gsoc/resources/downloads/GSoC-logo-horizontal-200.png)
 * [[General PMD GSoC Page|Google-Summer-of-Code]]
-* [[Newcomers' Guide|Newcomers%27-Guide]]
+* [[Newcomers' Guide|Newcomers'-Guide]]
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
 * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline) 2018
-    * March 27 16:00 UTC: All proposals must be submitted
-    * April 23 16:00 UTC: Student Projects Announced
+    * April 9 18:00 UTC: All proposals must be submitted
+    * May 6 18:00 UTC: Student Projects Announced
+    * May 27: Coding starts
+    * June 28 18:00 UTC: Phase 1 Evaluation deadline
+    * July 26 18:00 UTC: Phase 2 Evaluation deadline
+    * August 19 - 26 18:00 UTC: Final week
 
 **Current Status:**
 
@@ -28,9 +32,11 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 #### Table of Contents:
 1. [Complete type resolution for Java](#complete-type-resolution-for-java) 
 1. [Easy installation packages](#easy-installation-packages) 
-1. [Automated regression tests against real-world projects](#automated-regression-tests-against-real-world-projects)
-1. [Support Java 10](#support-java-10)
-1. [UI - New improved Designer](#ui---new-improved-designer)
+1. [Enhanced PMD Regression Tester](#enhanced-pmd-regression-tester)
+1. [Ruleset Builder / Configuration Editor](#ruleset-builder---configuration-editor)
+1. [Ruleset Schema Migration Tool](#ruleset-schema-migration-tool)
+1. [New Rules](#new-rules)
+1. [Reworking DFA](#reworking-dfa)
 
 # Complete type resolution for Java
 
@@ -106,126 +112,34 @@ Package management, build automation.
 * [Andreas Dangel](https://github.com/adangel)
 
 
-# Automated regression tests against real-world projects
+# Enhanced PMD Regression Tester
 
-See also [#360](https://github.com/pmd/pmd/issues/360)
+**WORK IN PROGRESS**
 
-#### Rationale
+Continuation of the project from GSoC 2018
 
-As we work on PMD, we add new rules, update the language grammars to newer versions, and improve upon existing rules and analysis subsystems (Control Flow, Symbol Table, Type Resolution, etc.). We try to make our testing of these changes as extensive as possible, but we can come short of imagination, leading to defects after release; which at the very least are false positive / negatives, but can range all the way up to application crashes.
+* auxclasspath support ([Support auxclasspath / typeresolution](https://github.com/pmd/pmd-regression-tester/issues/48))
+* support other languages
 
-Being able to easily test against standard projects gives us a better insight into how our changes:
+# Ruleset Builder / Configuration Editor
 
-* Affect stability
-* Affect performance
-* Affect analysis accurancy
+**WORK IN PROGRESS**
 
-#### Impact
+# Ruleset Schema Migration Tool
 
-More stable releases, higher confidence, improved insight in how much better the analysis results are by looking at report diffs.
+**WORK IN PROGRESS**
 
-#### Expected outcome
+# New Rules
 
-A list of standard projects are defined (Spring Framework, Hibernate, Solr, etc.), and a specific version is cloned into a Travis build job, analyzed, and the results are compared against a baseline for the last published snapshot.
+**WORK IN PROGRESS**
 
-Failures during analysis fail the build. Analysis diffs are commented back to the Pull Request (using [Danger](https://github.com/danger/danger) or similar) for the reviewer's information.
+E.g.
+* [[java] New rules around Optional usage for Java 8+](https://github.com/pmd/pmd/issues/1034)
+* https://github.com/pmd/pmd/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aa%3Anew-rule 
 
-Once the PR is merged, a new snapshot is uploaded, and a new baseline is stored.
+# Reworking DFA
 
-The analysis is automated via a travis job, that is automatically executed for each push to the repository and each pull request. It should also be possible to run the same analysis locally and a vendor lock-in into travis should be avoided.
+**WORK IN PROGRESS**
 
-#### Desirable skills
+See also https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph
 
-Basic Shell Scripting, Basic Ruby
-
-#### What the student will learn
-
-Build automation, programming skills.
-
-#### Proposed mentors
-
-* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-* [Andreas Dangel](https://github.com/adangel)
-
-# Support Java 10
-
-**Implement Java 10's Local-Variable Type Inference**
-
-
-#### Rationale
-
-PMD's best supported language is Java. In order to keep this, we want to support the new upcoming Java 10 feature
-of Local-Variable Type Inference. This new feature will be shipped with Java 10 (general availability is March 2018).
-This project will also improve type resolution, since currently, the types of variable are taken from the
-variable declaration till now.
-
-The local-variable inference looks like this:
-
-```
-var list = new ArrayList<String>();  // infers ArrayList<String>
-var stream = list.stream();          // infers Stream<String>
-```
-
-
-#### Impact
-
-Supporting this new language feature and keeping up-to-date with the Java development helps PMD staying relevant.
-
-#### Expected Outcome
-
-PMD is able to parse new Java 10 source code. The correct type resolution of such local variable is demonstrated in unit and integration tests. Existing rules have been analyzed and adjusted, if they are impacted.
-
-#### Desirable Skills
-
-Java, Understanding compiler construction
-
-#### What the student will learn
-
-Using a fresh Java 10 feature, Dealing with Java Language Specification
-
-#### Proposed Mentors
-
-*   [Andreas Dangel](https://github.com/adangel)
-
-#### Stretch goal(s)
-
-*    Reviewing the current grammar and comparing it with the Java Language Specification. We currently have some certain differences in the AST structure, that is generated by our grammar, which we should fix step by step.
-*    Have a look at [Java 11](http://openjdk.java.net/projects/jdk/11/). It might include [JEP 323](http://openjdk.java.net/jeps/323) which combines the new local variable syntax with lambdas.
-
-#### References
-
-*    This project is also in our issue tracker: See [#743](https://github.com/pmd/pmd/issues/743)
-*    [JEP 286: Local-Variable Type Inference](http://openjdk.java.net/jeps/286)
-*    [Java 10 downloads](http://jdk.java.net/10/) (pre-releases), [Java 10 project](http://openjdk.java.net/projects/jdk/10/)
-
-# UI - New improved Designer
-
-#### Rationale
-
-The Designer is a UI developer tool, that helps in writing new PMD rules or examine existing rules. It supports all the languages PMD supports and displays the source as an abstract syntax tree (AST). You can write XPath expressions that are executed directly against the AST in order to develop new XPath based rules.
-
-With PMD 6, we have now a JavaFX based Designer which provides a modern base for further enhancements.
-The issue [#714](https://github.com/pmd/pmd/issues/714) lists already a couple of improvements.
-
-#### Impact
-
-The Designer is essential in gaining new contributions and rules. It is an important tool during the complete
-process of developing new rules and bugfixing existing rules. Since the Designer is language agnostic, it the one
-tool that can be used for all languages PMD supports.
-
-#### Expected Outcome
-
-An easy to use Designer GUI application. A documentation (updated documentation) on how to use it, like an example guide of creating a new rule with the help of the designer.
-
-#### Desirable Skills
-
-Java, JavaFX, XPath, Interest in getting to now additional languages (Apex, PLSQL, JavaScript, ...)
-
-#### What the student will learn
-
-JavaFX GUI design, Integration of an existing Java tool (in this case PMD) via its API
-
-#### Proposed Mentors
-
-*   [Andreas Dangel](https://github.com/adangel)
-*   [Clément Fournier](https://github.com/oowekyala)
