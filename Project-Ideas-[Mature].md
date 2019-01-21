@@ -114,32 +114,69 @@ Package management, build automation.
 
 # Enhanced PMD Regression Tester
 
-**WORK IN PROGRESS**
+:construction:
 
 Continuation of the project from GSoC 2018
 
 * auxclasspath support ([Support auxclasspath / typeresolution](https://github.com/pmd/pmd-regression-tester/issues/48))
 * support other languages
 
+#### Rationale
+#### Impact
+#### Expected outcome
+#### Desirable skills
+#### What the student will learn
+#### Proposed mentors
+
+
 # Ruleset Builder / Configuration Editor
 
-**WORK IN PROGRESS**
+:construction:
+
+See also: https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#ui---ruleset-builder
+
+#### Rationale
+#### Impact
+#### Expected outcome
+#### Desirable skills
+#### What the student will learn
+#### Proposed mentors
 
 # Ruleset Schema Migration Tool
 
-**WORK IN PROGRESS**
+:construction:
+
+#### Rationale
+#### Impact
+#### Expected outcome
+#### Desirable skills
+#### What the student will learn
+#### Proposed mentors
 
 # New Rules
 
-**WORK IN PROGRESS**
+:construction:
 
 E.g.
 * [[java] New rules around Optional usage for Java 8+](https://github.com/pmd/pmd/issues/1034)
 * https://github.com/pmd/pmd/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aa%3Anew-rule 
 
+#### Rationale
+#### Impact
+#### Expected outcome
+#### Desirable skills
+#### What the student will learn
+#### Proposed mentors
+
 # Reworking DFA
 
-**WORK IN PROGRESS**
+:construction:
 
 See also https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph
 
+#### Rationale
+#### Impact
+#### Expected outcome
+#### Desirable skills
+#### What the student will learn
+#### Proposed mentors
