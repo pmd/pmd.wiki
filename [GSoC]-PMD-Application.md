@@ -14,11 +14,11 @@ PMD is a mature project. The codebase is stable and easy to maintain, yet there 
 
 **How will you keep mentors engaged with their students?**
 
-The mentors are the most active developers in the community, and are already very engaged with the project with proven sustained participation on all fronts: the codebase, the issue tracker, the wiki, the mailing list, and StackOverflow. The proposed mentors are the ones that suggested applying to Google Summer of Code in the first place, and which have already mentored successful applications in Google Summer of Code 2017. Therefore, there should be no problem keeping them engaged.
+The mentors are the most active developers in the community and are already very engaged with the project with proven sustained participation on all fronts: the codebase, the issue tracker, the wiki, the mailing list, and StackOverflow. The proposed mentors are the ones that suggested applying to Google Summer of Code in the first place, and which have already mentored successful applications in Google Summer of Code 2017 and 2018. Therefore, there should be no problem keeping them engaged.
 
 **How will you help your students stay on schedule to complete their projects?**
 
-We believe it's fundamental to have a regular checkpoint with the students. We suggest to start with a weekly video chat, to update each other on the progress and discuss next steps. This doesn't need to be a long meeting and it should be similar to a scrum standup meeting. Depending on the performance of the student, this might be done bi-weekly, or every couple days. Of course, if the student is facing any challenges, he can reach out to PMD's mailing list or text the mentor by IM to get a proper response in at most a couple hours.
+We believe it's fundamental to have a regular checkpoint with the students. We suggest to start with a weekly (video) chat, to update each other on the progress and discuss next steps. This doesn't need to be a long meeting and it should be similar to a scrum standup meeting. Depending on the performance of the student, this might be done bi-weekly, or every couple days. Of course, if the student is facing any challenges, he can reach out to PMD's mailing list or text the mentor by IM to get a proper response in at most a couple hours.
 
 All proposed ideas for Google Summer of Code are already pretty mature. The mentors have already iterated over them, and even if there is plenty of room for students to work freely, we can provide several lines of parallel work to make sure that, even if they get stuck on one, they can still make progress on another while awaiting response.
 
@@ -36,8 +36,8 @@ Their time with us will also let them realize the relevance PMD has on real worl
 
 **For each year your organization has participated, provide the counts of successful and total students. (e.g. 2016: 3/4)**
 
-2017: 2/2
-2018: 1/2
+*   2017: 2/2
+*   2018: 1/2
 
 **What year was your project started?**
 
@@ -63,9 +63,9 @@ An extensible cross-language static code analyzer.
 
 **Logo**
 
-[![](https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png)](https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png)
+[![](https://raw.githubusercontent.com/pmd/pmd/master/docs/images/pmd-logo-big.png)](https://github.com/pmd/pmd/blob/master/docs/images/pmd-logo-big.png)
 
-https://github.com/pmd/pmd/blob/70ab4f24681ce37e169711057246d48ff089e78c/docs/images/pmd-logo-big.png
+https://github.com/pmd/pmd/blob/master/docs/images/pmd-logo-big.png
 
 **Primary Open Source License**
 
@@ -89,7 +89,7 @@ https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D
 
 **Short Description**
 
-PMD keeps an eye on code quality in your project. It understands multiple languages and can be customized to your specific needs.
+PMD keeps an eye on code quality in your project. It understands multiple languages and can be customized to your specific needs with custom rules.
 
 
 **Long Description**
