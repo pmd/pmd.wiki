@@ -13,7 +13,7 @@ Older ideas, already taken can be found at [[Taken Ideas Archive & Status|Taken-
 * [[Newcomers' Guide|Newcomers'-Guide]]
 * [GSoC Student Manual](http://write.flossmanuals.net/gsocstudentguide/)
 * [GSoC Mentor Manual](http://write.flossmanuals.net/gsoc-mentoring/)
-* [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline) 2018
+* [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline) 2019
     * April 9 18:00 UTC: All proposals must be submitted
     * May 6 18:00 UTC: Student Projects Announced
     * May 27: Coding starts
