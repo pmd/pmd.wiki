@@ -9,7 +9,6 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 *   [Dead Code Detection](#dead-code-detection)
 *   [Clean Code Ruleset](#clean-code-ruleset)
 *   [Multiple languages mixed](#multiple-languages-mixed)
-*   [UI - RuleSet Builder](#ui---ruleset-builder)
 *   [Security Rules for Java](#security-rules-for-java)
 *   [Support Language Server Protocol](#support-language-server-protocol)
 *   [Multifile Analysis](#multifile-analysis)
@@ -38,7 +37,7 @@ Ideas:
     *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
     *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
     *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
-    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22) 
+    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22)
 
 Taking this concept further to provide a **Control Flow Graph (CFG)**:
 
@@ -105,21 +104,6 @@ Other examples: PHP, VisualForce, Lightning.
 
 See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
 
-# UI - RuleSet Builder
-
-If users want to create a custom ruleset (which is recommended), they need to manually compose such a ruleset in a text/xml editor. There is no GUI support at the moment.
-
-The eclipse plugin comes closes to such a UI tool, but it is not very intuitive to use.
-
-A Graphical ruleset builder would support the user in
-
-a) create a custom ruleset using built-in rules
-b) configure the rules to their own needs (e.g. set property values, set include/exclude patterns)
-c) support custom rules (will need some classpath/classloader magic)
-d) validate/migrate old rulesets, e.g. migrating from PMD 5.x to PMD 6, where we moved the rules into categories.
-
-It would allow to simply create your own custom ruleset by selecting the rules you want. Similar like the configuration of checkstyle within eclipse.
-
 # Security Rules for Java
 
 We currently have no rule for the security category for Java.
@@ -143,9 +127,9 @@ Currently PMD analyzes source file by source file. If it would have an overview 
 
 *   Metrics - some metrics depend on the whole project, e.g. they relate the class size to the project size like number of classes.
 *   Better symbol analysis:
-    
+
     Currently PMD only looks at one source file at a time. Instead, it should resolve symbols across classes. This
-    will eliminate some open bugs and enable a lot more rules to be written. However, it'll taken some doing, because 
+    will eliminate some open bugs and enable a lot more rules to be written. However, it'll taken some doing, because
     it'll require parsing of class files. Lots of work here.
 
 
