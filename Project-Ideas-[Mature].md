@@ -36,7 +36,7 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 1. [Ruleset Builder / Configuration Editor](#ruleset-builder---configuration-editor)
 1. [Ruleset Schema Migration Tool](#ruleset-schema-migration-tool)
 1. [New Rules](#new-rules)
-1. [Reworking DFA](#reworking-dfa)
+1. [Data Flow Analysis and Control Flow Graph](#data-flow-analysis-and-control-flow-graph)
 
 # Complete type resolution for Java
 
@@ -73,8 +73,8 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 
 #### Proposed mentors
 
-* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-* [Andreas Dangel](https://github.com/adangel)
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+*   [Andreas Dangel](https://github.com/adangel)
 
 
 
@@ -114,7 +114,7 @@ Package management, build automation.
 
 #### Proposed mentors
 
-* [Andreas Dangel](https://github.com/adangel)
+*   [Andreas Dangel](https://github.com/adangel)
 
 
 # Enhanced PMD Regression Tester
@@ -169,8 +169,8 @@ Build automation, programming skills.
 
 #### Proposed mentors
 
-* [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-* [Andreas Dangel](https://github.com/adangel)
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+*   [Andreas Dangel](https://github.com/adangel)
 
 
 # Ruleset Builder / Configuration Editor
@@ -212,6 +212,10 @@ to run PMD.
 A stretch goal would be to support custom rules as well. This will require
 some additional configuration and classloading.
 
+There is one additional challenge to think about: With PMD 7 we are
+planning to rework the ruleset schema, see [[Schema Version 7.0.0|Schema-version-7.0.0]]. The solution should therefore design a
+data model, that is independent of the actual schema that is used.
+
 #### Desirable skills
 
 Java, Basic JavaFX, XML
@@ -231,36 +235,166 @@ JavaFX GUI Design, Integration of an existing Java tool (in this case PMD) via i
 :construction:
 
 #### Rationale
+
+For major versions of PMD, we might make changes to the ruleset schema, that are
+not entirely backwards compatible. In order to make it easier to use the new PMD
+version with an old ruleset, a migration tool can be useful.
+
+There is already a migration tool for converting pre-6 rulesets to 6.x rulesets:
+https://github.com/asarkar/pmd-migration-tool
+
+The changes from pre-6 to 6 were mostly reorganizing the rules from rulesets into
+categories. The changes from 6 to 7 will be a bit more drastic, see
+[[Schema Version 7.0.0|Schema-version-7.0.0]].
+
+The tool could be later on integrated into a Ruleset Configuration Editor, see [the project above](#ruleset-builder---configuration-editor).
+
+
 #### Impact
+
+Faster adoption of new PMD versions. Simplified code in PMD, since it only needs
+to deal with one version and there is no compatibility layer included.
+
 #### Expected outcome
+
+A command line tool, that takes an existing ruleset as input and recreates the
+same ruleset in the new format. Any problems like missing rules, etc. should
+be reported.
+
+Additionally a library, that can be used by the Ruleset Configuration Editor
+for reading old rulesets.
+
 #### Desirable skills
+
+Java, XML
+
 #### What the student will learn
+
+Data transformation, integration of different tools, compatibility
+
 #### Proposed mentors
+
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+*   [Clément Fournier](https://github.com/oowekyala)
+
 
 # New Rules
 
 :construction:
 
-E.g.
-* [[java] New rules around Optional usage for Java 8+](https://github.com/pmd/pmd/issues/1034)
-* https://github.com/pmd/pmd/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aa%3Anew-rule
-
 #### Rationale
+
+PMD ships with a lot of rules for Java already, but there is one category
+that needs improvement: Security.
+
+The project will be, to implement new rules to find security flaws in Java
+applications. Well known security problems can be seen at [OWASP](https://www.owasp.org/) - the Open Web Application Security Project.
+They provide the [Top 10 List](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project) of web
+application security risks (e.g. SQL injection).
+Based on this list, new rules can be selected. OWASP also provides a lot of
+test cases in their [Benchmark Project](https://www.owasp.org/index.php/Benchmark).
+
+There is another project, that started this effort: https://github.com/GDSSecurity/GDS-PMD-Security-Rules This is however based
+on an old version of PMD.
+
+And there is an updated version of the same here: https://github.com/albfernandez/GDS-PMD-Security-Rules
+
+Unfortunately the license is not completely clear: It's either [GPL-2.0](https://opensource.org/licenses/GPL-2.0) or [RPL-1.5](https://opensource.org/licenses/RPL-1.5).
+
+General ideas for security rules are e.g (in)correct usage of the java cryptography APIs (like hard-coded passwords, usage of weak algorithms, ...).
+
+Other rule ideas are already tracked in our issue tracker:
+https://github.com/pmd/pmd/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aa%3Anew-rule
+
 #### Impact
+
+PMD can be used to identify security issues.
+
 #### Expected outcome
+
+New rules including unit tests. If necessary, improvements to PMD itself,
+in order to implement the rules.
+
 #### Desirable skills
+
+Java, XPath
+
 #### What the student will learn
+
+Analyzing source code, understanding security issues
+
 #### Proposed mentors
 
-# Reworking DFA
+*   [Andreas Dangel](https://github.com/adangel)
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+
+
+# Data Flow Analysis and Control Flow Graph
 
 :construction:
 
-See also https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D#data-flow-analysis-and-control-flow-graph
-
 #### Rationale
+
+Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
+us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
+(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently
+in the [net.sourceforge.pmd.lang.java.dfa](https://github.com/pmd/pmd/tree/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/dfa) packages, and we're going through it now figuring out what rules we can write
+that use it.  We should be able to use it to simplify some current rules, as well.
+
+The Data Flow Analysis framework needs a revamp, since it has not been updated for java > 1.5 (e.g. it doesn't support foreach loops). There are a number of existing issues and areas of improvement yet to be explored.
+
+Ideas:
+*   Improve tools to visualize and develop rules based on DFA
+*   Bug fixing:
+    *   [#174 SingularField rule incorrectly reported violated with switch in method that both assigns and reads field](https://github.com/pmd/pmd/issues/174)
+    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
+    *   [#1487 DFA don't search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
+    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
+    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
+    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
+    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
+    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
+    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
+    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22)
+
+Taking this concept further to provide a **Control Flow Graph (CFG)**:
+
+*   Determine the call graph (by whom is this method called)
+*   Not only within a class, but within the complete analyzed context. E.g., one class calls another class.
+*   This allows to develop more complex guarding rules, e.g.: The required check is performed in a super class.
+    See the rule [ApexCRUDViolation](https://pmd.github.io/latest/pmd_rules_apex_security.html#apexcrudviolation):
+    Before performing a SOQL/SOSL/DML operation, an access check must be done. But this check does not need to be
+    in the same class, but can be in a utility class or super class. Having CFG to verify this, will reduce
+    false positives reported by this rule.
+
+Implementation thoughts:
+
+*   Could be greedy: Before executing any rules, the control flow graph has been fully established. This way,
+    the rules, that opt-in for this feature, would see already the full picture and can make a final decision,
+    whether the rule has been violated or not. Pro: simpler for the rules
+
+*   Late binding approach: The call graph is updated with every file, that is analyzed. Rules would only the the call
+    graph of the already analyzed files and do not necessarily have a complete picture. This means, the rules
+    cannot make a final decision about a violation and need to postpone this. The rules would need to collect
+    potential violation candidates. In another run, when the call graph is complete, the rules would be called
+    again for the final decision for violations.
+
 #### Impact
+
+This improvement allows PMD to write more complex rules. Especially for security rules, knowing from where a data entity coming, is important to figure out, whether the usage is a security risk or not (keyword: tainting).
+
 #### Expected outcome
+
+The topic is big, so the goal is definitely not to solve all problems. A good starting point to get to know the topic is probably, improving the framework to be able to deal with for-each-loops and fix one or two bugs.
+
+Then the foundations for a control flow graph can be created.
+
 #### Desirable skills
+
+Java
+
 #### What the student will learn
+
+Graph theory, program execution
+
 #### Proposed mentors

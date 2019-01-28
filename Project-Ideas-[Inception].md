@@ -4,68 +4,14 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 
 # Table of Contents
 
-*   [Data Flow Analysis and Control Flow Graph](#data-flow-analysis-and-control-flow-graph)
 *   [Add Support for TypeScript](#add-support-for-typescript)
 *   [Dead Code Detection](#dead-code-detection)
 *   [Clean Code Ruleset](#clean-code-ruleset)
 *   [Multiple languages mixed](#multiple-languages-mixed)
-*   [Security Rules for Java](#security-rules-for-java)
 *   [Support Language Server Protocol](#support-language-server-protocol)
 *   [Multifile Analysis](#multifile-analysis)
 
 
-
-# Data Flow Analysis and Control Flow Graph
-
-Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
-us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
-(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently
-in the [net.sourceforge.pmd.lang.java.dfa](https://github.com/pmd/pmd/tree/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/dfa) packages, and we're going through it now figuring out what rules we can write
-that use it.  We should be able to use it to simplify some current rules, as well.
-
-The Data Flow Analysis framework needs a revamp, since it has not been updated for java > 1.5 (e.g. it doesn't support foreach loops). There are a number of existing issues and areas of improvement yet to be explored.
-
-Ideas:
-*   Improve tools to visualize and develop rules based on DFA
-*   Bug fixing:
-    *   [#174 SingularField rule incorrectly reported violated with switch in method that both assigns and reads field](https://github.com/pmd/pmd/issues/174)
-    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
-    *   [#1487 DFA don't search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
-    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
-    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
-    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
-    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
-    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
-    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
-    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22)
-
-Taking this concept further to provide a **Control Flow Graph (CFG)**:
-
-*   Determine the call graph (by whom is this method called)
-*   Not only within a class, but within the complete analyzed context. E.g., one class calls another class.
-*   This allows to develop more complex guarding rules, e.g.: The required check is performed in a super class.
-    See the rule [ApexCRUDViolation](https://pmd.github.io/latest/pmd_rules_apex_security.html#apexcrudviolation):
-    Before performing a SOQL/SOSL/DML operation, an access check must be done. But this check does not need to be
-    in the same class, but can be in a utility class or super class. Having CFG to verify this, will reduce
-    false positives reported by this rule.
-
-Implementation thoughts:
-
-*   Could be greedy: Before executing any rules, the control flow graph has been fully established. This way,
-    the rules, that opt-in for this feature, would see already the full picture and can make a final decision,
-    whether the rule has been violated or not. Pro: simpler for the rules
-
-*   Late binding approach: The call graph is updated with every file, that is analyzed. Rules would only the the call
-    graph of the already analyzed files and do not necessarily have a complete picture. This means, the rules
-    cannot make a final decision about a violation and need to postpone this. The rules would need to collect
-    potential violation candidates. In another run, when the call graph is complete, the rules would be called
-    again for the final decision for violations.
-
-
-
-**Expected outcome:** *TBD*
-
-**Skills required/preferred:** Java
 
 # Add Support for TypeScript
 
@@ -103,16 +49,6 @@ So, there is some kind of context switching needed in PMD.
 Other examples: PHP, VisualForce, Lightning.
 
 See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
-
-# Security Rules for Java
-
-We currently have no rule for the security category for Java.
-
-Examples for such:
-
-*   https://github.com/GDSSecurity/GDS-PMD-Security-Rules (Note: this is GPL licensed...)
-*   [OWASP](https://www.owasp.org/) provides a top-10 list of security issues (e.g. SQL injection)
-*   (In)correct usage of the java cryptography APIs (e.g. hard-coded passwords, usage of weak algorithms, ...)
 
 
 # Support Language Server Protocol
