@@ -295,59 +295,56 @@ Analyzing source code, understanding security issues
 
 #### Rationale
 
-Raik Schroeder, a graduate student at [Fachhochschule Stralsund](http://www.fh-stralsund.de/) has written a DFA layer that should enable
-us to write some more complicated rules - stuff like common subexpression elimination, loop invariant code motion
-(and code hoisting suggestions), shrink wrapping, and partial redundancy elimination. The code is currently
-in the [net.sourceforge.pmd.lang.java.dfa](https://github.com/pmd/pmd/tree/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/dfa) packages, and we're going through it now figuring out what rules we can write
-that use it.  We should be able to use it to simplify some current rules, as well.
+[Data-flow analysis](https://en.wikipedia.org/wiki/Data-flow_analysis) (DFA) is a useful technique to reason about the static structure of a program. In compilers, it's essential to emit code and optimise it. In static analysis tools like PMD, they can be used to e.g.
+* Spot useless assignments:
+```java
+int a = 2; // the value "2" is useless, it's replaced in every branch of the if.
+if (..) {
+    a = 3;
+} else {
+    a = 4; 
+}
+```
+* Spot common subexpressions:
+```java
+(a + b) - (a + b)/4 // (a+b) will never change value during the evaluation of the expression, it could be moved somewhere else 
+```
+* Spot loop-invariant code, and suggest to move it outside the loop
 
-The Data Flow Analysis framework needs a revamp, since it has not been updated for java > 1.5 (e.g. it doesn't support foreach loops). There are a number of existing issues and areas of improvement yet to be explored.
+PMD already has utilities to compute a data-flow graph on Java source. Those utilities are barely used in PMD, because they have several problems as of now:
+* They're out of data with the Java features introduced after Java 1.5. That includes e.g. lambda expressions, try-with-resources, multicatch blocks, probably foreach loop as well
+* The API is very confusing, unintuitive and under-documented
+* They're very inefficient. The data-flow graph is computed greedily for the entire source file, even though rules may only want to know about a subset of it (and most rules don't even need it). 
 
-Ideas:
-*   Improve tools to visualize and develop rules based on DFA
-*   Bug fixing:
-    *   [#174 SingularField rule incorrectly reported violated with switch in method that both assigns and reads field](https://github.com/pmd/pmd/issues/174)
-    *   [#1190 False "UR Anomaly" from DataflowAnomalyAnalysis rule](https://sourceforge.net/p/pmd/bugs/1190/)
-    *   [#1487 DFA don't search to the end of large functions](https://sourceforge.net/p/pmd/bugs/1487/)
-    *   [#1383 Foreach loop flagged as UR anomaly](https://sourceforge.net/p/pmd/bugs/1383/)
-    *   [#1264 DataflowAnomalyAnalysis rule does not work for Enum Types](https://sourceforge.net/p/pmd/bugs/1264/)
-    *   [#1260 Data Flow Analysis misses definitions and references to loop variable](https://sourceforge.net/p/pmd/bugs/1260/) (might be duplicate of #1383)
-    *   [#1024 DFA analysis](https://sourceforge.net/p/pmd/bugs/1024/) (might be already fixed, see #1487)
-    *   [#874 Incorrect DD-Anomaly for arrays ](https://sourceforge.net/p/pmd/bugs/874/)
-    *   [#707 DataflowAnomalyAnalysis false positive DD ](https://sourceforge.net/p/pmd/bugs/707/)
-    *   See [label DFA](https://sourceforge.net/p/pmd/bugs/search/?q=labels:%22DFA%22)
+Open issues with the current implementation are tracked on the label [in:data-flow](https://github.com/pmd/pmd/issues?q=is%3Aopen+is%3Aissue+label%3Ain%3Adata-flow).
 
-Taking this concept further to provide a **Control Flow Graph (CFG)**:
+The [codebase](https://github.com/pmd/pmd/tree/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/dfa) itself is heavily outdated as it was written pre Java 5. We've come to an understanding that they can be replaced entirely and redesigned from scratch. That will give the student **a lot of liberty** to make their own design decisions.
 
-*   Determine the call graph (by whom is this method called)
-*   Not only within a class, but within the complete analyzed context. E.g., one class calls another class.
-*   This allows to develop more complex guarding rules, e.g.: The required check is performed in a super class.
-    See the rule [ApexCRUDViolation](https://pmd.github.io/latest/pmd_rules_apex_security.html#apexcrudviolation):
-    Before performing a SOQL/SOSL/DML operation, an access check must be done. But this check does not need to be
-    in the same class, but can be in a utility class or super class. Having CFG to verify this, will reduce
-    false positives reported by this rule.
-
-Implementation thoughts:
-
-*   Could be greedy: Before executing any rules, the control flow graph has been fully established. This way,
-    the rules, that opt-in for this feature, would see already the full picture and can make a final decision,
-    whether the rule has been violated or not. Pro: simpler for the rules
-
-*   Late binding approach: The call graph is updated with every file, that is analyzed. Rules would only the the call
-    graph of the already analyzed files and do not necessarily have a complete picture. This means, the rules
-    cannot make a final decision about a violation and need to postpone this. The rules would need to collect
-    potential violation candidates. In another run, when the call graph is complete, the rules would be called
-    again for the final decision for violations.
 
 #### Impact
 
-This improvement allows PMD to write more complex rules. Especially for security rules, knowing from where a data entity coming, is important to figure out, whether the usage is a security risk or not (keyword: tainting).
+* A reliable DFA would allow new rules to be written, and to simplify some existing rules. Especially for security rules, knowing from where a data entity coming, is important to figure out, whether the usage is a security risk or not (keyword: tainting).
+* A modern and maintainable implementation would allow us to improve on it incrementally as features are added to the Java language (e.g. switch expressions in Java 12).
+
 
 #### Expected outcome
 
-The topic is big, so the goal is definitely not to solve all problems. A good starting point to get to know the topic is probably, improving the framework to be able to deal with for-each-loops and fix one or two bugs.
+##### Goals
 
-Then the foundations for a control flow graph can be created.
+The student should design a subsystem that:
+* Can compute the control-flow graph (CFG) of a block of code
+  * This should be done on-demand, i.e. when a user asks for it.
+* Exposes a simple and high-level API to access and query the CFG from rules
+
+The student should at least refactor the rule DataflowAnomalyAnalysis to make use of that new framework. That rule is meant to report useless assignments.
+
+
+##### Non-goals
+
+To simplify the problem to solve, we state explicitly that the following are not expected to be tackled:
+* We focus only on local CFA (i.e., within a single method). Interprocedural analysis is a non-goal.
+* We focus only on the analysis of Java source code. Analysing other languages is a non-goal.
+
 
 #### Desirable skills
 
@@ -355,6 +352,6 @@ Java
 
 #### What the student will learn
 
-Graph theory, program execution
+API design in Java, compiler theory (CFA, DFA)
 
 #### Proposed mentors
