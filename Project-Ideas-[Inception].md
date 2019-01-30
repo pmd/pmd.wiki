@@ -88,3 +88,43 @@ Currently PMD analyzes source file by source file. If it would have an overview 
 #### [Optional] Stretch goal(s)
 
 #### [Optional] References
+
+
+# Complete type resolution for Java
+
+#### Rationale
+
+For some time PMD has supported Type Resolution, being able to detect the type associated with different nodes in the AST, however, such support for Java is only partial.
+
+The goal of this project is to fully implement Type Resolution for all nodes with associated types, and write rules demonstrating such support (for instance, implementing rules equivalent to FindBugs' [GC_UNRELATED_TYPES](http://findbugs.sourceforge.net/bugDescriptions.html#GC_UNRELATED_TYPES)).
+
+The rule [UnusedPrivateMethod](https://pmd.github.io/latest/pmd_rules_java_bestpractices.html#unusedprivatemethod) currently suffers from one limitation in type resolution: The return type of method calls is not determined leading to false positives as described
+in [issue #1531](https://github.com/pmd/pmd/issues/1531).
+
+As type resolution depends on a correctly set auxclasspath option, PMD should verify this, failing fast if not set at all, and providing proper warnings on missing classes.
+
+Additionally, it would be interesting to explore changes to how type resolution is performed. Currently a full AST analysis is performed if any rule declares use of type resolution. However, such rules usually care for a small portion of the AST. Changing this full tree analysis to a subtree analysis on demand (with dynamic programming) could speed up execution time by reducing analysis scope.
+
+Ideally, all the features of type resolution are exposed to XPath based rules as well.
+
+#### Impact
+
+Full Type Resolution greatly empowers PMD to perform far more complex and accurate analysis, while keeping the blazing speed it currently offers. This would allow to import rules from other tools allowing users to reduce their toolsets while maximizing customization and performance.
+
+#### Expected outcome
+
+All appropriate nodes of the AST can know their produced types. At least one new rule is produced to show this working. A proper performance analysis has been performed to consider on-demand type resolution. The code is documented.
+
+#### Desirable skills
+
+Intermediate Java, Understanding compiler construction
+
+#### What the student will learn
+
+Detailed knowledge of Java's type system and resolution rules. Dealing with the Java Language Specification. Profiling and performance tuning in Java.
+
+#### Proposed mentors
+
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
+*   [Andreas Dangel](https://github.com/adangel)
+
