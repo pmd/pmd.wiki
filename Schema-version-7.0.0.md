@@ -226,7 +226,7 @@ tags are considered equal iff their id is equal. The other methods are used to r
   * E.g. `<tags ids="naming" />`
 * When parsing a rule node, we try to match the ids with our standard tags's ids. If they're non-standard, then an instance
 of UserDocumentationTag is created instead.
-* Add a test that asserts that built-in rules only mention standard categories
+* Add a test that asserts that built-in rules only mention standard tags
 
 
 Use cases:
@@ -268,6 +268,9 @@ Regarding the XML form: I'd suggest to use `<tags>` with a sub element `<tag>` p
 I don't think, we need the features around `DocumentationTag` and `StandardDocumentationTags` programmatically. We do need however to come up with a initial list of tags (as we need to tag our built-in rules).
 
 I would not allow to override the tag. The tags should be part of the rule definition and stay that way. We might be a bit more lax on changing the tags (as opposed to changing the primary category) of a rule. I don't see a use case for overriding the tags (unless we implement the filtering - but then: why not using a custom ruleset instead of relying on filtering?).
+
+[oowekyala]: I think you're right about not implementing tag filtering. If we are lax with assigning doc tags, we could break compatibility with existing ruleset filters, so that would be another thing we'd have to pay extreme care to between minor versions. Plus, if rules may have several tags, a rule may have to be excluded several times. On the other hand, bulk-adding built-in rules is not so useful if the finest granularity we can offer is "category", which are bound to grow larger and larger... The ruleset editor definitely would be a great way to bypass this lack of flexibility. What you say about tag overriding definitely makes sense too.
+
 
 ---
 
@@ -415,7 +418,7 @@ to be overridden by the user, else a config error is reported. This is described
 * Since the amount of things needed to build a property is fixed (a value, description, name and type),
   we can remove the overengineered PropertyDescriptorField solution and simplify greatly the properties
   framework.
-* Should we add a `uiOrder` attribute? I don't see a compelling reason why not
+* ~~Should we add a `uiOrder` attribute? I don't see a compelling reason why not~~ No
 
 Examples:
 
@@ -441,13 +444,14 @@ Note that I add a `default` intermediary element, so that if we add some
 </property>
 ```
 
-[adangel]: Didn't we agree already to get rid of the uiOrder attribute? (Maybe this proposal wasn't updated afterwards...).
+[adangel]: Didn't we agree already to get rid of the uiOrder attribute? (Maybe this proposal wasn't updated afterwards...). [oowekyala] (it hasn't been updated)
 
 So, the only difference between normal and blank property definitions is, whether we provide a default value or not. Do we need a separate element for this use case? Wouldn't it be ok, if there is no default element (or an empty default element)?
 A concrete example, that we have already for a blank property is [LoosePackageCouling](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/design/LoosePackageCouplingRule.java),
 were we use a empty default value.
 I think, it would work, if we assume, that all properties need to have a value when it comes to execution (if a property does not need to have a value, then the property is probably not used at all...). So the property value could either be a default one or be overridden. The the property definition could either provide a default value or none - then the value is missing.
 
+[oowekyala]: I think having a dedicated xml element for blank property defs makes the intent clearer. All of what you say about execution makes sense though. Maybe the simplest way to implement blank properties is to make `PropertyDescriptor#defaultValue` return an `Optional<T>`. That would also *de facto* forbid null default values.
 
 ## Complete Example
 
@@ -568,6 +572,10 @@ whole ruleset reference
 ## Open Points
 
 *   Namespace(s)?
+    * [oowekyala] Do you mean sourceforge or github? I don't really know. I think though, it would be nice to version the schema according to the PMD version when the schema update was released. E.g. that new schema would be `XXX-7.0.0.xsd`
 *   externalInfoUrl: do we need it? for our built-in rules, it's always the same / can be generated. Current usage: When generating a report, this can be used to provide a link to the rule description of a found violation. So this is a information required during reporting.
+    * [oowekyala] I think we don't need it. At least for built-in categories, it's painful to get right. I don't know if users really use it for their custom rules. If we remove it though, we should take care of adding a link only if it's a built-in rule when reporting.
 *   root element: should we have a `<category>` root element, which only allows xpath-rule+ and java-rule+ tags? And a "normal" `<ruleset>`, which allows only rule-reference+ tags?
+    * [oowekyala] I don't really think that would be useful outside of our codebase. Maybe just a verification test is enough.
 *   Property definitions: It might be easier for tools (such as ruleset editors), if all information is available in the rule definition. For java rules, currently one must instantiate the rule to get the available properties... For consistency, we should maybe require to define the properties always in XML and if used in java, verify that they indeed have been defined...
+*   Do we currently validate the schema before parsing a ruleset? I think we probably should... it would simplify the parsing if we don't have to worry about wrong structure.
