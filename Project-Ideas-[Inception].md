@@ -10,7 +10,7 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 *   [Multiple languages mixed](#multiple-languages-mixed)
 *   [Support Language Server Protocol](#support-language-server-protocol)
 *   [Multifile Analysis](#multifile-analysis)
-
+*   [Complete type resolution for Java](#complete-type-resolution-for-java)
 
 
 # Add Support for TypeScript
@@ -69,27 +69,6 @@ Currently PMD analyzes source file by source file. If it would have an overview 
     it'll require parsing of class files. Lots of work here.
 
 
-# Template
-
-**[Optional] sub title**
-
-#### Rationale
-
-#### Impact
-
-#### Expected Outcome
-
-#### Desirable Skills
-
-#### What the student will learn
-
-#### Proposed Mentors
-
-#### [Optional] Stretch goal(s)
-
-#### [Optional] References
-
-
 # Complete type resolution for Java
 
 #### Rationale
@@ -128,3 +107,24 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 *   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 *   [Andreas Dangel](https://github.com/adangel)
 
+# Template
+
+**[Optional] sub title**
+
+#### Rationale
+
+#### Impact
+
+#### Expected Outcome
+
+#### Desirable Skills
+
+#### What the student will learn
+
+#### Proposed Mentors
+
+#### [Optional] Explicit non-goal(s)
+
+#### [Optional] Stretch goal(s)
+
+#### [Optional] References

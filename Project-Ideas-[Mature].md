@@ -49,9 +49,14 @@ For many different operating systems, there are many packages. The goal would be
 Additionally, not every user needs all languages. So, there could be tailored packages, that only include a few languages. One arrangement could be to have a package that only includes languages, that have full PMD support (all languages, that have rules and can analyze source code) additionally to a package, that includes all languages (CPD + PMD).
 
 Related (old) feature requests:
-*   [#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)
-*   <strike>[#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)</strike> Chocolatey already provides a package: https://chocolatey.org/packages/pmd | https://github.com/AnthonyMastrean/chocolateypackages/tree/master/packages/pmd
+*   <strike>[#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)</strike> see existing packages
+*   <strike>[#1194 Chocolatey package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1194/)</strike> see existing packages
 *   [#1193 Debian package for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1193/)
+
+Existing packages:
+*   NPM: https://libraries.io/npm/pmd-bin, https://www.npmjs.com/package/pmd-bin
+*   Homebrew: https://libraries.io/homebrew/pmd, https://formulae.brew.sh/formula/pmd
+*   Chocolatey: https://chocolatey.org/packages/pmd
 
 #### Impact
 
@@ -78,8 +83,6 @@ Package management, build automation.
 
 
 # Enhanced PMD Regression Tester
-
-:construction:
 
 #### Rationale
 
@@ -135,8 +138,6 @@ Build automation, programming skills.
 
 # Ruleset Builder / Configuration Editor
 
-:construction:
-
 #### Rationale
 
 The recommended way of using PMD is to create own, custom rulesets, see
@@ -157,6 +158,11 @@ This can be used as inspiration.
 The ruleset builder can also help in validating and migrating old rulesets,
 e.g. migrating from PMD 5.x to PMD 6, where we moved the rules into categories.
 
+Related work / features:
+
+* https://libraries.io/npm/sort-pmd-rules
+
+
 #### Impact
 
 Easier usage of PMD as it is intended to be used: With custom rulesets.
@@ -164,13 +170,13 @@ It lowers the barrier to start using PMD.
 
 #### Expected outcome
 
-A GUI tool that is either standalone or integrated into the Rule Designer.
-The tools allows to browse built-in rules (the rules that are shipped with PMD itself).
+A GUI tool that is a standalone web application.
+The tool allows to browse built-in rules (the rules that are shipped with PMD itself).
 The selected rules can be saved in a new ruleset file, that can be instantly used
-to run PMD.
+to run PMD. The selected rules can also be configured via the properties.
 
 A stretch goal would be to support custom rules as well. This will require
-some additional configuration and classloading.
+some additional configuration and potentially classloading.
 
 There is one additional challenge to think about: With PMD 7 we are
 planning to rework the ruleset schema, see [[Schema Version 7.0.0|Schema-version-7.0.0]]. The solution should therefore design a
@@ -178,11 +184,11 @@ data model, that is independent of the actual schema that is used.
 
 #### Desirable skills
 
-Java, Basic JavaFX, XML
+XML, JavaScript, maybe Java (depending on the web framework).
 
 #### What the student will learn
 
-JavaFX GUI Design, Integration of an existing Java tool (in this case PMD) via its API
+GUI Design, Web application
 
 #### Proposed mentors
 
@@ -191,8 +197,6 @@ JavaFX GUI Design, Integration of an existing Java tool (in this case PMD) via i
 
 
 # Ruleset Schema Migration Tool
-
-:construction:
 
 #### Rationale
 
@@ -205,9 +209,11 @@ https://github.com/asarkar/pmd-migration-tool
 
 The changes from pre-6 to 6 were mostly reorganizing the rules from rulesets into
 categories. The changes from 6 to 7 will be a bit more drastic, see
-[[Schema Version 7.0.0|Schema-version-7.0.0]].
+[[Schema Version 7.0.0|Schema-version-7.0.0]]. While the changes are more drastic,
+the conversion probably can be solved through "simple" transformations.
 
-The tool could be later on integrated into a Ruleset Configuration Editor, see [the project above](#ruleset-builder---configuration-editor).
+The tool could be later on integrated into a Ruleset Configuration Editor, see [the project above](#ruleset-builder---configuration-editor), allowing to load/import
+an "old" ruleset.
 
 
 #### Impact
@@ -217,7 +223,7 @@ to deal with one version and there is no compatibility layer included.
 
 #### Expected outcome
 
-A command line tool, that takes an existing ruleset as input and recreates the
+A tool (not necessarily command line), that takes an existing ruleset as input and recreates the
 same ruleset in the new format. Any problems like missing rules, etc. should
 be reported.
 
@@ -226,7 +232,7 @@ for reading old rulesets.
 
 #### Desirable skills
 
-Java, XML
+XML, maybe XSLT
 
 #### What the student will learn
 
@@ -239,8 +245,6 @@ Data transformation, integration of different tools, compatibility
 
 
 # New Rules
-
-:construction:
 
 #### Rationale
 
@@ -291,8 +295,6 @@ Analyzing source code, understanding security issues
 
 # Data Flow Analysis and Control Flow Graph
 
-:construction:
-
 #### Rationale
 
 [Data-flow analysis](https://en.wikipedia.org/wiki/Data-flow_analysis) (DFA) is a useful technique to reason about the static structure of a program. In compilers, it's essential to emit code and optimise it. In static analysis tools like PMD, they can be used to e.g.
@@ -302,19 +304,19 @@ int a = 2; // the value "2" is useless, it's replaced in every branch of the if.
 if (..) {
     a = 3;
 } else {
-    a = 4; 
+    a = 4;
 }
 ```
 * Spot common subexpressions:
 ```java
-(a + b) - (a + b)/4 // (a+b) will never change value during the evaluation of the expression, it could be moved somewhere else 
+(a + b) - (a + b)/4 // (a+b) will never change value during the evaluation of the expression, it could be moved somewhere else
 ```
 * Spot loop-invariant code, and suggest to move it outside the loop
 
 PMD already has utilities to compute a data-flow graph on Java source. Those utilities are barely used in PMD, because they have several problems as of now:
 * They're out of data with the Java features introduced after Java 1.5. That includes e.g. lambda expressions, try-with-resources, multicatch blocks, probably foreach loop as well
 * The API is very confusing, unintuitive and under-documented
-* They're very inefficient. The data-flow graph is computed greedily for the entire source file, even though rules may only want to know about a subset of it (and most rules don't even need it). 
+* They're very inefficient. The data-flow graph is computed greedily for the entire source file, even though rules may only want to know about a subset of it (and most rules don't even need it).
 
 Open issues with the current implementation are tracked on the label [in:data-flow](https://github.com/pmd/pmd/issues?q=is%3Aopen+is%3Aissue+label%3Ain%3Adata-flow).
 
@@ -355,3 +357,7 @@ Java
 API design in Java, compiler theory (CFA, DFA)
 
 #### Proposed mentors
+
+*   [Andreas Dangel](https://github.com/adangel)
+*   [Clément Fournier](https://github.com/oowekyala)
+*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
