@@ -456,6 +456,8 @@ I think, it would work, if we assume, that all properties need to have a value w
 
 [oowekyala]: I think having a dedicated xml element for blank property defs makes the intent clearer. All of what you say about execution makes sense though. Maybe the simplest way to implement blank properties is to make `PropertyDescriptor#defaultValue` return an `Optional<T>`. That would also *de facto* forbid null default values.
 
+[jsotuyod]: I agree with adangel here, I'm unsure we need a dedicated element rather than make the default optional.
+
 ## Complete Example
 
 A minimal, but complete example.
