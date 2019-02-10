@@ -90,6 +90,8 @@ I think each of these use cases could use a separate element.
 
 [adangel]: Yes, separate elements makes it clearer. See also down below, open points: We might want to separate rule definitions more strictly from rule references as to not mix these use cases in a single XML file.
 
+[jsotuyod]: Beware on hard-splitting rule definition from ruleset configuration. I'm ok in general, but XPath rules are a huge deal here. I believe if anyone is using custom rules, it's either as a plugin (in which case a dedicated rule definition XML seems right), or it's using XPath for something very specific to their project (I personally do that a lot, and we even do so in PMD build tools). Forcing users to create 2 files, once defining the XPath rule and the other one including it in the ruleset is boilerplate and hinders usability.
+
 ### Cosmetic, free changes
 
 * `priority` is turned into an attribute for consistency
@@ -271,6 +273,7 @@ I would not allow to override the tag. The tags should be part of the rule defin
 
 [oowekyala]: I think you're right about not implementing tag filtering. If we are lax with assigning doc tags, we could break compatibility with existing ruleset filters, so that would be another thing we'd have to pay extreme care to between minor versions. Plus, if rules may have several tags, a rule may have to be excluded several times. On the other hand, bulk-adding built-in rules is not so useful if the finest granularity we can offer is "category", which are bound to grow larger and larger... The ruleset editor definitely would be a great way to bypass this lack of flexibility. What you say about tag overriding definitely makes sense too.
 
+[jsotuyod]: I strongly agree with Adangel here. I really like this for documentation purposes / searchability, but the other features really look like overkill / will hardly be used. Our docs point towards single-rule addition, and looking at issues here / questions at StackOverflow people don't really seem to be reading our docs on writing rulesets. I don't think they would even know this feature is available. Using it on the rule editor / IDE plugins seems more reasonable.
 
 ---
 
