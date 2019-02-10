@@ -552,6 +552,8 @@ public class Outer {
 </ruleset>
 ```
 
+[jsotuyod]: I'd not use `java-rule`. The usage of Java is circumstantial. Technically, any JVM language will do, people (even ourselves) may write them in Scala, Kotlin, Groovy… maybe just use `rule-def` and `xpath-rule-def`?
+
 **A sample ruleset**
 Like quickstart
 
@@ -578,9 +580,14 @@ whole ruleset reference
 
 *   Namespace(s)?
     * [oowekyala] Do you mean sourceforge or github? I don't really know. I think though, it would be nice to version the schema according to the PMD version when the schema update was released. E.g. that new schema would be `XXX-7.0.0.xsd`
+    * [jsotuyod] This may be confusing for users. Is the 7.0.0 schema compatible with 7.1.0? what about 8.0.0? We should very rarely do changes in our Schema.
 *   externalInfoUrl: do we need it? for our built-in rules, it's always the same / can be generated. Current usage: When generating a report, this can be used to provide a link to the rule description of a found violation. So this is a information required during reporting.
     * [oowekyala] I think we don't need it. At least for built-in categories, it's painful to get right. I don't know if users really use it for their custom rules. If we remove it though, we should take care of adding a link only if it's a built-in rule when reporting.
+    * [jsotuyod] I agree the property is useless, and it's not even required by anything but our doc generation. We DO need to have the report include the link for built-in rules nontheless.
 *   root element: should we have a `<category>` root element, which only allows xpath-rule+ and java-rule+ tags? And a "normal" `<ruleset>`, which allows only rule-reference+ tags?
     * [oowekyala] I don't really think that would be useful outside of our codebase. Maybe just a verification test is enough.
+    * [jsotuyod] I already wrote it above, but I would never restrict rulesets from defining xpath rules. It's the easiest / most common way to implement project-specific rules, and forcing users to write 2 XMLs to use them is just boilerplate / hindering usability.
 *   Property definitions: It might be easier for tools (such as ruleset editors), if all information is available in the rule definition. For java rules, currently one must instantiate the rule to get the available properties... For consistency, we should maybe require to define the properties always in XML and if used in java, verify that they indeed have been defined...
+     * [jsotuyod] I fear that statically checking if a Java rule has the properties it looks for defined in the XML and they have the proper types may be hard (plus, no type-safety from Java, we would have to repeat the type when accessing it). We will be facing silly runtime errors this way. I'd rather forbid property declarations for non-xpath rules in the XML for what's worth. Both XPath and Java rules allow to get defined properties in runtime by loading the rule, so for tooling, this approach would also provide consistency and reliability (not to mention inherited properties such as a suppression properties).
 *   Do we currently validate the schema before parsing a ruleset? I think we probably should... it would simplify the parsing if we don't have to worry about wrong structure.
+     * [jsotuyod] We currently don't, but I don't see it adding complexity to our current parsing... we are simply failing with a runtime error. I don't see much value for us to do so at runtime, although there is clear value for developers when writing their own rulesets.
