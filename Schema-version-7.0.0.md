@@ -458,6 +458,8 @@ I think, it would work, if we assume, that all properties need to have a value w
 
 [jsotuyod]: I agree with adangel here, I'm unsure we need a dedicated element rather than make the default optional.
 
+[oowekyala]: I think you're right guys. 
+
 ## Complete Example
 
 A minimal, but complete example.
