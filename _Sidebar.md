@@ -4,6 +4,7 @@
     * [[Discussion: property framework|Property-framework-7-0-0]]
   * [[Google Summer of Code|Google-Summer-of-Code]]
     * [[Newcomers' Guide]]
+    * [[IDE Setup|Setup-IDE]]
     * [[PMD 2019 Application|[GSoC]-PMD-Application]]
     * [Project Ideas (inception stage)](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BInception%5D)
     * [Project Ideas (mature stage)](https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D)
