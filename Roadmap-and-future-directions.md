@@ -28,7 +28,6 @@ Mature descriptions available:
 *   [[Easy installation packages|Project-Ideas-[Mature]#easy-installation-packages]]
 *   [[Automated regression tests against real-world projects|Project-Ideas-[Mature]#automated-regression-tests-against-real-world-projects]]
 *   [[Support Java 10|Project-Ideas-[Mature]#support-java-10]]
-*   [[UI - New improved Designer|Project-Ideas-[Mature]#ui---new-improved-designer]]
 
 
 Inception phase:
@@ -85,14 +84,6 @@ CPD support, that is, leave out those that only have CPD support.
 
 
 
-
-## Miscellaneous changes
-
-**These are things which really should be done, but just haven't been gotten to yet:**
-
-*   Need a JUnit test to check for "dead" Rules, that is those not used by any RuleSet.
-*   Rule JUnit tests should verify the Test class follows expected naming
-    conventions just like the Rules need to.
 
 ## Rule Ideas
 
@@ -165,20 +156,6 @@ are on the topic.**
     have been created (e.g. default block inserted, duplicates collapsed).
     This should be configurable on per Rule basis similar to TypeResolution and SymbolTable.
 
-## Code cleanups
-
-Some of the code is a bit sloppy:
-
-*   RuleSetFactory is a mess.  It needs to be refactored into something that has layers, or decorators, or something.
-*   Cleanups would be welcome for ConstructorCallsOverridableMethod and DoubleCheckedLocking
-*   The grammar has some odd bits:
-    *   BlockStatement has an odd hack for class definitions inside methods
-    *   enumLookahead() seems like a bit of overkill, can it use Modifiers somehow?
-    *   The whole "discardable node" thing seems wasteful
-    *   Does ExtendsList need that 'extendsMoreThanOne' thing?
-    *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
-    *   ClassOrInterfaceType gloms together dotted names... is that the right thing to do?
-    *   Some complicated annotations are currently broken
 
 
 ## Better documentation
@@ -359,5 +336,3 @@ Question: Does this alternative plugin support multiple languages, that is other
 We currently support many languages, but most
 languages can be used only for CPD. It would be great to have for the
 existing languages modules full PMD support, too.
-
-

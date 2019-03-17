@@ -1,0 +1,114 @@
+# Description of the new APIs
+
+TODO
+
+## Open questions
+
+*   Are the language implementation base classes really internal API?
+
+# Deprecated APIs
+
+## pmd-core
+
+### For removal
+*   RulesetWriter: do we really need that? It will be a pain to update during the schema update process
+    *   Yes, remove
+*   The “dump façade”. I don’t really see much use to it tbh, and if we want to inspect nodes there’s the designer
+    *   Yes, remove
+*   Package net.sourceforge.pmd.util.filter:
+    *   Based around an equivalent to java.util.function.Predicate, can be replaced by that one
+        *   Make it private, maybe remove in 7.0.0, if we don’t need it anymore
+*   PMD.getUriDataSources:
+    *   public static List<DataSource> getURIDataSources(String uriString) throws PMDException {
+    *   Only a helper method, could be private
+        *   private
+*   PMDException
+    *   Its defining feature is the “severity” of the error, but this is not used once in our codebase.
+    *   It’s used very inconsistently within PMD
+        *   Yes, remove it
+*   Language interface:
+    *   getRuleChainVisitorClass() -> there should be a method ‘RulechainVisitor getRuleChainVisitor()’ instead to avoid instantiating it via reflection
+        *   Yes
+*   LanguageRegistry:
+    *   getInstance() -> I think at this point it’s quite clear that it’s a utility class since all methods are static, and getInstance() should be removed.
+        *   Yes
+    *   commaSeparatedTerseNamesForLanguageVersion, commaSeparatedTerseNamesForLanguage -> these are not generic enough to be on there, they are also used at most once or twice across PMD, could be inlined at call sites
+        *   Yes, they are at least private API.
+*   findWithRuleSupport -> CPD-only languages should not provide    net.sourceforge.**pmd**.lang.Language as a service, they have zero use and the modules already provide a net.sourceforge.pmd.**cpd**.Language
+    *   See eg the C++ language module, it provides implementations for CppHandler, CppParser, etc which only throw UnsupportedOperationExceptions
+    *   The LanguageRegistry should only provide a collection of fully supported PMD languages, but these dummy implementations clutter it.
+    *   Yes, deprecate for removal
+*   net.sourceforge.pmd.util.log.PmdLogFormatter (unused)
+    *   Yes, deprecate for removal
+*   [#1550 Deprecate StatisticalRule](https://github.com/pmd/pmd/issues/1550)<br>
+    All of net.sourceforge.pmd.stat, net.sourceforge.pmd.lang.rule.stat, and their language specific base classes. StatisticalRule is superfluous, and existing rules may be rewritten more clearly without it.
+    *   Remove
+*   net.sourceforge.pmd.rule.ImportWrapper
+    *   Should be moved to pmd-java, it’s language specific
+    *   Yes :)
+*   Rule interface:
+    *   getRuleClass/setRuleClass -> This is just getClass().getName(), and shouldn’t ever be set
+        *   Yes, remove
+    *   getParserOptions -> supporting rules with different parser options has never been implemented and would require several parsing phases if options conflict between rules -plus it’s probably not useful. I think it’s safe to say this is never going to see light
+        *   used in XmlXPathRule
+        *   but no implementation that would use XmlParserOptions…
+        *   Deprecate it for removal
+    *   addRuleChainVisit(String) -> unsafe since we don’t use a Class, and the implementation is wonky. Better keep to the version taking a Class parameter
+        *   Yes
+
+### For internalization
+
+*   All net.sourceforge.pmd.util
+*   net.sourceforge.pmd.ant.(SourceLanguage | RuleSetWrapper)
+*   net.sourceforge.pmd.ant.Formatter
+*   net.sourceforge.pmd.lang:
+    *   LanguageFilenameFilter
+    *   XPathHandler -> exposes implementation details, and not useful to an end-user
+    *   BaseLanguageModule
+    *   AbstractLanguageVersionHandler
+    *   AbstractParser
+    *   DataFlowHandler
+    *   Basically we can’t expect many other custom language implementations out there, so I’d rather most of the implementation details to be better in an internal package
+*   net.sourceforge.pmd.rule:
+    *   AbstractRuleChainVisitor
+    *   AbstractRuleViolationFactory
+    *   Do we really need to publish the interface RuleChainVisitor? It seems to me that that is very implementation-specific. Ideally the Rulechain would happen transparently to users.
+*   All of net.sourceforge.pmd.processor, plus SourceCodeProcessor
+    *   We should propose a simpler API to process some source and hide those as implementation details. Usage of MultiThreadProcessor vs MonoThreadProcessor could be hidden behind a method which specifies the number of threads, PmdThreadFactory could be hidden inside MultiThreadProcessor, etc
+*   Rule interface:
+    *   setLanguage, setMinimumLanguageVersion, setMaximumLanguageVersion -> No rule supports a change to its language. net.sourceforge.pmd.lang.rule.ImmutableLanguage is in that sense redundant, and is implemented by every abstract rule class so could be removed
+*   net.sourceforge.pmd.rules.(RuleFactory | RuleBuilder)
+    *   The current classes are there to help RulesetFactory. I see a use case for having a rule builder as public API (eg to build UIs), but this one takes only string arguments and is overall made to agree with the parsing done by RuleFactory, so is probably not made to be published
+*   net.sourceforge.pmd.lang.ast
+    *   AbstractTokenManager
+*   All the implementation of the XPath support
+*   All of the implementations of language-specific analysis passes like symboltable, typeresolution, etc. Only user-facing things should be published API, like eg interfaces, but not abstract classes, or visitors
+    *   In particular, all of net.sourceforge.pmd.lang.dfa (pmd-core) should be deprecated. No user rule should depend on that framework.
+
+## pmd-java
+
+### For removal
+
+*   In AbstractJavaRule:
+    *   getDeclaringType, isSuppressed, isQualifiedName, importsPackage: not used or barely used and don’t apply to all rules
+    *   visitAll should be internalized
+*   Base rule classes ([#971 Deprecate overly specific base rule classes](https://github.com/pmd/pmd/issues/971))
+    *   AbstractCommentRule
+        *   assignCommentsToDeclarations could be made into an optional AstProcessingStage activated by comment rules instead of manually assigning comments on visit(ASTCompilationUnit)
+        *   The rest of the functionality can be moved to the AST, like for CommentUtilAbstractInefficientZeroCheck -> way too specific, and a better AST structure for expressions will remove the need to do something like that
+    *   AbstractJavaMetricsRule -> not specific to metrics, plus I think these added “visit” methods that were not on JavaParserVisitor could be moved to JavaParserVisitorAdapter directly
+    *   AbstractOptimizationRule -> not useful at all, the method “assigned” could be moved on VariableDeclaratorId as “isEffectivelyFinal” or something.
+    *   AbstractPoorMethodCall -> not generic enough, extended by only one rule
+    *   AbstractStatisticalJavaRule -> since we remove StatisticalRule
+    *   AbstractSunSecureRule 
+        *   isField and isLocalVariable can be superseded by improvements to the symbol table
+        *   The rest can be moved to the rule that use it, but has no use being shared
+*   net.sourceforge.pmd.lang.java.(AbstractJavaHandler | AbstractJavaParser)
+    *   These only have one extending class and it’s realistically not useful to abstract them
+
+### For internalization
+
+*   net.sourceforge.pmd.lang.java.ast
+    *   All abstract classes for nodes
+    *   All node constructors
+    *   All setters that can be made package-private
