@@ -84,6 +84,7 @@ Details to be filled...
             *   [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
             *   [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367)
     *   Symbol table
+        *   [#1566 Symbol reference framework](https://github.com/pmd/pmd/pull/1566)
     *   Data flow
     *   Type resolution: report missing classes / incomplete auxclasspath #1371
     *   Drop parsing support for Java <= 1.5?
@@ -152,3 +153,4 @@ TODO: merge with roadmap / future directions
 *   Maybe rewrite CPD GUI in JavaFX?
 *   RuleSet Editor? / Webapp
 *   RuleSet Migration Tool
+*   Would it be possible to create slim bin archives on demand, e.g. allow the user to select the modules they want to include, and based on that pack an archive, caching it if it was already built? On github pages? On our own web server?
