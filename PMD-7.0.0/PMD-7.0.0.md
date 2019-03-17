@@ -129,10 +129,10 @@ TODO: merge with roadmap / future directions
 *   Jenkins integration tests/samples
 *   Groovy rules (@rsoesemann)
 *   Complete language support for cpd only languages (e.g. swift…)
-*   autofixes (see also #693)
+*   autofixes (see also [#693 Autofixes feature development](https://github.com/pmd/pmd/issues/693))
 *   JSR305 support (@Nullable)
 *   some kind of universal AST -> rules for more than one language
-*   Report format (JSON #1286)
+*   Report format ([#1286 Export Supporting JSON Format](https://github.com/pmd/pmd/issues/1286))
 *   Simple PMD GUI / Web GUI?
 *   Multifile analysis
 *   Type of rules
@@ -142,7 +142,7 @@ TODO: merge with roadmap / future directions
         *   Groovy script
     *   Tokens?
     *   File based (no parsing, plain text - e.g. regex)
-*   Mixing languages #237
+*   Mixing languages [#237 RFC: Analyzing embedded snippets from other languages](https://github.com/pmd/pmd/issues/237)
     *   Java + javadoc
     *   Regex (in Pattern.compile(“..”), depends on host language)
     *   jsp, html, javascript
