@@ -1,6 +1,7 @@
 # XPath support improvements
 
 * Drop Jaxen
+  * The issue [#1687 (Deprecate XPath 1.0 support)](https://github.com/pmd/pmd/issues/1687) lists what needs to be done
   * Drop Node#findChildrenWithXPath and replace with [#1622](https://github.com/pmd/pmd/pull/1622)
   * Rules are all migrated to 2.0 in [this branch](https://github.com/oowekyala/pmd/tree/xpath-update-rules)
 * Update to Saxon HE -> done in [this branch](https://github.com/oowekyala/pmd/tree/update-saxon-version)
