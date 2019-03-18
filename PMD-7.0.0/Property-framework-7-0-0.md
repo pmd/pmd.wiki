@@ -9,6 +9,7 @@ TOC:
 * [Property creation](#property-creation)
 * [Blank properties](#blank-properties)
   * [Use case](#use-case)
+* [Deprecation support](#deprecation-support)
 * [All-in-all](#all-in-all)  
 * [Implementation plan](https://github.com/pmd/pmd/issues/1432)  
 
@@ -169,6 +170,11 @@ https://github.com/pmd/pmd/blob/7a6bc498264ad87f3783e6dfde0b7e4bc9d4bcbf/pmd-cor
 >
 > And a user could "instantiate" it several times in the same ruleset by referencing it, overriding the name and setting the properties. The only loose point here is that the properties can have no sensible default value, so the best behaviour would be to fail if they're not set IMO. This feature is lacking from the properties framework for now.
 
+## Deprecation support
+
+We currently deprecate properties by prefixing their name with "deprecated!", which is not cool and error prone. We could add an `isDeprecated` method to PropertyDescriptor instead.
+
+We could also allow having name aliases to properties, to greatly reduce the cost of property renaming.
 
 ## All-in-all
 
