@@ -32,6 +32,7 @@ Details to be filled...
             *   [#1445 Allow CLI to take globs as parameters](https://github.com/pmd/pmd/issues/1445)
         *   [#461 Please externalize the mapping of file extensions to languages as preference file](https://github.com/pmd/pmd/issues/461)
             *   [#1540 Maven POM Rules don't check files named "pom.xml"](https://github.com/pmd/pmd/issues/1540)
+        *   Core AST API - see below [Language Specific Improvements](#language-specific-improvements)
     *   API Tooling
         *   We should really consider JApiCmp or similar, see [#494 [core] Adopt JApiCmp to enforce control over API changes](https://github.com/pmd/pmd/issues/494)
     *   [#881 Breaking API changes for 7.0.0](https://github.com/pmd/pmd/issues/881)
@@ -55,6 +56,12 @@ Details to be filled...
 * See also https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions#better-documentation
 
 ## Language Specific Improvements
+This includes changes to the AST.
+
+*   All Languages
+    *   setters for the AST nodes should be package private. These are called only during parsing.
+    *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning (e.g. variable name, method name, ...).
+    *   More useful AST navigation: e.g. a if statement has a condition, so there should be a `getCondition()` which returns the correct child.
 
 *   Java
     *   Grammar / AST changes
@@ -100,6 +107,11 @@ Details to be filled...
 *   PLSQL
 *   JavaScript
     *   Rhino update
+*   Apex
+    *   make `ApexNode.getNode()` package-private
+    *   On `ASTLiteralExpression.getLiteralType()`, we expose a Jorje-internal Enum. Using this, makes the rule again dependent on jorje. Same with `ASTBooleanExpression.getOperator()`.
+    *   the class `apex.rule.security.Helper` provides many utility methods for generating a fully qualified name of variables, fields, methods. They use the format "<defining_type>:<name>". I'm wondering, whether this actually works here in PMD, if Class A references Class B, but we let parse the files separately. I guess, the parser then doesn't resolve this?
+    *   Expose the "definingType" on the AbstractApexNode: Each jorje node has a reference to its defining type, which holds information about the compilation unit name.
 *   Quickstart rulesets / use case rulesets
 
 ## Internal Improvements
