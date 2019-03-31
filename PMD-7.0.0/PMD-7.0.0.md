@@ -64,32 +64,7 @@ This includes changes to the AST.
     *   More useful AST navigation: e.g. a if statement has a condition, so there should be a `getCondition()` which returns the correct child.
 
 *   Java
-    *   Grammar / AST changes
-        *   Expression changes
-        *   ASTLiteral changes: Literal - split it up into StringLiteral, IntegerLiteral, … several subtypes
-        *   Expression / LambdaExpression / ConditionalExpression
-        *   Type grammar
-        *   Switch
-        *   BlockStatement + Statement -> interfaces
-            *   BlockStatement has an odd hack for class definitions inside methods
-        *   Comment
-        *   Better support for MethodInvocationExpressions. Currently it's a PrimaryPrefix + PrimarySuffix construct...
-        *   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
-        * Java Grammar changes (align more closely to JLS)
-          *   Making AST simpler, remove unnecessary nodes
-              e.g. A = (B | C | D):
-              
-              A could be a interface, which B,C,D implement
-              A is #void -> AST is not so deep
-              
-              Nodes A = B
-        *   AST simpler -> towards Universal AST?
-        *   Avoid reliance on the image of nodes. It's not semantic, some getter with a specific name should be used instead. I'd be for deprecating get/setImage from 7.0.0 on, not necessarily removing it.
-        *   Does ExtendsList need that 'extendsMoreThanOne' thing?
-        *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
-        *   ClassOrInterfaceType gloms together dotted names... is that the right thing to do?
-            *   [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
-            *   [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367)
+    *   Grammar changes: see [[Java changes|PMD-7.0.0-Java]]
     *   Symbol table
         *   [#1566 Symbol reference framework](https://github.com/pmd/pmd/pull/1566)
     *   Data flow
