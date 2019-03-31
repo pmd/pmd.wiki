@@ -41,11 +41,11 @@ Expressions + type grammar +------>+                    +                       
    |                       +------>+                   Temp                                 Symbol implementations
    |                           |   |                 disambig +---------+                            +
    |                           |   |                   pass             |                            |
-   |   Annotation changes? +------>+                    +               |                            |
-   |                           |   |                    |               |                            |
-   |                       +------>+                    v               |             Local          |
-   |                           |   |                  Typeres           |         symbol tables  +-->+
-   |                           |   |                  update            |                            +-------------> Reflective
+   |   Annotation changes? +------>+                    +               |                            v
+   |                           |   |                    |               |                          Local     +----------+
+   |                       +------>+                    v               |                      symbol tables            |
+   |                           |   |                  Typeres           |                            +                  v
+   |                           |   |                  update            |                            |               Reflective
    |                           |   |                    +               |                            |              symbol tables
    +---------------------------+   |                    |               |                            |                  +
                                    |                    |               |                            v                  |
@@ -66,7 +66,6 @@ Expressions + type grammar +------>+                    +                       
                             +-----+----+-----+------+---+------+
 
                                         Rule updates
-
 ```
 
 
