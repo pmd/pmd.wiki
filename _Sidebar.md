@@ -4,6 +4,7 @@
     * [[New Schema|Schema-version-7.0.0]]
     * [[Property framework|Property-framework-7-0-0]]
     * [[XPath|PMD-7.0.0-XPath]]
+    * [[Java changes|PMD-7.0.0-Java]]
   * [[Google Summer of Code|Google-Summer-of-Code]]
     * [[Newcomers' Guide]]
     * [[IDE Setup|Setup-IDE]]
