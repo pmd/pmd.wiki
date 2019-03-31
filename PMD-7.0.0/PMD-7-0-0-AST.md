@@ -85,12 +85,13 @@ Expressions + type grammar +------>+                    +                       
 
 
 
-
-## Expression grammar
+## Done
 
 **Download and run [this fat jar](pmd-ui-fat-7.0.0-SNAPSHOT.jar) to check out the current version**
 
-Changelog:
+### Expression grammar
+
+Changelog of done stuff:
   * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
   * Implement #1661
   * Introduce new node types:
@@ -144,3 +145,69 @@ Changelog:
     * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
     * ASTAllocationExpression
       * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation, though we could make it an interface instead of removing it
+
+### Type grammar
+
+Changelog:
+* ClassOrInterfaceTypes are now left-recursive. They use AmbiguousName too, because some segments need to be disambiguated between package or type name
+* TypeArgument, WildcardBound are removed, replaced with WildcardType and IntersectionType
+* Add ArrayType
+
+
+### Annotation grammar
+
+* Turn Annotation into an interface
+* Remove Name nodes, useless in all cases
+* Remove MemberValuePairs. MemberValuePair may only occur in NormalAnnotation so that node added no information.
+* TBH we could also merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation
+into a single node. It's not very useful to separate them that way. We could have
+a single node "Annotation", with the following grammar:
+```
+    Annotation        := "@" <Name #void> [ AnnotationMembers ]
+    AnnotationMembers := "(" (Expression | (MemberValuePair)*) ")"
+```
+So eg
+```
+    @Foo              ~> Annotation
+    @Foo()            ~> Annotation { AnnotationMembers }
+    @Foo("foo")       ~> Annotation { AnnotationMembers { StringLiteral } }
+    @Foo(value="foo") ~> Annotation { AnnotationMembers { MemberValuePair { StringLiteral } } }
+```
+
+Wdyt?
+
+
+## TODO: misc stuff
+
+*   Switch statement: group statements with the label they apply to
+*   BlockStatement + Statement -> interfaces
+    *   BlockStatement has an odd hack for class definitions inside methods
+*   EnumConstant:
+    * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
+    * Use the new node AnonymousClassDeclaration
+*   Create a ThrowsList node instead of that horrible NameList for methods & constructors
+    * Children should be ClassOrInterfaceType, not Name
+*   Remove the Name node in imports and package declaration. In fact remove it from everywhere.
+*   Does ExtendsList need that 'extendsMoreThanOne' thing?
+    * Definitely not
+*   Use ArrayTypeDim in the contexts it can appear:
+    * After a VariableDeclaratorId
+    * After the FormalParameters of a node
+    * In array types (done)
+*   Avoid reliance on the image of nodes. It's not semantic, some getter with a specific name should be used instead. I'd be for deprecating get/setImage from 7.0.0 on, not necessarily removing it.
+
+### Annotation placement
+
+* Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise
+* We could remove those wrapper nodes that only serve to group the annotations with their subject:
+ * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
+ * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration, but we should probably remove those...
+
+### Open questions/ stuff for triage
+
+*   Comments
+  * Should they be part of AST?
+  * Should they be accessible with the `comment()` kind test in XPath?
+*   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
+*   AST simpler -> towards Universal AST?
+*   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
