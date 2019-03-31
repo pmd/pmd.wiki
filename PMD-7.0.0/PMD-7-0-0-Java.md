@@ -88,7 +88,7 @@ Expressions + type grammar +------>+                    +                       
 
 ## Done
 
-**Download and run [this fat jar](pmd-ui-fat-7.0.0-SNAPSHOT.jar) to check out the current version**
+**Download and run [this runnable jar](PMD-7.0.0/pmd-ui-fat-7.0.0-SNAPSHOT.jar) to check out the current version**
 
 ### Expression grammar
 
