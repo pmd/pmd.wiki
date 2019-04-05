@@ -1,0 +1,7 @@
+* [[PMD 7.0.0|PMD-7.0.0]]
+    * [[New API|PMD-7.0.0-API]]
+    * [[New Schema|Schema-version-7.0.0]]
+    * [[Property framework|Property-framework-7-0-0]]
+    * [[XPath|PMD-7.0.0-XPath]]
+    * [[Java changes|PMD-7.0.0-Java]]
+* [[Back|Home]]

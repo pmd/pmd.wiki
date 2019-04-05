@@ -1,10 +1,30 @@
 This page collects features considered for the next major release PMD 7.0.0.
 
-Development happens on branch [pmd/7.0.x](https://github.com/pmd/pmd/tree/pmd/7.0.x).
-
 Milestone: https://github.com/pmd/pmd/milestone/19
 
-Details to be filled...
+
+<div style="border: 2px solid black; padding: 10px;">
+<p>**General Info**</p>
+<p>
+Development happens on branch [pmd/7.0.x](https://github.com/pmd/pmd/tree/pmd/7.0.x).
+The goal is, to keep this branch stable and buildable and working.
+</p>
+<p>
+<ul>
+    <li>Build artifacts: https://sourceforge.net/projects/pmd/files/pmd/7.0.0-SNAPSHOT/</li>
+    <li>*TODO*: Current produced documentation is here...</li>
+</ul>
+</p>
+<p>
+If a feature/change is bigger than one PR, then an extra branch must be used, which
+can be broken. E.g. changing the grammar most likely breaks the rule, but fixing
+the rule immediately does not always make sense, if the grammar changes are not done
+yet. So, on the branch, the grammar changes would be done in multiple chunks and
+after that the rules would be fixed. Only then, the extra branch might be merged
+back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
+</p>
+
+</div>
 
 # Work Streams
 
