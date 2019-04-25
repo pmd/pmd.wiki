@@ -95,7 +95,6 @@ Dependency graph (edit it on http://asciiflow.com/):
 
 ### Expression grammar
 
-Changelog of done stuff:
   * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
   * Implement #1661
   * Introduce new node types:
@@ -150,6 +149,8 @@ Changelog of done stuff:
     * ASTAllocationExpression
       * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation, though we could make it an interface instead of removing it
 
+
+
 ### Type grammar
 
 Changelog:
@@ -180,15 +181,19 @@ So eg
 
 Wdyt?
 
+### Misc
+
+* ExplicitConstructorInvocation uses ArgumentList
+* EnumConstant:
+    * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
+    * Use the new node AnonymousClassDeclaration
+
 
 ## TODO: misc stuff
 
 *   Switch statement: group statements with the label they apply to
 *   BlockStatement + Statement -> interfaces
     *   BlockStatement has an odd hack for class definitions inside methods
-*   EnumConstant:
-    * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
-    * Use the new node AnonymousClassDeclaration
 *   Create a ThrowsList node instead of that horrible NameList for methods & constructors
     * Children should be ClassOrInterfaceType, not Name
 *   Remove the Name node in imports and package declaration. In fact remove it from everywhere.
