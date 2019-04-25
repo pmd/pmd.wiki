@@ -25,47 +25,51 @@ Plan:
 
 Dependency graph (edit it on http://asciiflow.com/):
 ```
-                                          +--------+                                               +------------------+
-                                          | Parser |                                               | New symbol table |
-                                          +--------+                                               +------------------+
+                                       +--------+
+                                       | Parser |
+                                       +--------+
+                                                                                                +------------------+
+                                                                                                | New symbol table |
+                            Expression                                                          +------------------+
+                          & type grammar
+                              #1759                                                       Symbol interfaces
+                                +                   Temp                                        #1566
+                                |                processing                                       +
+                                |                  stages                                         |
+                                |                    +                                            |
+                                |                    |                                 +-----+----------+------+
++---------------------------+   +------------------+ |                                 |     |    |     |      |
+|Misc AST changes           |   |                  | |                                 v     v    v     v      v
+|                           |   |                  v v                                 +-----+----+-----+------+
+|                       +------>+                   Temp                                 Symbol implementations
+|                           |   |                 disambig +---------+                            +
+|                           |   |                   pass             |                            |
+|   Annotation changes? +------>+                    +               |                            v
+|                           |   |                    |               |                          Local     +----------+
+|                       +------>+                    v               |                      symbol tables            |
+|                           |   |                  Typeres           |                            +                  v
+|                           |   |                  update            |                            |               Reflective
+|                           |   |                    +               |                            |              symbol tables
++---------------------------+   |                    |               |                            |                  +
+                                |                    |               |                            v                  |
+                                |                    |               +------------------> Real disambig pass         |
+                                v                    |                                            +                  |
+                      Stable AST structure           |                                            |                  |
+                                +                    |                                            |                  |
+                                |                    |                                            |                  |
+                                |                    |                                            +------>+<---------+
+                                +-------->+<---------+                                                    |
+                                          |                                                               v
+                                          |                                                           More typeres
+                                          |                                                           improvements
+                                          v
+                         +-----+----+------------+---+------+
+                         |     |    |     |      |   |      |
+                         v     v    v     v      v   v      v
+                         +-----+----+-----+------+---+------+
 
+                                     Rule updates
 
-                                   +                   Temp                                 Symbol interfaces
-                                   |                processing                                       +
-                                   |                  stages                                         |
-Expressions + type grammar +------>+                    +                                            |
-                                   |                    |                                 +-----+----------+------+
-   +---------------------------+   +------------------+ |                                 |     |    |     |      |
-   |Misc AST changes           |   |                  | |                                 v     v    v     v      v
-   |                           |   |                  v v                                 +-----+----+-----+------+
-   |                       +------>+                   Temp                                 Symbol implementations
-   |                           |   |                 disambig +---------+                            +
-   |                           |   |                   pass             |                            |
-   |   Annotation changes? +------>+                    +               |                            v
-   |                           |   |                    |               |                          Local     +----------+
-   |                       +------>+                    v               |                      symbol tables            |
-   |                           |   |                  Typeres           |                            +                  v
-   |                           |   |                  update            |                            |               Reflective
-   |                           |   |                    +               |                            |              symbol tables
-   +---------------------------+   |                    |               |                            |                  +
-                                   |                    |               |                            v                  |
-                                   |                    |               +------------------> Real disambig pass         |
-                                   v                    |                                            +                  |
-                         Stable AST structure           |                                            |                  |
-                                   +                    |                                            |                  |
-                                   |                    |                                            |                  |
-                                   |                    |                                            +------>+<---------+
-                                   +-------->+<---------+                                                    |
-                                             |                                                               v
-                                             |                                                           More typeres
-                                             |                                                           improvements
-                                             v
-                            +-----+----+------------+---+------+
-                            |     |    |     |      |   |      |
-                            v     v    v     v      v   v      v
-                            +-----+----+-----+------+---+------+
-
-                                        Rule updates
 ```
 
 
