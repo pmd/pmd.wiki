@@ -2,9 +2,14 @@
 
 TODO
 
+## Rulesets
+
+* Make a nice Java API to get the category rulesets for a language / list built-in rules
+
 ## Open questions
 
 *   Are the language implementation base classes really internal API?
+
 
 # Deprecated APIs
 
