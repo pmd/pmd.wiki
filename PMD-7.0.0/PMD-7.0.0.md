@@ -28,14 +28,25 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
     *   Overview: [[PMD 7.0.0 API|PMD-7.0.0-API]]
 *   API "types"
     *   Language modules ("adding a new language")
+        * Make it easy to implement a new language
+        * Remove duplication!
+        * Metrics framework:
+            * cache metric in the node, not in that global cache
+              * eases garbage collection, removes static state,
+              plays well with multifile (only data available is
+              in the nodes).
     *   Rule ("adding custom rule")
         *   Test framework (pmd-test, pmd-lang-test)
         *   Properties framework
             *   See [[Discussion: property framework|Property-framework-7-0-0]]
         *   XPath, see [[XPath for 7.0.0|PMD-7.0.0-XPath]]
     *   Ruleset management (loading, schema, …)
-        *   Goal: better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference. Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
+        *   Goals:
+          * better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference.
+          * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
+          * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings")
         *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
+    * Logging/ error handling
     *   Programmatic API
         *   users: CLI, maven, eclipse-plugin, ant task (gradle)
         *   think from "how" the API must be used (what would a "perfect" API look like),
