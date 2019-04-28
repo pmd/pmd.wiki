@@ -112,6 +112,7 @@ This includes changes to the AST.
         *   [AvoidFinalLocalVariable](https://pmd.github.io/latest/pmd_rules_java_codestyle.html#avoidfinallocalvariable):
             Deprecate because it does not make much sense. See discussion at [#1482](https://github.com/pmd/pmd/pull/1482) and [#811](https://github.com/pmd/pmd/issues/811).
 *   PLSQL
+    *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
 *   JavaScript
     *   Rhino update
 *   Apex
