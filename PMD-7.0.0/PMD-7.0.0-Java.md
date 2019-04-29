@@ -5,8 +5,10 @@
 
 Goals:
 * keep the 7.0.x branch buildable
+    *   Branch for the grammar changes: [java-grammar](https://github.com/pmd/pmd/tree/java-grammar),
+    [diff](https://github.com/pmd/pmd/compare/pmd/7.0.x...java-grammar)
 * identify bottlenecks and remove them to allow as much work to be done in parallel 
-* 
+
 
 
 Plan:
@@ -96,7 +98,7 @@ Dependency graph (edit it on http://asciiflow.com/):
 ### Expression grammar
 
   * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
-  * Implement #1661
+  * Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
   * Introduce new node types:
     * ASTClassLiteral, ASTNumericLiteral, ASTStringLiteral, ASTCharLiteral
       * those divide the work of ASTLiteral, they implement it along with preexisting ASTBooleanLiteral, ASTNullLiteral
