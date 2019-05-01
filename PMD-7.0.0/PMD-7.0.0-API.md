@@ -19,7 +19,9 @@ TODO
 *   RulesetWriter: do we really need that? It will be a pain to update during the schema update process
     *   Yes, remove
 *   The “dump façade”. I don’t really see much use to it tbh, and if we want to inspect nodes there’s the designer
-    *   Yes, remove
+    *   Yes, remove.
+    *    :white_check_mark: Done with [#1801](https://github.com/pmd/pmd/pull/1801)
+    *   :white_check_mark: Marked as deprecated with [#1806](https://github.com/pmd/pmd/pull/1806)
 *   Package net.sourceforge.pmd.util.filter:
     *   Based around an equivalent to java.util.function.Predicate, can be replaced by that one
         *   Make it private, maybe remove in 7.0.0, if we don’t need it anymore
