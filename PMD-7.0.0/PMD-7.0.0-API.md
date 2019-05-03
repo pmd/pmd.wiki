@@ -1,3 +1,9 @@
+# API General Design Goals
+
+*   API is considered NonNull unless otherwise noted.
+*   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
+    parameters or return types nullable.
+
 # Description of the new APIs
 
 TODO
@@ -107,7 +113,7 @@ TODO
     *   AbstractOptimizationRule -> not useful at all, the method “assigned” could be moved on VariableDeclaratorId as “isEffectivelyFinal” or something.
     *   AbstractPoorMethodCall -> not generic enough, extended by only one rule
     *   AbstractStatisticalJavaRule -> since we remove StatisticalRule
-    *   AbstractSunSecureRule 
+    *   AbstractSunSecureRule
         *   isField and isLocalVariable can be superseded by improvements to the symbol table
         *   The rest can be moved to the rule that use it, but has no use being shared
 *   net.sourceforge.pmd.lang.java.(AbstractJavaHandler | AbstractJavaParser)
