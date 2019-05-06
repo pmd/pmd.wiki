@@ -93,7 +93,72 @@ Dependency graph (edit it on http://asciiflow.com/):
 
 ## Done
 
+*Note: As of 2019-05-06, this describes the work done on the `pr-1759` branch and not on `pmd/7.0.x` and not yet on `java-grammar`.*
+
 **Download and run [this runnable jar](PMD-7.0.0/pmd-ui-fat-7.0.0-SNAPSHOT.jar) to check out the current version**
+
+### Array changes
+
+What: Additional nodes `ArrayType`, `ArrayTypeDim`, `ArrayTypeDims`.
+
+Why: Support annotated array types ([#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997))
+
+Examples:
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+```java
+String[][] myArray;
+```
+
+</td>
+<td>
+
+```
+Type
+  + ReferenceType[@Array=true()][@ArrayDepth=2]
+    + ClassOrInterfaceType
+```
+
+</td>
+<td>
+
+```
+ArrayType[@ArrayDepth=2]
+  + ClassOrInterfaceType
+  + ArrayTypeDims[@Size=2]
+    + ArrayTypeDim
+    + ArrayTypeDim
+```
+
+</td>
+</tr>
+<tr><td>
+
+```java
+String @Annotation1[] @Annotation2[] myArray;
+```
+
+</td><td>
+
+n/a (parse error)
+
+</td><td>
+
+```
+ArrayType
+  + ClassOrInterfaceType
+  + ArrayTypeDims
+    + ArrayTypeDim
+      + MarkerAnnotation "Annotation1"
+    + ArrayTypeDim
+      + MarkerAnnotation "Annotation2"
+```
+
+</td></tr>
+</table>
 
 ### Expression grammar
 
