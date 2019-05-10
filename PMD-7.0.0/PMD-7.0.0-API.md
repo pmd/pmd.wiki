@@ -4,6 +4,33 @@
 *   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
     parameters or return types nullable.
 
+## Optional vs. `@Nullable`
+
+(From https://github.com/pmd/pmd/pull/1759)
+
+> One thing I decided which may be controversial is not to use `java.util.Optional` in the AST API. Instead I went with JSR
+> 305's `@Nullable` and `@Nonnull` annotations, for several reasons:
+>   * The Optional type was initially added as a form of documentation, specifically for return types (eg not for fields or
+> method parameters). Nullable annotations achieve the same goal but may be used in all places where it's useful, without
+> having to explicitly wrap and unwrap optionals everywhere.
+>   * Using annotations makes it possible to incrementally migrate the codebase to this better documented form, without
+> introducing API breaking changes. Many existing methods that have a nullable result won't need to be broken.
+>   * Using annotations improves the Kotlin compatibility by a long range. The AST API can be deemed idiomatic in both Java
+> and Kotlin.
+>   * The Optional API is very incomplete anyway, eg it lacks an `isEmpty` method, `ifPresentOrElse`, or
+> [`or`](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)  (added in Java
+> 11, 9 and 9 respectively), there's still no `ifEmpty`. Many times you just want to check whether a node is present, in
+> which case dealing with Optional instead of doing a simple null check is obnoxious. When you do want to use Optional
+> features like `map` or stuff then `Optional.ofNullable` is easy to add.
+>   * The difference that made me switch is that it's possible to override a Nullable method with a Nonnull method, which is
+> of course not possible with Optional. This allows more things to be abstracted. E.g. you can have an interface
+> `QualifiableExpr { @Nullable getLhs(); }` and implement it in `ASTArrayAccess` with a `@Nonnull`, instead of having to
+> return a never-empty Optional.
+
+
+
+
+
 # Description of the new APIs
 
 TODO
