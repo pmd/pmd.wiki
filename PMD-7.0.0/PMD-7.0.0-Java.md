@@ -90,8 +90,9 @@ Dependency graph (edit it on http://asciiflow.com/):
 
 
 
-
 ## Done
+
+## In progress
 
 *Note: As of 2019-05-06, this describes the work done on the `pr-1759` branch and not on `pmd/7.0.x` and not yet on `java-grammar`.*
 
@@ -166,6 +167,17 @@ ArrayType
 
 </td></tr>
 </table>
+
+TODO:
+
+* Documentation on `next_major_development.md`.
+* Sort out `ASTArrayDimsAndInits` and `ASTArrayTypeDim` -> moved into `ASTArrayAllocation`/`ASTArrayAllocationDims`
+    * Seems to be part of Expression updates
+* Use ArrayTypeDims in VariableDeclaratorId
+* Verify AST nodes comply to our "standard"
+    *   Javadoc with grammar
+    *   constructor package private
+
 
 ### Expression grammar
 
@@ -332,6 +344,10 @@ Changelog:
 * TypeArgument, WildcardBound are removed, replaced with WildcardType and IntersectionType
 * Add ArrayType
 
+* Fixes
+    *   [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
+    * [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
+
 <table border="1"><tr><td>
 
 {% jdoc_nspace :jast java::lang.java.ast %}
@@ -392,7 +408,7 @@ Wdyt?
 ## TODO: misc stuff
 
 *   https://github.com/pmd/pmd/labels/in%3Aast
-*   https://github.com/pmd/pmd/issues/1019
+*   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   Switch statement: group statements with the label they apply to
 *   BlockStatement + Statement -> interfaces
     *   BlockStatement has an odd hack for class definitions inside methods
