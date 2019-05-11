@@ -39,6 +39,17 @@ TODO
 
 * Make a nice Java API to get the category rulesets for a language / list built-in rules
 
+## AST API
+
+*   New annotation `@NoAttribute` -> [#1825 Support NoAttribute for XPath](https://github.com/pmd/pmd/pull/1825)
+*   What methods do the super classes (`AbstractNode`, ...) provide?
+*   Can we come up with "rules", how a AST node should usually be implemented?
+    *   When to implement Iterator?
+    *   What data to expose?
+    *   constructor package private
+    *   Javadoc requirements (grammar relations)
+
+
 ## Open questions
 
 *   Are the language implementation base classes really internal API?
