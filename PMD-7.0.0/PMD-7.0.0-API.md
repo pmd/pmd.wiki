@@ -1,5 +1,7 @@
 # API General Design Goals
 
+*   Reduce published API as much as possible. Expose abstractions as interfaces, but don't publish the implementation.  
+*   PMD core should depend on a set of interfaces that language implementations can implement however they want, provided they respect the contract of the interface.  
 *   API is considered NonNull unless otherwise noted.
 *   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
     parameters or return types nullable.
@@ -28,8 +30,40 @@
 > return a never-empty Optional.
 
 
+## Language API
 
+* Language instances should only be retrieved queried from `LanguageRegistry`. LanguageRegistry could be simplified, eg it's very error-prone to have to rely on strings, and finding the right type of "name" for a language. (findLanguageByTerseName, findLanguage, ...)
+  * I'd say we should publish an enum of standard language ids, and have a method `LanguageRegistry#findByKey`. E.g.
+```java
+// if java is not on the classpath, returns null.
+Language java = LanguageRegistry.findByKey(StandardLanguages.JAVA);
+```
 
+* Instances of interfaces like LanguageVersionHandler, Parser and stuff should only be retrieved from the corresponding Language instance. Eg.
+```java
+Parser javaParser = LanguageRegistry.findByKey(StandardLanguages.JAVA).getParser();
+// But NOT
+JavaParser j = new JavaParser();
+```
+  * That decouples client code from the implementation classes, which is the whole point of publishing interfaces. The implementation classes can be made internal and changed at our discretion.
+  * LanguageVersion should be turned an interface. The current ordering behaviour is broken (refs [#1603](https://github.com/pmd/pmd/issues/1603)) and language implementations should be able to implement it at their own discretion. Language versions could for example be implemented in some enums to get a consistent ordering. 
+  * The problem of relying on strings is also true for language versions. We could eg publish enums in language modules that represent standard language versions. E.g. in the Java module: 
+```java
+// usage if you have a compile dependency on pmd-java
+// clients of just pmd-core should still use the Language instance directly
+LanguageVersion java12 = JavaVersions.JAVA_12.get();
+// published Api of pmd-java
+// the class or enum implementing LanguageVersion is internal
+enum JavaVersion {
+   // ...
+   ;
+   private String myName; // found out by constructor
+
+   public LanguageVersion get() {
+      LanguageRegistry.findByKey(StandardLanguages.JAVA).getVersion(myName);
+   }
+}
+```
 
 # Description of the new APIs
 
