@@ -404,13 +404,10 @@ Wdyt?
 *   from Java.jjt
     *    VariableDeclaratorId should use ArrayTypeDims
     *    FormalParameter in MethodDeclarator should use ArrayTypeDims
-    *    ClassOrInterfaceType: FIXME We gobble up all identifiers until we find
-           either type arguments or annotations, because
-           it may be a FQCN, e.g. java.util.List is a single node.
     *    NameList: TODO - rename to ThrowsClause
     *    PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
     *    PrimaryPrefix: todo we can probably simplify the lambda lookaheads
-    *    Arguments: Remove the entire production+node
+    *    Arguments: Remove the entire production+node, it's for now kept for JJTree to generate a visit method
 *   Array related
     *    ASTArrayTypeDims
         *   TODO At the end {@linkplain ASTMethodDeclarator method declarator}
