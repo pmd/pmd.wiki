@@ -168,16 +168,6 @@ ArrayType
 </td></tr>
 </table>
 
-TODO:
-
-* Documentation on `next_major_development.md`.
-* Sort out `ASTArrayDimsAndInits` and `ASTArrayTypeDim` -> moved into `ASTArrayAllocation`/`ASTArrayAllocationDims`
-    * Seems to be part of Expression updates
-* Use ArrayTypeDims in VariableDeclaratorId
-* Verify AST nodes comply to our "standard"
-    *   Javadoc with grammar
-    *   constructor package private
-
 
 ### Expression grammar
 
@@ -405,8 +395,59 @@ Wdyt?
     * Use the new node AnonymousClassDeclaration
 
 
-## TODO: misc stuff
+## TODO
 
+### From grammar changes
+*   from next_major_development.md
+    *    document left recursiveness when we're done discussing the semantic rewrite phase
+    *    write a summary of changes in the javadoc of the package, will be more accessible.
+*   from Java.jjt
+    *    VariableDeclaratorId should use ArrayTypeDims
+    *    FormalParameter in MethodDeclarator should use ArrayTypeDims
+    *    ClassOrInterfaceType: FIXME We gobble up all identifiers until we find
+           either type arguments or annotations, because
+           it may be a FQCN, e.g. java.util.List is a single node.
+    *    NameList: TODO - rename to ThrowsClause
+    *    PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
+    *    PrimaryPrefix: todo we can probably simplify the lambda lookaheads
+    *    Arguments: Remove the entire production+node
+*   Array related
+    *    ASTArrayTypeDims
+        *   TODO At the end {@linkplain ASTMethodDeclarator method declarator}
+        *   TODO After a {@link ASTVariableDeclaratorId variable declarator id}
+    * Documentation on `next_major_development.md`.
+    * Sort out `ASTArrayDimsAndInits` and `ASTArrayTypeDim` -> moved into `ASTArrayAllocation`/`ASTArrayAllocationDims`
+        * Seems to be part of Expression updates
+    * Use ArrayTypeDims in VariableDeclaratorId
+*   ASTClassOrInterfaceType:
+    *    getLhsType: TODO for now, all lhs are classified as ambiguous because they may be a package name. This must be taken care of by a disambiguation phase that takes the symbol table into account.
+*   ASTLambdaExpression
+    *    Methods getType()... TODO these are copied from AbstractJavaTypeNode because it's easier to extend abstractMethodLikeNode
+*   ASTMethodDeclarator
+    *    remove the entire node. The info should be added directly to ASTMethodDeclaration
+*   ASTNumericLiteral
+    *   TODO all of this can be done in jjtCloseNodeScope
+*   ASTResultType
+    *   TODO maybe make it implement {@link ASTType}.
+*   ASTSwitchExpression
+    *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
+*   ASTThrowStatement
+    *   TODO: improve/replace method getFirstClassOrInterfaceTypeImage() -> naming or symbol table
+*   ASTType
+    *   TODO: implement {@link Annotatable}. Ideally, any type annotations would be children of this node, not of the parent node.
+*   ASTWildcardType
+    *   TODO: getTypeImage()
+*   ClassScope
+    *   TODO : this could actually be a primitive array... - in createBuiltInMethodDeclaration()
+*   TypeHelper
+    *   FIXME checking against the image is for the most part meaningless.
+* Verify AST nodes comply to our "standard"
+    *   Javadoc with grammar
+    *   constructor package private
+    *   setters package private
+
+
+### misc stuff
 *   https://github.com/pmd/pmd/labels/in%3Aast
 *   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   Switch statement: group statements with the label they apply to
