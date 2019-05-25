@@ -82,6 +82,18 @@ TODO
     *   What data to expose?
     *   constructor package private
     *   Javadoc requirements (grammar relations)
+* I think some preliminary guidelines should be:
+    * The API of an AST is published *for rule developers*. So the API
+         * should hide what's not relevant to someone examining the AST. No construction methods, no setter, no obscure public base classes, with which a node can have 10 possible types. 
+         * should be high-level. `n.getLastChild()` is more intuitive than `n.jjtGetChild(n.jjtGetNumChildren() - 1)`,  `klass.getSimpleName()` is better than `klass.getImage()`.
+         * should be well documented. You shouldn't have to look at the implementation to find out what a method does.
+         * BNF snippets should describe all the possible states a node can have when it ends up in a rule. That's to avoid the rule developer finding out about an edge case in the wild. That's also for us to consider all edge cases when making the API, without having to spend our time in the grammar file.
+             * At least I'm doing so right now: bnf snippets for abstract types enumerate the possible subtypes. 
+         * Nodes should expose the accessors that are relevant to them and only those. Methods like `ASTThrowStatement#getFirstClassOrInterfaceTypeImage` are way too specific, and are perhaps used by one rule in the codebase. 
+
+* More petty things:
+   * [This jjtree generated comment](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTThrowStatement.java#L17-L19) should be removed everywhere. It prevents the nodes from inheriting a richer documentation.
+   * Nodes should have as shallow a class hierarchy as possible. Class hierarchies like those of `AbstractJavaAccessTypeNode` or `MethodLikeNode` and co are inflexible and too specific. `LambdaExpression` has a method `isStrictFp` because of that. I don't mind about interface hierarchies with default methods, but nodes shouldn't 
 
 
 ## Open questions
