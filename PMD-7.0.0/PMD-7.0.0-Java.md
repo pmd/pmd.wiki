@@ -343,19 +343,24 @@ List<String> strs;
 <td>
 
 ```java
-Type  // notice that there is a Type node here, since a local var can have a primitive type
+Type (1)
   + ReferenceType
     + ClassOrInterfaceType "List"
       + TypeArguments
         + TypeArgument
-         + ReferenceType // notice that there is no Type here, since only reference types are allowed
+         + ReferenceType (2) 
            + ClassOrInterfaceType "String"
 ```
+<ol>
+<li><small>Notice that there is a Type node here, since a local var can have a primitive type</small></li>
+<li><small>In contrast, notice that there is no Type here, since only reference types are allowed as type arguments</small></li>
+</ol>
+
+
 
 </td>
 <td>
 
-ClassOrInterfaceType implements ASTReferenceType, which implements ASTType.
 
 ```java
 ClassOrInterfaceType "List"
@@ -363,6 +368,8 @@ ClassOrInterfaceType "List"
     + ClassOrInterfaceType "String"
 
 ```
+
+<small>ClassOrInterfaceType implements ASTReferenceType, which implements ASTType.</small>
 
 </td>
 </tr>
