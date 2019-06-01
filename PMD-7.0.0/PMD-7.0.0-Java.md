@@ -668,6 +668,8 @@ Wdyt?
     * In array types (done)
 *   Avoid reliance on the image of nodes. It's not semantic, some getter with a specific name should be used instead. I'd be for deprecating get/setImage from 7.0.0 on, not necessarily removing it.
 
+*   Modifiers: Use different kinds - ClassModifiers, MethodModifiers, InterfaceMemberModifiers, ... to avoid problems like in [#1849 Preserve local class modifiers](https://github.com/pmd/pmd/pull/1849).
+
 ### Annotation placement
 
 * Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise

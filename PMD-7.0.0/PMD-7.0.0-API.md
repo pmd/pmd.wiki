@@ -82,6 +82,8 @@ TODO
     *   What data to expose?
     *   constructor package private
     *   Javadoc requirements (grammar relations)
+    *   concrete node classes should be final
+    *   any setters for fields should be package private as well (only used by the parser)
 * I think some preliminary guidelines should be:
     * The API of an AST is published *for rule developers*. So the API
          * should hide what's not relevant to someone examining the AST. No construction methods, no setter, no obscure public base classes, with which a node can have 10 possible types. 
