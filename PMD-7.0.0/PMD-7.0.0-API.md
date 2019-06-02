@@ -1,6 +1,6 @@
 # API General Design Goals
 
-*   Reduce published API as much as possible. Expose abstractions as interfaces, but don't publish the implementation.  
+*   Reduce published API as much as possible. Expose abstractions as interfaces, but don't publish the implementation.
 *   PMD core should depend on a set of interfaces that language implementations can implement however they want, provided they respect the contract of the interface.  
 *   API is considered NonNull unless otherwise noted.
 *   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
@@ -105,6 +105,12 @@ TODO
 
 # Deprecated APIs
 
+## pmd-apex
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.apex.ast
+
 ## pmd-core
 
 ### For removal
@@ -207,7 +213,44 @@ TODO
 
 ### For internalization
 
-*   net.sourceforge.pmd.lang.java.ast
+- [x] net.sourceforge.pmd.lang.java.ast
     *   All abstract classes for nodes
     *   All node constructors
     *   All setters that can be made package-private
+    *   see [#1846 Deprecate AST internal API](https://github.com/pmd/pmd/pull/1846)
+
+## pmd-javascript
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.ecmascript.ast
+
+## pmd-jsp
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.jsp.ast
+
+## pmd-plsql
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.plsql.ast
+
+## pmd-visualforce
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.vf.ast
+
+## pmd-vm
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.vm.ast
+
+## pmd-xml
+
+### For internalization
+
+- [ ] net.sourceforge.pmd.lang.xml.ast
