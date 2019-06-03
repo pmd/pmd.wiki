@@ -606,8 +606,19 @@ Wdyt?
 
 ### From grammar changes
 *   from next_major_development.md
+    *   [ ] document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
     *    document left recursiveness when we're done discussing the semantic rewrite phase
     *    write a summary of changes in the javadoc of the package, will be more accessible.
+    *   [ ] Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
+
+```
+    AdditiveExpression[@Operator="+"]
+    + NumericLiteral["1"]
+    + MultiplicativeExpression[@Operator="/"]
+      + NumericLiteral["2"]
+      + NumericLiteral["3"]
+```
+
 *   from Java.jjt
     *    VariableDeclaratorId should use ArrayTypeDims
     *    FormalParameter in MethodDeclarator should use ArrayTypeDims
@@ -649,7 +660,7 @@ Wdyt?
     *   Javadoc with grammar
     *   constructor package private
     *   setters package private
-
+*   Synchronize `AbstractJavaRule` and `JavaParserVisitorAdapter` to have the same visit methods.
 
 ### misc stuff
 *   https://github.com/pmd/pmd/labels/in%3Aast
@@ -670,12 +681,40 @@ Wdyt?
 
 *   Modifiers: Use different kinds - ClassModifiers, MethodModifiers, InterfaceMemberModifiers, ... to avoid problems like in [#1849 Preserve local class modifiers](https://github.com/pmd/pmd/pull/1849).
 
+-   [ ] `AstImplUtil.suppresses()`: rule -> category -> tags, use tag information to know, which rules to suppress with "unused", etc.
+-   [ ] `AbstractJavaNode`: beginLine, beginColumn, endLine, endColumn - setting from firstToken/lastToken? Or in AbstractNode? Since we store the first/last token, we could return the position from the tokens instead of maintaining fields beginColumn...
+-   [ ] Sorting out receiver parameters: https://docs.oracle.com/javase/specs/jls/se12/html/jls-8.html#jls-8.4 - in our grammar, we have packed it into VariableDeclaratorId, so it is allowed in more places. 
+
+-   [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal.
+
 ### Annotation placement
 
-* Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise
+* Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise (e.g. Annotations on EnumConstants are in EnumBody at the moment)
 * We could remove those wrapper nodes that only serve to group the annotations with their subject:
  * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
  * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration, but we should probably remove those...
+*   [ ] Use TypeAnnotationList or AnnotationList, where it is correct.
+    > Basically AnnotationList should be used on all "declaration contexts" listed here:
+    >
+    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.6.4.1
+    >
+    > And TypeAnnotationList in the "type contexts" listed here:
+    >
+    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-4.html#jls-4.11
+    >
+    > There is syntactic ambiguity about it, which is clarified in
+    >
+    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.7.4
+    >
+    > The BNF excerpts in the JLS don't mention explicitly whether an annotation is a 
+    > type annotation or not, so we have to cross-check with those reference sections 
+    > to find out which one is appropriate.
+    >
+    > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
+
+### General improvements needed from core
+
+-   [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787)
 
 ### Open questions/ stuff for triage
 

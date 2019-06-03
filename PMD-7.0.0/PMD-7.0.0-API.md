@@ -97,6 +97,18 @@ TODO
    * [This jjtree generated comment](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTThrowStatement.java#L17-L19) should be removed everywhere. It prevents the nodes from inheriting a richer documentation.
    * Nodes should have as shallow a class hierarchy as possible. Class hierarchies like those of `AbstractJavaAccessTypeNode` or `MethodLikeNode` and co are inflexible and too specific. `LambdaExpression` has a method `isStrictFp` because of that. I don't mind about interface hierarchies with default methods, but nodes shouldn't 
 
+*  Naming: Similar nodes should have a common suffix, like "Expr", "Type", "Name", ...
+*  Override `jjtGetChild()` to return the specific child type, if it can be only one
+    type. No need for casting then.
+    In [#1622](https://github.com/pmd/pmd/pull/1622) there's this interface [`SingleChildNode`](https://github.com/pmd/pmd/pull/1622/files#diff-5e3c8b1639c485f84873a1f972fe4291) that's meant to enforce this pattern.
+
+*   `AbstractJavaNode` overrides `getBeginLine()`/`getBeginColumn()`, taking the
+    position from the first token ... does this make sense for other languages too?
+    Should we have something like `getPosition()` on the nodes? (to not have 4 methods
+    to read the position... beginLine, beginColumn, endLine, endColumn). The position
+    could also have convenience methods like "length", "offset".
+
+- [ ] [#1800 Unimplement org.w3c.dom.Node from the XmlNodeWrapper](https://github.com/pmd/pmd/pull/1800) - provide `getFirstChild()`, `getLastChild()` convienience methods
 
 ## Open questions
 
