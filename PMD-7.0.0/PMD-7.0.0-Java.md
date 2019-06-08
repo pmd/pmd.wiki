@@ -199,9 +199,12 @@ Changelog:
   * The annotations of a type may be in several places. E.g. in `@A int[]`, the annot applies to `int`, not the array type, yet it's a sibling of the array type.
   * If you view the AST as a DOM, like we do for XPath, then annots would probably be elements nested inside the element they apply to, instead of siblings randomly placed outside of the node. 
 * We could remove those wrapper nodes that only serve to group the annotations with their subject:
- * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
+  * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
     * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
     * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
+*   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
+    * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
+    * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
 *   [ ] Use TypeAnnotationList or AnnotationList, where it is correct.
     > Basically AnnotationList should be used on all "declaration contexts" listed here:
     >
@@ -254,6 +257,7 @@ Changelog:
     *   TODO all of this can be done in jjtCloseNodeScope
 *   ASTResultType
     *   TODO probably remove? If a method declaration has no Type node, then it's void. This removes yet another node from the grammar. Also, `void` is not a type, but rather denotes the absence of a type, and it's not useful to populate the type with `void.class`... Otherwise, I'd propose to have a VoidType node, but no intermediary ResultType node.
+       * In fact we probably need to keep that, to have a node whose type is the result type of the method declaration, taking into account additionnal brackets after the formal parameters. This is a corner case, yet we should probably handle it gracefully. Alternatively, maybe make MethodDeclaration a TypeNode ?
 *   ASTSwitchExpression
     *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
 *   ASTThrowStatement
