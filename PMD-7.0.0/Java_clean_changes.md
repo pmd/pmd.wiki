@@ -1,6 +1,12 @@
 
 > This is WIP detailed doc about individual AST changes.
 
+# TOC
+
+* [Array changes](#array-changes)
+* [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
+* [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
+* [Type and ReferenceType](#type-and-referencetype)
 
 ### Array changes
 
@@ -271,4 +277,3 @@ ClassOrInterfaceType "List"
 </td>
 </tr>
 </table>
-

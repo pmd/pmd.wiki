@@ -192,6 +192,51 @@ Changelog:
 
 ## TODO
 
+### Deprecations due on PMD 6
+
+*   [ ] ASTAdditiveExpression (getOperator()) - although there is no fix while on PMD 6. It is merely a hint, that this will break when switching to PMD 7 - need to use getOp instead.
+*   [ ] ASTCastExpression (hasIntersectionType()) - no direct replacement
+*   [ ] ASTClassOrInterfaceType (isArray() and getArrayDepth())
+*   [ ] ASTEnumConstant (getQualifiedName())
+*   [ ] ASTEqualityExpression (constructor, getOperator()) - need to use getOp with PMD 7.
+*   [ ] ASTMarkerAnnotation (getAnnotationName())
+*   [ ] ASTMultiplicativeExpression (getOperator()) - need to use getOp with PMD 7.
+*   [ ] ASTNormalAnnotation (getAnnotationName())
+*   [ ] ASTShiftExpression (getOperator()) - need to use getOp with PMD 7.
+*   [ ] ASTSingleMemberAnnotation (getAnnotationName())
+*   [ ] ASTTypeBound (getBoundTypeNodes())
+
+#### Nodes/classes that are deprecated on PMD 7, but not on PMD 6
+
+*   List of classes:
+    *   ASTAllocationExpression
+    *   ASTArguments
+    *   ASTArrayDimsAndInits
+    *   ASTAssignmentOperator
+    *   ASTMemberSelector
+    *   ASTMemberValuePairs
+    *   ASTTypeArgument
+    *   ASTUnaryExpression (method getOperator())
+    *   ASTUnaryExpressionNotPlusMinus
+    *   ASTVariableInitializer
+    *   ASTWildcardBounds
+    *   JavaParserVisitorReducedAdapter
+
+*   [ ] Document in Javadoc and next major development, that these classes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
+
+#### Nodes that are moved from class to interface
+
+*   List of nodes
+    *   ASTAnnotation
+    *   ASTLiteral
+    *   ASTMemberValue
+    *   ASTPrimaryExpression
+    *   ASTReferenceType
+    *   ASTType
+
+*   [ ] Document in Javadoc and next major development, that these nodes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
+
+
 ### Annotation placement
 
 * Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise, e.g. 
@@ -224,6 +269,18 @@ Changelog:
     >
     > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
 
+*   [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
+*   [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
+
+### Array changes
+
+*   [ ] Verify that [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910) is fixed and documented (next major development, templatein [[Java_clean_changes]]).
+
+
+### Expression grammar
+
+* [ ] Clarify and finish [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Left-recursivness is already done. Probably only documentation is missing?
+
 
 ### From grammar changes
 *   from next_major_development.md
@@ -231,14 +288,16 @@ Changelog:
     *    document left recursiveness when we're done discussing the semantic rewrite phase
     *    write a summary of changes in the javadoc of the package, will be more accessible.
     *   [ ] Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
-
-```
-    AdditiveExpression[@Operator="+"]
-    + NumericLiteral["1"]
-    + MultiplicativeExpression[@Operator="/"]
-      + NumericLiteral["2"]
-      + NumericLiteral["3"]
-```
+    
+    ```
+        AdditiveExpression[@Operator="+"]
+        + NumericLiteral["1"]
+        + MultiplicativeExpression[@Operator="/"]
+          + NumericLiteral["2"]
+          + NumericLiteral["3"]
+    ```
+    
+    *   [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
 
 *   from Java.jjt
     *    VariableDeclaratorId should use ArrayTypeDims
@@ -274,6 +333,15 @@ Changelog:
     *   setters package private
 *   Synchronize `AbstractJavaRule` and `JavaParserVisitorAdapter` to have the same visit methods.
 
+### Documentation
+
+*   [ ] Example usage of AssignmentOp (AssignmentExpressions), with the removal of ASTAssignmentOperator
+*   [ ] Annotation() is now #void
+*   [ ] ASTParenthesizedExpression: provide example to illustrate how the AST is improved now
+
+
+
+
 ### misc stuff
 *   https://github.com/pmd/pmd/labels/in%3Aast
 *   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
@@ -304,6 +372,12 @@ Changelog:
 
 -   [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal.
 
+-   [ ] We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
+
+-   [ ] cleanup grammar to remove checks for old java version (like check for bad diamond usage...). When do we do this? I think, it should be also done on the java-grammar branch?
+
+
+
 ### General improvements needed from core
 
 -   [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787)
@@ -313,6 +387,19 @@ Changelog:
 *   Comments
   * Should they be part of AST?
   * Should they be accessible with the `comment()` kind test in XPath?
+  * Currently we have `JavaNode.comment()` - so every node has this method.
+  * However, the AST assignment is done in `AbstractCommentRule`... The parser only provides a list of comments on the compilation unit (see `ASTCompilationUnit.getComments()`).
+  * FIXME: AbstractCommentRule: assignCommentsToDelcaration -> FIXME, make that a processing stage
+
 *   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   AST simpler -> towards Universal AST?
 *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
+
+### Tests to not forget about
+*   StatementAndBraceFinderTest: FIXME look at history of this test
+*   NameFinder
+*   ClassTypeResolver
+*   ASTAssignmentOperatorTest
+*   ASTFieldDeclarationTest.testGetVariableName()
+*   ASTLiteralTest
+*   ASTPrimarySuffixTest
