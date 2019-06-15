@@ -158,14 +158,18 @@ but probably out of scope.
 
 TODO: merge with roadmap / future directions
 
-*   full antlr support
+## Renderers / Report formats
+*   Report format ([#1286 Export Supporting JSON Format](https://github.com/pmd/pmd/issues/1286))
+*   HTML renderer with linkPrefix should support github. e.g. it currently adds always the file-extension ".html". Ideally one could configure directly the github repo base url.
+
+## Other
+
 *   Jenkins integration tests/samples
 *   Groovy rules (@rsoesemann)
 *   Complete language support for cpd only languages (e.g. swift…)
 *   autofixes (see also [#693 Autofixes feature development](https://github.com/pmd/pmd/issues/693))
 *   JSR305 support (@Nullable)
 *   some kind of universal AST -> rules for more than one language
-*   Report format ([#1286 Export Supporting JSON Format](https://github.com/pmd/pmd/issues/1286))
 *   Simple PMD GUI / Web GUI?
 *   Multifile analysis
 *   Type of rules
