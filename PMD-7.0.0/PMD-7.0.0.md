@@ -89,6 +89,15 @@ This includes changes to the AST.
     *   setters for the AST nodes should be package private. These are called only during parsing.
     *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning (e.g. variable name, method name, ...).
     *   More useful AST navigation: e.g. a if statement has a condition, so there should be a `getCondition()` which returns the correct child.
+    *   Support for ANTLR based grammars with Swift as an example language
+        *   see project [Full Antlr Support](https://github.com/pmd/pmd/wiki/Taken-Ideas-Archive#full-antlr-support)
+        * [x]   [#1658 [core] Node support for Antlr-based languages](https://github.com/pmd/pmd/pull/1658)
+        * [x]   [#1698 [core] [swift] Antlr Base Parser adapter and Swift Implementation](https://github.com/pmd/pmd/pull/1698)
+        * [x]   [#1774 [core] Antlr visitor rules](https://github.com/pmd/pmd/pull/1774)
+        * [ ]   Create a sample rule for swift
+        * [ ]   XPath support for Antlr based grammars
+        * [ ]   Unit tests for Antlr support
+        * [ ]   Documentation
 
 *   Java
     *   Grammar changes: see [[Java changes|PMD-7.0.0-Java]]
@@ -141,6 +150,7 @@ This includes changes to the AST.
 *   XPath 3 support
 *   Migration Tool PMD 6->7?
 *   New Logo: [#1663 Call For Logo](https://github.com/pmd/pmd/issues/1663)
+*   ANTLR support
 
 # More Ideas
 
