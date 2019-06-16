@@ -72,6 +72,7 @@ TODO
 ## Rulesets
 
 * Make a nice Java API to get the category rulesets for a language / list built-in rules
+* `getCategories()`: could be a enum, we have a fixed set of categories.
 
 ## AST API
 
@@ -110,10 +111,26 @@ TODO
 
 - [ ] [#1800 Unimplement org.w3c.dom.Node from the XmlNodeWrapper](https://github.com/pmd/pmd/pull/1800) - provide `getFirstChild()`, `getLastChild()` convienience methods
 
+- [ ] The designer uses javadoc from AST nodes. So all AST nodes should provide a small BNF snippet of the grammar marked with `<pre class="grammar">...</pre>`. It might also provide docs for XPath attributes of the current AST node.
+
+*   Uniform handling of comments and whitespaces
+    *   comments should be nodes?
+    *   should we keep whitespace as special nodes as well?
+
+*   [ ] Default methods on generated visitor interfaces for all languages, similar to [#1446 [java] Use default method on generated visitor interfaces](https://github.com/pmd/pmd/pull/1446)
+
+## Metrics API
+
+*   TODO...
+
+## Dataflow API
+
+*   TODO...
+
 ## Open questions
 
 *   Are the language implementation base classes really internal API?
-
+*   Should the AST nodes store additional data ("user data")? e.g. metrics, possibly lazily initialized. For metrics, that would be great to get rid of the static storage and store the data in the nodes themselves.
 
 # Deprecated APIs
 

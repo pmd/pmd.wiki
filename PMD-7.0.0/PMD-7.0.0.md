@@ -35,24 +35,31 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
               * eases garbage collection, removes static state,
               plays well with multifile (only data available is
               in the nodes).
+        * Dataflow api
     *   Rule ("adding custom rule")
         *   Test framework (pmd-test, pmd-lang-test)
+            *   Kotlin DSL for node/AST tests
+            *   Rule tests
         *   Properties framework
             *   See [[Discussion: property framework|Property-framework-7-0-0]]
+            *   allow to use properties in rule messages, e.g. `$0 exceeds the configured minimumLength of $minimumLength`...
         *   XPath, see [[XPath for 7.0.0|PMD-7.0.0-XPath]]
     *   Ruleset management (loading, schema, …)
         *   Goals:
           * better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference.
           * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
-          * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings")
+          * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings"), e.g. avoid issues like [#1794 [core] Ruleset Compatibility fails with excluding rules](https://github.com/pmd/pmd/issues/1794)
         *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
-    * Logging/ error handling
+    *   Logging/ error handling
+        *   Error handling: We should avoid flooding users with deprecation warnings.
     *   Programmatic API
         *   users: CLI, maven, eclipse-plugin, ant task (gradle)
         *   think from "how" the API must be used (what would a "perfect" API look like),
             *   then work out what needs to change
         *   report, formatters
             *   properties… on the command line
+            *   deprecate properties? renderer properties should be private, implementation detail.
+            *   Proper handling of charset/encoding
         *   CLI
             *   I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
             *   [#1445 Allow CLI to take globs as parameters](https://github.com/pmd/pmd/issues/1445)
@@ -64,6 +71,16 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
 *   Existing issues (to be integrated into this wiki)
     *   [#881 Breaking API changes for 7.0.0](https://github.com/pmd/pmd/issues/881)
     *   [#995 Define clearly private and public API ](https://github.com/pmd/pmd/issues/995)
+
+## Internal implementation of source processing
+
+Is this maybe part of language module api?
+
+*   [ ] Document plan around source processing stages
+    *   [x] [#1426 [core] Abstract away optional AST traversals (first step)](https://github.com/pmd/pmd/pull/1426)
+    *   [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor](https://github.com/pmd/pmd/pull/1796)
+*   Analysis context? Might be helpful with [#1371 [RFC] [POC] - report missing classes](https://github.com/pmd/pmd/pull/1371)
+*   Rule chain -> performance
 
 ## Documentation
 *   More step by step guides
@@ -81,6 +98,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
 *   Better documentation of internals
     *   Usage of [plantuml](http://en.plantuml.com/), e.g. via https://github.com/yegor256/jekyll-plantuml
 * See also https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions#better-documentation
+*   More concrete examples/use cases, e.g. `-min` cli parameter.
 
 ## Language Specific Improvements
 This includes changes to the AST.
@@ -124,6 +142,7 @@ This includes changes to the AST.
         *   [SimplifyStartsWith](https://pmd.github.io/latest/pmd_rules_java_performance.html#simplifystartswith): This might not be a performance benefit anymore. The suggested code is not only to so readable but also prone to IndexOutOfBounds - see [#1868](https://github.com/pmd/pmd/issues/1868).
 *   PLSQL
     *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
+    *   Document+Test DBURI data source possibility
 *   JavaScript
     *   Rhino update
 *   Apex
@@ -152,6 +171,13 @@ This includes changes to the AST.
 *   New Logo: [#1663 Call For Logo](https://github.com/pmd/pmd/issues/1663)
 *   ANTLR support
 
+**Key Feature List** of PMD in general
+*   Custom rules
+*   XPath
+*   share rulesets (cli, maven, ...)
+*   AST - expressive, higher-level than spotbugs
+*   multiple languages
+
 # More Ideas
 
 but probably out of scope.
@@ -168,10 +194,10 @@ TODO: merge with roadmap / future directions
 *   Groovy rules (@rsoesemann)
 *   Complete language support for cpd only languages (e.g. swift…)
 *   autofixes (see also [#693 Autofixes feature development](https://github.com/pmd/pmd/issues/693))
-*   JSR305 support (@Nullable)
 *   some kind of universal AST -> rules for more than one language
 *   Simple PMD GUI / Web GUI?
 *   Multifile analysis
+    *   Generic ClassCounterRule? Counts the number of classes within the project being analyzed. Some kind of metric?
 *   Type of rules
     *   Parsed
         *   Java implementation
@@ -188,5 +214,6 @@ TODO: merge with roadmap / future directions
 *   Implement missing rules (e.g. look at the GSoC proposed project)
 *   Maybe rewrite CPD GUI in JavaFX?
 *   RuleSet Editor? / Webapp
+    *   Could be a project on its own...
 *   RuleSet Migration Tool
 *   Would it be possible to create slim bin archives on demand, e.g. allow the user to select the modules they want to include, and based on that pack an archive, caching it if it was already built? On github pages? On our own web server?

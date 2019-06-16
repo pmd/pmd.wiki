@@ -192,6 +192,9 @@ Changelog:
 
 ## TODO
 
+*   [ ] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
+
+
 ### Deprecations due on PMD 6
 
 *   [ ] ASTAdditiveExpression (getOperator()) - although there is no fix while on PMD 6. It is merely a hint, that this will break when switching to PMD 7 - need to use getOp instead.
@@ -319,6 +322,7 @@ Changelog:
        * In fact we probably need to keep that, to have a node whose type is the result type of the method declaration, taking into account additionnal brackets after the formal parameters. This is a corner case, yet we should probably handle it gracefully. Alternatively, maybe make MethodDeclaration a TypeNode ?
 *   ASTSwitchExpression
     *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
+    *   Something like "SwitchLabeledStatementGroup"?
 *   ASTThrowStatement
     *   TODO: improve/replace method getFirstClassOrInterfaceTypeImage() -> naming or symbol table
 *   ASTWildcardType
@@ -345,7 +349,7 @@ Changelog:
 ### misc stuff
 *   https://github.com/pmd/pmd/labels/in%3Aast
 *   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
-*   Turn Statement into interface, remove BlockStatement
+*   [ ] Turn Statement into interface, remove BlockStatement
     * **Why:** We only need a Statement abstraction. BlockStatement is used to enforce, that no variable or local class declaration is found alone as the child of e.g. an unbraced `if`, `else`, `for`, etc.  So, I think this is a parser-only distinction that's not that useful for analysis later on (in the same vein, see eg the deprecation comment of VariableInitializer)
 *   Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
     * **Why:** This uniformizes the representation of types everywhere. It is also more in line with the actual JLS grammar, since an exception type in a `throws` clause may be generic or annotated ([JLS](https://docs.oracle.com/javase/specs/jls/se10/html/jls-8.html#jls-Throws))
@@ -376,11 +380,16 @@ Changelog:
 
 -   [ ] cleanup grammar to remove checks for old java version (like check for bad diamond usage...). When do we do this? I think, it should be also done on the java-grammar branch?
 
+-   [ ] SwitchExpressions and lambda workaround (`inSwitchLabel` flag). Try to get rid of it.
 
+-   [ ] High-level document about what processing stages Java is using to process java sources
+    *   parsing
+    *   rewrite ast / symbol table / disambiguation
+    *   type resolution
 
 ### General improvements needed from core
 
--   [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787)
+-   [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787) (e.g. `//*[nodeIsOfType(Expression)]`)
 
 ### Open questions/ stuff for triage
 
@@ -394,6 +403,7 @@ Changelog:
 *   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   AST simpler -> towards Universal AST?
 *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
+*   Remove ASM dependency? Do we still need it for type resolution?
 
 ### Tests to not forget about
 *   StatementAndBraceFinderTest: FIXME look at history of this test
