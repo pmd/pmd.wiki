@@ -245,7 +245,7 @@ List<String> strs;
 </td>
 <td>
 
-```java
+```
 Type (1)
   + ReferenceType
     + ClassOrInterfaceType "List"
@@ -265,7 +265,7 @@ Type (1)
 <td>
 
 
-```java
+```
 ClassOrInterfaceType "List"
   + TypeArguments
     + ClassOrInterfaceType "String"

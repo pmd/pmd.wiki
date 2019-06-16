@@ -161,6 +161,10 @@ Plan:
     * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
     * ASTAllocationExpression
       * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation, though we could make it an interface instead of removing it
+  *   [x] [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
+      *   :white_check_mark: PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
+      *   :white_check_mark: PrimaryPrefix: todo we can probably simplify the lambda lookaheads
+      *   :white_check_mark: ClassOrInterfaceType.getLhsType: TODO for now, all lhs are classified as ambiguous because they may be a package name. This must be taken care of by a disambiguation phase that takes the symbol table into account.
 
 
 ### Type grammar changes
@@ -189,11 +193,12 @@ Changelog:
     * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
     * Use the new node AnonymousClassDeclaration
 
+## Work in Progress
 
-## TODO
-
+*   [ ] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
 *   [ ] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
 
+## TODO
 
 ### Deprecations due on PMD 6
 
@@ -306,11 +311,7 @@ Changelog:
     *    VariableDeclaratorId should use ArrayTypeDims
     *    FormalParameter in MethodDeclarator should use ArrayTypeDims
     *    NameList: TODO - rename to ThrowsClause
-    *    PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
-    *    PrimaryPrefix: todo we can probably simplify the lambda lookaheads
     *    Arguments: Remove the entire production+node, it's for now kept for JJTree to generate a visit method
-*   ASTClassOrInterfaceType:
-    *    getLhsType: TODO for now, all lhs are classified as ambiguous because they may be a package name. This must be taken care of by a disambiguation phase that takes the symbol table into account.
 *   ASTLambdaExpression
     *    Methods getType()... TODO these are copied from AbstractJavaTypeNode because it's easier to extend abstractMethodLikeNode
 *   ASTMethodDeclarator
@@ -342,6 +343,7 @@ Changelog:
 *   [ ] Example usage of AssignmentOp (AssignmentExpressions), with the removal of ASTAssignmentOperator
 *   [ ] Annotation() is now #void
 *   [ ] ASTParenthesizedExpression: provide example to illustrate how the AST is improved now
+*   [ ] ClassOrInterfaceType has now a TypeAnnotationList as child (as part of ClassTypeSegment) - see [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
 
 
 
@@ -386,6 +388,8 @@ Changelog:
     *   parsing
     *   rewrite ast / symbol table / disambiguation
     *   type resolution
+
+-   [ ] Add openjdk12 sources for use with pmd-regression-tester
 
 ### General improvements needed from core
 
