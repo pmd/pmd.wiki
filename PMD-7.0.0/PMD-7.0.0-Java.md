@@ -288,7 +288,7 @@ Changelog:
 ### Expression grammar
 
 * [ ] Clarify and finish [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Left-recursivness is already done. Probably only documentation is missing?
-
+    * I think so yes
 
 ### From grammar changes
 *   from next_major_development.md
@@ -337,6 +337,7 @@ Changelog:
     *   constructor package private
     *   setters package private
 *   Synchronize `AbstractJavaRule` and `JavaParserVisitorAdapter` to have the same visit methods.
+    * No need for that if we have default methods in the interface.
 
 ### Documentation
 
@@ -397,17 +398,19 @@ Changelog:
 
 ### Open questions/ stuff for triage
 
-*   Comments
-  * Should they be part of AST?
-  * Should they be accessible with the `comment()` kind test in XPath?
-  * Currently we have `JavaNode.comment()` - so every node has this method.
-  * However, the AST assignment is done in `AbstractCommentRule`... The parser only provides a list of comments on the compilation unit (see `ASTCompilationUnit.getComments()`).
-  * FIXME: AbstractCommentRule: assignCommentsToDelcaration -> FIXME, make that a processing stage
+* Comments
+   * Should they be part of AST?
+     * Probably not in the main tree, ie not matchable via name test in XPath (we can use the `comment()` kind test).
+   * Currently we have `JavaNode.comment()` - so every node has this method.
+   * However, the AST assignment is done in `AbstractCommentRule`... The parser only provides a list of comments on the compilation unit (see `ASTCompilationUnit.getComments()`).
+     * FIXME: AbstractCommentRule: assignCommentsToDeclaration -> FIXME, make that a processing stage
+     * I think [the rules Spoon uses](http://spoon.gforge.inria.fr/comments.html#comment-attribution) are as close to "canonical" as can be.
 
 *   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   AST simpler -> towards Universal AST?
 *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
 *   Remove ASM dependency? Do we still need it for type resolution?
+    * I think it's too early to decide. Type resolution most probably won't need it (it only does for imports..), but there are some other probably useful things we can only find-out through bytecode analysis, because there's no reflection API for it (eg finding out whether a public static final field in a library is a compile-time constant, and hence whether eg `1 * Math.PI` in a user class is also constant.)
 
 ### Tests to not forget about
 *   StatementAndBraceFinderTest: FIXME look at history of this test
