@@ -291,6 +291,9 @@ Changelog:
 
 * [ ] Clarify and finish [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Left-recursivness is already done. Probably only documentation is missing?
     * I think so yes
+* [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
+    * LambdaExpression currently implements AccessNode because of that, which is absurd
+    * This was initially done for the metrics framework. We can compute metrics on the block of the lambda though, and stop using qualified names (implementation dependent for lambdas). Using a data store system to cache metrics on the node will make that painless.
 
 ### From grammar changes
 *   from next_major_development.md
@@ -412,7 +415,10 @@ Changelog:
 *   AST simpler -> towards Universal AST?
 *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
 *   Remove ASM dependency? Do we still need it for type resolution?
-    * I think it's too early to decide. Type resolution most probably won't need it (it only does for imports..), but there are some other probably useful things we can only find-out through bytecode analysis, because there's no reflection API for it (eg finding out whether a public static final field in a library is a compile-time constant, and hence whether eg `1 * Math.PI` in a user class is also constant.)
+    * I think it's too early to decide. Type resolution most probably won't need it (it only does for imports..), but there are some other probably useful things we can only find-out through bytecode analysis, because there's no reflection API for it. Examples:
+    * Finding out whether a public static final field in a library is a compile-time constant, and hence whether eg `1 * Math.PI` in a user class is also constant.
+    * Finding with 100% certainty whether a method is overridden, and to which method it delegates. Currently MissingOverride uses a heuristic to do that, which fails in some cases where generics is involved, or with covariant return types.
+      * This also helps the symbol table and type resolution, which need to take covariant return types into account, etc.
 
 ### Tests to not forget about
 *   StatementAndBraceFinderTest: FIXME look at history of this test
