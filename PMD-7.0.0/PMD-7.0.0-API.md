@@ -119,9 +119,15 @@ TODO
 
 *   [ ] Default methods on generated visitor interfaces for all languages, similar to [#1446 [java] Use default method on generated visitor interfaces](https://github.com/pmd/pmd/pull/1446)
 
+*   Consider adding something like `T getData(DataKey<T> key)` to the node interface, where `DataKey` just ensures the visible API is strongly typed
+    * In fact, the designer already has something like that: [DataHolder](https://github.com/pmd/pmd-designer/blob/master/src/main/java/net/sourceforge/pmd/util/fxdesigner/util/DataHolder.java). Nodes should most probably contain a DataHolder of the sort. 
+    * The current `getUserData` would map naturally to this new system. 
+    * This makes the AST "extensible" externally by our internal subsystems, and by external tools (eg designer)
+
 ## Metrics API
 
-*   TODO...
+*   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
+    * The data key system described above would accomodate this very well
 
 ## Dataflow API
 
