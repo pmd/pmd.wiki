@@ -192,10 +192,12 @@ Changelog:
 * EnumConstant:
     * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
     * Use the new node AnonymousClassDeclaration
+*   [x] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
+    *   API cleanup
+    *   `InternalApiBridge` for setting data into nodes at various stages. This is a internal API and not public API.
 
 ## Work in Progress
 
-*   [ ] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
 *   [ ] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
 
 ## TODO
