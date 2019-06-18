@@ -195,10 +195,11 @@ Changelog:
 *   [x] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
     *   API cleanup
     *   `InternalApiBridge` for setting data into nodes at various stages. This is a internal API and not public API.
+*   [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
 
 ## Work in Progress
 
-*   [ ] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
+*   [ ] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
 
 ## TODO
 
@@ -350,7 +351,7 @@ Changelog:
 *   [ ] Annotation() is now #void
 *   [ ] ASTParenthesizedExpression: provide example to illustrate how the AST is improved now
 *   [ ] ClassOrInterfaceType has now a TypeAnnotationList as child (as part of ClassTypeSegment) - see [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
-
+*   [ ] Document new ASTLiteral / ASTClassLiteral nodes (merely just a example, before - after)
 
 
 
