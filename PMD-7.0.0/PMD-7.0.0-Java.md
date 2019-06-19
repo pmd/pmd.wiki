@@ -286,9 +286,13 @@ Changelog:
 *   [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
 *   [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
 
+### Simplify Annotation nodes
+
+*   Maybe: Unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)?
+
 ### Array changes
 
-*   [ ] Verify that [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910) is fixed and documented (next major development, templatein [[Java_clean_changes]]).
+*   [ ] Verify that [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910) is fixed and documented (next major development, template in [[Java_clean_changes]]).
 
 
 ### Expression grammar
