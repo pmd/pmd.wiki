@@ -165,6 +165,8 @@ Plan:
       *   :white_check_mark: PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
       *   :white_check_mark: PrimaryPrefix: todo we can probably simplify the lambda lookaheads
       *   :white_check_mark: ClassOrInterfaceType.getLhsType: TODO for now, all lhs are classified as ambiguous because they may be a package name. This must be taken care of by a disambiguation phase that takes the symbol table into account.
+  *   [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
+
 
 
 ### Type grammar changes
@@ -199,7 +201,7 @@ Changelog:
 
 ## Work in Progress
 
-*   [ ] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
+*   [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
 
 ## TODO
 
@@ -239,6 +241,7 @@ Changelog:
 
 *   List of nodes
     *   ASTAnnotation
+    *   ASTExpression
     *   ASTLiteral
     *   ASTMemberValue
     *   ASTPrimaryExpression
@@ -349,7 +352,7 @@ Changelog:
 
 *   [ ] Example usage of AssignmentOp (AssignmentExpressions), with the removal of ASTAssignmentOperator
 *   [ ] Annotation() is now #void
-*   [ ] ASTParenthesizedExpression: provide example to illustrate how the AST is improved now
+*   [ ] Parenthesized Expressions: provide example to illustrate how the AST is improved now using attributes `@Parenthesized` and `@ParenthesisDepth` - see [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
 *   [ ] ClassOrInterfaceType has now a TypeAnnotationList as child (as part of ClassTypeSegment) - see [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
 *   [ ] Document new ASTLiteral / ASTClassLiteral nodes (merely just a example, before - after)
 
