@@ -4,6 +4,9 @@
 > **This is the TODO/ Done tracker page, see [[Java_clean_changes]] for detailed, presentable changes, see [next major page](https://github.com/pmd/pmd/blob/java-grammar/docs/pages/next_major_development.md) for what's destined to the website**
 
 
+*   https://github.com/pmd/pmd/labels/in%3Aast
+*   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
+
 ## Implementation plan
 
 Goals:
@@ -99,111 +102,274 @@ Plan:
 </details>
 
 
-## Done
+## Work in Progress :fire:
+
+* [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+
+Those have been ready for a super long time and will enable work to progress faster:
+
+* [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622)
+
+* [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796)
+
+* [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566)
+
+
+
+
+## Tasks
 
 > *Note: As of early June 2019, this describes the work merged into the `java-grammar` branch and not yet on `pmd/7.0.x`*
 
 > **Download and run [this runnable jar](PMD-7.0.0/pmd-ui-fat-7.0.0-SNAPSHOT.jar) to check out the current version**
 
 
-### Expression grammar
+### Expression-related
 
-  * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
-  * Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
-  * Introduce new node types:
-    * ASTClassLiteral, ASTNumericLiteral, ASTStringLiteral, ASTCharLiteral
-      * those divide the work of ASTLiteral, they implement it along with preexisting ASTBooleanLiteral, ASTNullLiteral
-    * ASTFieldAccess
-      * Only when it has a LHS, e.g. "a.b"
-      * Only pushed when we're certain this cannot be a FQCN or type member
-    * ASTVariableReference
-      * Unqualified reference to a variable
-    * ASTAmbiguousName
-      * For those names that are *syntactically* ambiguous
-      * Most of them aren't semantically ambiguous, even with no auxclasspath, meaning
-        they can be rewritten to a more meaningful node (a VariableReference or FieldAccess).
-        The attribute AmbiguousName/@SemanticCheck makes a (very simple) disambiguation
-        using the current symbol table and other easy to grab stuff:
-        * If there's a variable in scope with the name, then it's classified as EXPR
-        * Otherwise, if there's a static import with the given name, then it's classified as EXPR
-        * Otherwise, if there's an import with the given name, it's classified as TYPE
-        * Otherwise, it's classified as AMBIGUOUS
-        * Many scenarios where there's no ambiguity without auxclasspath are not covered
-        * With an auxclasspath and a proper symbol table, we could reclassify them all
+  * Summary: Made left-recursive, trimmed down unnecessary layers, use AmbiguousName
+  * [x] [#1759 [java] New expression and type grammar](https://github.com/pmd/pmd/pull/1759)
+  * [x] [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
+  * [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
+  * [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
+  * [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
 
-        This is a very simple prototype, any real implementation would use the more precise
-        JLS rules and some more heuristics.
-        I found that nevertheless, around 90% of syntactically ambiguous names are
-        semantically unambiguous using those simple rules (that was observed on several
-        large codebases). This is without any auxclasspath support.
-
-    * ASTMethodCall
-      * Doesn't use ASTArguments anymore, ASTArgumentsList is enough
-    * ASTParenthesizedExpression
-    * ASTArrayAccess
-    * ASTAssignmentExpression
-    * ASTArrayAllocation, ASTConstructorCall
-      * those replace ASTAllocationExpression
-    * ASTThisExpression, ASTSuperExpression
-      * those enclose their qualifier if any
-  * Remove unnecessary node types:
-    * ASTPrimarySuffix and ASTPrimaryPrefix
-      * they're productions, not nodes
-    * ASTUnaryExpressionNotPlusMinus
-      * Merged into ASTUnaryExpression
-    * ASTAssignmentOperator
-      * made obsolete by ASTAssignmentExpression
-    * ASTArguments
-      * To remove it, ASTExplicitConstructorInvocation must be changed too
-    * ASTVariableInitializer
-      * Is superseded by ASTExpression, through making ASTArrayInitializer implement ASTExpression.
-        This is only logical, they're expressions according to JLS. See deprecation note.
-    * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
-    * ASTAllocationExpression
-      * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation, though we could make it an interface instead of removing it
-  *   [x] [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
-      *   :white_check_mark: PrimaryPrefix: some lookaheads can be simplified if we're ok with loosing some strictness
-      *   :white_check_mark: PrimaryPrefix: todo we can probably simplify the lambda lookaheads
-      *   :white_check_mark: ClassOrInterfaceType.getLhsType: TODO for now, all lhs are classified as ambiguous because they may be a package name. This must be taken care of by a disambiguation phase that takes the symbol table into account.
-  *   [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
+    <details>
+    
+    * LambdaExpression currently implements AccessNode because of that, which is absurd
+    * This was initially done for the metrics framework. We can compute metrics on the block of the lambda though, and stop using qualified names (implementation dependent for lambdas). Using a data store system to cache metrics on the node will make that painless.
+    
+    </details>
 
 
-
-### Type grammar changes
-
-Changelog:
-* ClassOrInterfaceTypes are now left-recursive. They use AmbiguousName too, because some segments need to be disambiguated between package or type name
-* TypeArgument, WildcardBound are removed, replaced with WildcardType and IntersectionType
-* Add ArrayType
-
-* Fixes
-    *   [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
-    * [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
+  * [ ] Improve SwitchExpression structure
+    <details>
+      *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
+      *   Something like "SwitchLabeledStatementGroup"?
+    </details>
 
 
+  * [ ] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
 
-### Annotation grammar
 
-* Turn Annotation, MemberValue into interfaces
-* Remove Name nodes, useless in all cases
-* Remove MemberValuePairs. MemberValuePair may only occur in NormalAnnotation so that node added no information.
+  * [ ] Document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
+    *    document left recursiveness when we're done discussing the semantic rewrite phase
+    *    write a summary of changes in the javadoc of the package, will be more accessible.
 
-### Misc
 
-* ExplicitConstructorInvocation uses ArgumentList
-* EnumConstant:
-    * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
-    * Use the new node AnonymousClassDeclaration
-*   [x] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
+  * [ ] In Javadoc: Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
+  
+  ```java
+      AdditiveExpression[@Operator="+"]
+      + NumericLiteral["1"]
+      + MultiplicativeExpression[@Operator="/"]
+        + NumericLiteral["2"]
+        + NumericLiteral["3"]
+  ```
+  
+
+  <details>
+    
+  ### Expression grammar
+
+    * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
+    * Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
+    * ExplicitConstructorInvocation uses ArgumentList
+    * Introduce new node types:
+      * ASTNumericLiteral, ASTStringLiteral, ASTCharLiteral
+        * those divide the work of ASTLiteral, they implement it along with preexisting ASTBooleanLiteral, ASTNullLiteral
+      * ASTFieldAccess
+        * Only when it has a LHS, e.g. "a.b"
+        * Only pushed when we're certain this cannot be a FQCN or type member
+      * ASTVariableReference
+        * Unqualified reference to a variable
+      * ASTAmbiguousName
+        * For those names that are *syntactically* ambiguous
+        * Most of them aren't semantically ambiguous, even with no auxclasspath, meaning
+          they can be rewritten to a more meaningful node (a VariableReference or FieldAccess).
+          The attribute AmbiguousName/@SemanticCheck makes a (very simple) disambiguation
+          using the current symbol table and other easy to grab stuff:
+          * If there's a variable in scope with the name, then it's classified as EXPR
+          * Otherwise, if there's a static import with the given name, then it's classified as EXPR
+          * Otherwise, if there's an import with the given name, it's classified as TYPE
+          * Otherwise, it's classified as AMBIGUOUS
+          * Many scenarios where there's no ambiguity without auxclasspath are not covered
+          * With an auxclasspath and a proper symbol table, we could reclassify them all
+
+          This is a very simple prototype, any real implementation would use the more precise
+          JLS rules and some more heuristics.
+          I found that nevertheless, around 90% of syntactically ambiguous names are
+          semantically unambiguous using those simple rules (that was observed on several
+          large codebases). This is without any auxclasspath support.
+
+      * ASTMethodCall
+        * Doesn't use ASTArguments anymore, ASTArgumentsList is enough
+      * ASTArrayAccess
+      * ASTClassLiteral
+      * ASTAssignmentExpression
+      * ASTArrayAllocation, ASTConstructorCall
+        * those replace ASTAllocationExpression
+      * ASTThisExpression, ASTSuperExpression
+        * those enclose their qualifier if any
+    * Remove unnecessary node types:
+      * ASTPrimarySuffix and ASTPrimaryPrefix
+        * they're productions, not nodes
+      * ASTUnaryExpressionNotPlusMinus
+        * Merged into ASTUnaryExpression
+      * ASTAssignmentOperator
+        * made obsolete by ASTAssignmentExpression
+      * ASTArguments
+        * To remove it, ASTExplicitConstructorInvocation must be changed too
+      * ASTVariableInitializer
+        * Is superseded by ASTExpression, through making ASTArrayInitializer implement ASTExpression.
+          This is only logical, they're expressions according to JLS. See deprecation note.
+      * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
+      * ASTAllocationExpression
+        * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation,  though we could make it an interface instead of removing it
+ 
+
+  </details>
+
+### Type-related
+
+  
+* [x] Make ClassOrInterfaceType left-recursive (in [#1759 [java] New expression and type grammar](https://github.com/pmd/pmd/pull/1759))
+      <details>
+      ### Type grammar changes
+
+      Changelog:
+      * ClassOrInterfaceTypes are now left-recursive. They use AmbiguousName too, because some segments need to be disambiguated between package or type name
+      * TypeArgument, WildcardBound are removed, replaced with WildcardType and IntersectionType
+      * Add ArrayType
+
+      * Fixes
+          * [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
+          * [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
+
+      </details>
+
+* [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. 
+* [ ] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
+
+* [ ] Use ArrayTypeDim in the other contexts it can appear in
+
+  <details>
+  * After a VariableDeclaratorId
+    * Should probably be nested inside the VariableDeclaratorId, since everywhere a VariableDeclaratorId can occur, braces can occur (field decl, param, etc) 
+  * After the FormalParameters of a method declaration
+  * In array types (done)
+  </details>
+
+* [ ] Improve `ASTType::getTypeImage` or remove it
+
+
+
+### Annotation-related
+
+  * [x] Make annotation an interface (in [#1759](https://github.com/pmd/pmd/pull/1759))
+
+    <details>
+      
+      * Turn Annotation, MemberValue into interfaces
+      * Remove Name nodes, useless in all cases
+      * Remove MemberValuePairs. MemberValuePair may only occur in NormalAnnotation so that node added no information.
+
+    </details>
+
+
+  * [ ] :fire: **WIP** [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+
+    <details>
+        
+    <summary>About annotation placement...</summary>
+
+    * Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise, e.g. 
+      * Annotations on EnumConstants are sprayed out in EnumBody at the moment
+      * The annotations of a type may be in several places. E.g. in `@A int[]`, the annot applies to `int`, not the array type, yet it's a sibling of the array type.
+      * If you view the AST as a DOM, like we do for XPath, then annots would probably be elements nested inside the element they apply to, instead of siblings randomly placed outside of the node. 
+    * Use TypeAnnotationList or AnnotationList, where it is correct.
+        > Basically AnnotationList should be used on all "declaration contexts" listed here:
+        >
+        > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.6.4.1
+        >
+        > And TypeAnnotationList in the "type contexts" listed here:
+        >
+        > https://docs.oracle.com/javase/specs/jls/se9/html/jls-4.html#jls-4.11
+        >
+        > There is syntactic ambiguity about it, which is clarified in
+        >
+        > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.7.4
+        >
+        > The BNF excerpts in the JLS don't mention explicitly whether an annotation is a 
+        > type annotation or not, so we have to cross-check with those reference sections 
+        > to find out which one is appropriate.
+        >
+        > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
+
+    *   [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
+    *   [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
+
+    
+    </details>
+  
+  * **TODO**
+    * [ ] Remove wrapper nodes that only serve to group the annotations with their subject
+  
+      <details>
+      
+      * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
+          * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
+          * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
+      *   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
+          * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
+          * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
+      
+      </details>
+
+
+    * [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)?
+
+### TypeNode related
+
+* [ ] Make CompilationUnit, ImportDeclaration, FieldDeclaration unimplement TypeNode
+* [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
+
+
+### API-related
+
+* [ ] Remove `ASTExtendsList::extendsMoreThanOne` -> too specific
+
+* [ ] Remove `ASTThrowStatement::getFirstClassOrInterfaceTypeImage` -> too specific
+
+* [ ] :fire: Merge [[core] Node stream api #1622](https://github.com/pmd/pmd/pull/1622)
+
+* [ ] Verify AST nodes comply to our "standard"
+
+    <details>
+    *   Javadoc with grammar
+    *   constructor package private
+    *   setters package private
+    </details>
+
+
+
+* [x] [#1856 [java] Hide internal AST api](https://github.com/pmd/pmd/pull/1856)
+
+    <details>
     *   API cleanup
     *   `InternalApiBridge` for setting data into nodes at various stages. This is a internal API and not public API.
-*   [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
+    </details> 
 
-## Work in Progress
+### Documentation
 
-*   [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
-
-## TODO
+*   [ ] Example usage of AssignmentOp (AssignmentExpressions), with the removal of ASTAssignmentOperator
+*   [ ] Annotation() is now #void
+*   [ ] Parenthesized Expressions: provide example to illustrate how the AST is improved now using attributes `@Parenthesized` and `@ParenthesisDepth` - see [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
+*   [ ] ClassOrInterfaceType has now a TypeAnnotationList as child (as part of ClassTypeSegment) - see [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
+*   [ ] Document new ASTLiteral / ASTClassLiteral nodes (merely just a example, before - after)
+*   [ ] High-level document about what processing stages Java is using to process java sources
+    *   parsing
+    *   rewrite ast / symbol table / disambiguation
+    *   type resolution
 
 ### Deprecations due on PMD 6
 
@@ -218,6 +384,10 @@ Changelog:
 *   [ ] ASTShiftExpression (getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTSingleMemberAnnotation (getAnnotationName())
 *   [ ] ASTTypeBound (getBoundTypeNodes())
+
+<details>
+
+<summary>Other APIs that <i>cannot</i> be marked `@Deprecated` on 6.0.x</summary>
 
 #### Nodes/classes that are deprecated on PMD 7, but not on PMD 6
 
@@ -250,166 +420,99 @@ Changelog:
 
 *   [ ] Document in Javadoc and next major development, that these nodes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
 
-
-### Annotation placement
-
-* Moving the annotations inside the node they apply to is easy implementation-wise, and would be cool abstraction-wise, e.g. 
-  * Annotations on EnumConstants are sprayed out in EnumBody at the moment
-  * The annotations of a type may be in several places. E.g. in `@A int[]`, the annot applies to `int`, not the array type, yet it's a sibling of the array type.
-  * If you view the AST as a DOM, like we do for XPath, then annots would probably be elements nested inside the element they apply to, instead of siblings randomly placed outside of the node. 
-* We could remove those wrapper nodes that only serve to group the annotations with their subject:
-  * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
-    * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
-    * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
-*   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
-    * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
-    * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
-*   [ ] Use TypeAnnotationList or AnnotationList, where it is correct.
-    > Basically AnnotationList should be used on all "declaration contexts" listed here:
-    >
-    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.6.4.1
-    >
-    > And TypeAnnotationList in the "type contexts" listed here:
-    >
-    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-4.html#jls-4.11
-    >
-    > There is syntactic ambiguity about it, which is clarified in
-    >
-    > https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.7.4
-    >
-    > The BNF excerpts in the JLS don't mention explicitly whether an annotation is a 
-    > type annotation or not, so we have to cross-check with those reference sections 
-    > to find out which one is appropriate.
-    >
-    > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
-
-*   [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
-*   [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
-
-### Simplify Annotation nodes
-
-*   Maybe: Unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)?
-
-### Array changes
-
-*   [ ] Verify that [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910) is fixed and documented (next major development, template in [[Java_clean_changes]]).
+</details>
 
 
-### Expression grammar
+### Other Java-specific tasks
 
-* [ ] Clarify and finish [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Left-recursivness is already done. Probably only documentation is missing?
-    * I think so yes
-* [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
-    * LambdaExpression currently implements AccessNode because of that, which is absurd
-    * This was initially done for the metrics framework. We can compute metrics on the block of the lambda though, and stop using qualified names (implementation dependent for lambdas). Using a data store system to cache metrics on the node will make that painless.
 
-### From grammar changes
-*   from next_major_development.md
-    *   [ ] document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
-    *    document left recursiveness when we're done discussing the semantic rewrite phase
-    *    write a summary of changes in the javadoc of the package, will be more accessible.
-    *   [ ] Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
+* [ ] Turn Statement into interface, remove BlockStatement
+
+    <details>
+      <summary>Why it makes sense...</summary>
+     
+    We only need a Statement abstraction. BlockStatement is used to enforce, that no variable or local class declaration is found alone as the child of e.g. an unbraced `if`, `else`, `for`, etc.  So, I think this is a parser-only distinction that's not that useful for analysis later on (in the same vein, see eg the deprecation comment of VariableInitializer)
+
+    </details> 
+
+* [ ]  Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
+
+    <details>
+      <summary>Why it makes sense...</summary>
     
-    ```
-        AdditiveExpression[@Operator="+"]
-        + NumericLiteral["1"]
-        + MultiplicativeExpression[@Operator="/"]
-          + NumericLiteral["2"]
-          + NumericLiteral["3"]
-    ```
+    This uniformizes the representation of types everywhere. It is also more in line with the actual JLS grammar, since an exception type in a `throws` clause may be generic or annotated ([JLS](https://docs.oracle.com/javase/specs/jls/se10/html/jls-8.html#jls-Throws))
+
+    </details> 
+
     
-    *   [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
+* [ ]  Remove the Name node in imports and package declaration, also module declaration. 
+ 
+    <details>
+      <summary>Why it makes sense...</summary>
+    
+    Name is a TypeNode, but it's equivalent to AmbiguousName in that it describes *nothing* about what it represents. The name in an import may represent a method name, a type name, a field name... It's too ambiguous to treat in the parser and could just be the image of the import, or package, or module.
 
-*   from Java.jjt
-    *    VariableDeclaratorId should use ArrayTypeDims
-    *    FormalParameter in MethodDeclarator should use ArrayTypeDims
-    *    NameList: TODO - rename to ThrowsClause
-    *    Arguments: Remove the entire production+node, it's for now kept for JJTree to generate a visit method
-*   ASTLambdaExpression
-    *    Methods getType()... TODO these are copied from AbstractJavaTypeNode because it's easier to extend abstractMethodLikeNode
-*   ASTMethodDeclarator
-    *    remove the entire node. The info should be added directly to ASTMethodDeclaration. This is because, the node isn't even shared with AnnotationMethodDeclaration, so it only introduces inconsistencies.
-*   ASTNumericLiteral
-    *   TODO all of this can be done in jjtCloseNodeScope
-*   ASTResultType
-    *   TODO probably remove? If a method declaration has no Type node, then it's void. This removes yet another node from the grammar. Also, `void` is not a type, but rather denotes the absence of a type, and it's not useful to populate the type with `void.class`... Otherwise, I'd propose to have a VoidType node, but no intermediary ResultType node.
-       * In fact we probably need to keep that, to have a node whose type is the result type of the method declaration, taking into account additionnal brackets after the formal parameters. This is a corner case, yet we should probably handle it gracefully. Alternatively, maybe make MethodDeclaration a TypeNode ?
-*   ASTSwitchExpression
-    *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
-    *   Something like "SwitchLabeledStatementGroup"?
-*   ASTThrowStatement
-    *   TODO: improve/replace method getFirstClassOrInterfaceTypeImage() -> naming or symbol table
-*   ASTWildcardType
-    *   TODO: getTypeImage()
-*   ClassScope
-    *   TODO : this could actually be a primitive array... - in createBuiltInMethodDeclaration()
-*   TypeHelper
-    *   FIXME checking against the image is for the most part meaningless.
-* Verify AST nodes comply to our "standard"
-    *   Javadoc with grammar
-    *   constructor package private
-    *   setters package private
-*   Synchronize `AbstractJavaRule` and `JavaParserVisitorAdapter` to have the same visit methods.
-    * No need for that if we have default methods in the interface.
+    </details> 
 
-### Documentation
+* [ ] Sorting out receiver parameters
 
-*   [ ] Example usage of AssignmentOp (AssignmentExpressions), with the removal of ASTAssignmentOperator
-*   [ ] Annotation() is now #void
-*   [ ] Parenthesized Expressions: provide example to illustrate how the AST is improved now using attributes `@Parenthesized` and `@ParenthesisDepth` - see [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
-*   [ ] ClassOrInterfaceType has now a TypeAnnotationList as child (as part of ClassTypeSegment) - see [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
-*   [ ] Document new ASTLiteral / ASTClassLiteral nodes (merely just a example, before - after)
+    <details>
+  
+    https://docs.oracle.com/javase/specs/jls/se12/html/jls-8.html#jls-8.4 - in our grammar, we have packed it into VariableDeclaratorId, so it is allowed in more places (also it slows down VariableDeclaratorId). 
+    </details>
+
+* [ ] Remove ASTMethodDeclarator
+
+  <details>
+      The info should be added directly to ASTMethodDeclaration. This is because, the node isn't even shared with AnnotationMethodDeclaration, so it only introduces inconsistencies.
+  </details>
+
+* [x] EnumConstant changes
+  <details>
+    * Add a VariableDeclaratorId inside, to make it consistent with eg FieldDeclaration
+    * Use the new node AnonymousClassDeclaration
+  </details> 
 
 
+*   [ ] Add openjdk12 sources for use with pmd-regression-tester
 
-### misc stuff
-*   https://github.com/pmd/pmd/labels/in%3Aast
-*   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
-*   [ ] Turn Statement into interface, remove BlockStatement
-    * **Why:** We only need a Statement abstraction. BlockStatement is used to enforce, that no variable or local class declaration is found alone as the child of e.g. an unbraced `if`, `else`, `for`, etc.  So, I think this is a parser-only distinction that's not that useful for analysis later on (in the same vein, see eg the deprecation comment of VariableInitializer)
-*   Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
-    * **Why:** This uniformizes the representation of types everywhere. It is also more in line with the actual JLS grammar, since an exception type in a `throws` clause may be generic or annotated ([JLS](https://docs.oracle.com/javase/specs/jls/se10/html/jls-8.html#jls-Throws))
-*   Remove the Name node in imports and package declaration, also module declaration. 
-    * **Why:** Name is a TypeNode, but it's equivalent to AmbiguousName in that it describes *nothing* about what it represents. The name in an import may represent a method name, a type name, a field name... It's too ambiguous to treat in the parser and could just be the image of the import, or package, or module.
-*   Does ExtendsList need that 'extendsMoreThanOne' thing?
-    * Definitely not
-*   Use ArrayTypeDim in the contexts it can appear:
-    * After a VariableDeclaratorId
-      * Should probably be nested inside the VariableDeclaratorId, since everywhere a VariableDeclaratorId can occur, braces can occur (field decl, param, etc) 
-    * After the FormalParameters of a method declaration
-    * In array types (done)
-*   Avoid reliance on the image of nodes. It's not semantic, some getter with a specific name should be used instead. I'd be for deprecating get/setImage from 7.0.0 on, not necessarily removing it.
-    * Proposed guideline: `@NoAttribute` the image attribute on new node types
 
-*   Modifiers: Use different kinds - ClassModifiers, MethodModifiers, InterfaceMemberModifiers, ... to avoid problems like in [#1849 Preserve local class modifiers](https://github.com/pmd/pmd/pull/1849).
-    * See comment about that, maybe it's useful to be lenient
+* [ ] Stop ClassScope building nodes itself to represent implicit declarations of enums
 
--   [ ] `AstImplUtil.suppresses()`: rule -> category -> tags, use tag information to know, which rules to suppress with "unused", etc.
-    * The AST shouldn't know about that. We should probably externalise that and delete the interface CanSuppressWarnings.
--   [ ] `AbstractJavaNode`: beginLine, beginColumn, endLine, endColumn - setting from firstToken/lastToken? Or in AbstractNode? Since we store the first/last token, we could return the position from the tokens instead of maintaining fields beginColumn...
-      * This is true, but for ASTs that wrap some other representation, maybe there's no token (eg Apex, JS?). Most probably, we should split AbstractNode into an AbstractJjtreeNode, that uses the tokens, and maybe AbstractWrapperNode, for the other stuff. Default methods on the Node interface would help.
--   [ ] Sorting out receiver parameters: https://docs.oracle.com/javase/specs/jls/se12/html/jls-8.html#jls-8.4 - in our grammar, we have packed it into VariableDeclaratorId, so it is allowed in more places (also it slows down VariableDeclaratorId). 
+    <details>
+    Symbols should be used insteead
+    </details> 
 
--   [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal.
-
--   [ ] We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
-
--   [ ] cleanup grammar to remove checks for old java version (like check for bad diamond usage...). When do we do this? I think, it should be also done on the java-grammar branch?
-
--   [ ] SwitchExpressions and lambda workaround (`inSwitchLabel` flag). Try to get rid of it.
-
--   [ ] High-level document about what processing stages Java is using to process java sources
-    *   parsing
-    *   rewrite ast / symbol table / disambiguation
-    *   type resolution
-
--   [ ] Add openjdk12 sources for use with pmd-regression-tester
 
 ### General improvements needed from core
 
--   [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787) (e.g. `//*[nodeIsOfType(Expression)]`)
 
-### Open questions/ stuff for triage
+* [ ] :fire: [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796)
+
+* [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787) (e.g. `//*[nodeIsOfType(Expression)]`)
+
+* [ ] Externalise suppression, eg with a `Suppressor` interface, to isolate the AST from rules
+  * That can use rule category and tags, eg use tag information to know, which rules to suppress with "unused", etc.
+
+
+* [ ] Split `AbstractNode` to not force the root class to have `beginLine`, `endLine`, etc fields 
+
+  <details>
+    `AbstractJavaNode`: beginLine, beginColumn, endLine, endColumn - setting from firstToken/lastToken? Or in AbstractNode? Since we store the first/last token, we could return the position from the tokens instead of maintaining fields beginColumn...
+        * This is true, but for ASTs that wrap some other representation, maybe there's no token (eg Apex, JS?). Most probably, we should split AbstractNode into an AbstractJjtreeNode, that uses the tokens, and maybe AbstractWrapperNode, for the other stuff. Default methods on the Node interface would help.
+
+  </details>
+
+## Open questions
+
+* [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal.
+
+* [ ] We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
+  * This doesn't strik me as a problem, could you elaborate?
+
+
+* [ ] Should we remove checks for old java version (like check for bad diamond usage...)? In what measure? When do we do this? I think, it should be also done on the java-grammar branch?
+
 
 * Comments
    * Should they be part of AST?
@@ -418,6 +521,11 @@ Changelog:
    * However, the AST assignment is done in `AbstractCommentRule`... The parser only provides a list of comments on the compilation unit (see `ASTCompilationUnit.getComments()`).
      * FIXME: AbstractCommentRule: assignCommentsToDeclaration -> FIXME, make that a processing stage
      * I think [the rules Spoon uses](http://spoon.gforge.inria.fr/comments.html#comment-attribution) are as close to "canonical" as can be.
+
+
+*   Avoid reliance on the image of nodes. It's not semantic, some getter with a specific name should be used instead. I'd be for deprecating get/setImage from 7.0.0 on, not necessarily removing it.
+    * Proposed guideline: `@NoAttribute` the image attribute on new node types
+    * Also in TypeHelper: "FIXME checking against the image is for the most part meaningless."
 
 *   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   AST simpler -> towards Universal AST?
@@ -428,11 +536,17 @@ Changelog:
     * Finding with 100% certainty whether a method is overridden, and to which method it delegates. Currently MissingOverride uses a heuristic to do that, which fails in some cases where generics is involved, or with covariant return types.
       * This also helps the symbol table and type resolution, which need to take covariant return types into account, etc.
 
-### Tests to not forget about
-*   StatementAndBraceFinderTest: FIXME look at history of this test
-*   NameFinder
-*   ClassTypeResolver
-*   ASTAssignmentOperatorTest
-*   ASTFieldDeclarationTest.testGetVariableName()
-*   ASTLiteralTest
-*   ASTPrimarySuffixTest
+
+*   Modifiers: Use different kinds - ClassModifiers, MethodModifiers, InterfaceMemberModifiers, ... to avoid problems like in [#1849 Preserve local class modifiers](https://github.com/pmd/pmd/pull/1849).
+    * See comment about that, maybe it's useful to be lenient
+
+
+## Dropped changes
+
+* SwitchExpressions and lambda workaround (`inSwitchLabel` flag). Try to get rid of it.
+  * The flag cannot be removed, because a constant expr (in a switch label), 
+  * TODO explain
+* Remove ASTResultType
+    * If a method declaration has no Type node, then it's void. This removes yet another node from the grammar. Also, `void` is not a type, but rather denotes the absence of a type, and it's not useful to populate the type with `void.class`... Otherwise, I'd propose to have a VoidType node, but no intermediary ResultType node.
+    * **Why it's problematic:** 
+      * In fact we probably need to keep that, to have a node whose type is the result type of the method declaration, taking into account additionnal brackets after the formal parameters. This is a corner case, yet we should probably handle it gracefully. Alternatively, maybe make MethodDeclaration a TypeNode ?
