@@ -234,11 +234,11 @@ Those have been ready for a super long time and will enable work to progress fas
   
 * [x] Make ClassOrInterfaceType left-recursive (in [#1759 [java] New expression and type grammar](https://github.com/pmd/pmd/pull/1759))
 
-      <details>
+   <details>
 
-      ### Type grammar changes
+   ### Type grammar changes
 
-      Changelog:
+   Changelog:
       * ClassOrInterfaceTypes are now left-recursive. They use AmbiguousName too, because some segments need to be disambiguated between package or type name
       * TypeArgument, WildcardBound are removed, replaced with WildcardType and IntersectionType
       * Add ArrayType
@@ -247,7 +247,7 @@ Those have been ready for a super long time and will enable work to progress fas
           * [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
           * [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150)
 
-      </details>
+   </details>
 
 * [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. 
 * [ ] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
