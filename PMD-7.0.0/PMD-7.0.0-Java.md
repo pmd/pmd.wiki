@@ -233,7 +233,9 @@ Those have been ready for a super long time and will enable work to progress fas
 
   
 * [x] Make ClassOrInterfaceType left-recursive (in [#1759 [java] New expression and type grammar](https://github.com/pmd/pmd/pull/1759))
+
       <details>
+
       ### Type grammar changes
 
       Changelog:
@@ -433,7 +435,11 @@ Those have been ready for a super long time and will enable work to progress fas
      
     We only need a Statement abstraction. BlockStatement is used to enforce, that no variable or local class declaration is found alone as the child of e.g. an unbraced `if`, `else`, `for`, etc.  So, I think this is a parser-only distinction that's not that useful for analysis later on (in the same vein, see eg the deprecation comment of VariableInitializer)
 
-    </details> 
+    </details>
+
+* [ ] Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
+* [ ] Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
+
 
 * [ ]  Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
 
@@ -505,7 +511,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
 ## Open questions
 
-* [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal.
+* [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal, Statement, Declaration.
 
 * [ ] We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
   * This doesn't strik me as a problem, could you elaborate?
