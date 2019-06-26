@@ -106,6 +106,7 @@ Plan:
 
 * [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
 * [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
+* [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
 
 Those have been ready for a super long time and will enable work to progress faster:
 
@@ -148,6 +149,7 @@ Those have been ready for a super long time and will enable work to progress fas
       *   Something like "SwitchLabeledStatementGroup"?
     </details>
 
+  * [ ] :fire: Merge different increment/decrement expressions [#1890](https://github.com/pmd/pmd/pull/1890)
 
   * [ ] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
 
