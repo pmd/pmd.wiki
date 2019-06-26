@@ -105,6 +105,7 @@ Plan:
 ## Work in Progress :fire:
 
 * [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+* [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
 
 Those have been ready for a super long time and will enable work to progress faster:
 
@@ -332,7 +333,10 @@ Those have been ready for a super long time and will enable work to progress fas
 
 ### TypeNode related
 
-* [ ] Make CompilationUnit, ImportDeclaration, FieldDeclaration unimplement TypeNode
+* [ ] Make those nodes unimplement TypeNode:
+  * [ ] CompilationUnit
+  * [ ] :fire: ImportDeclaration (refs [#1888](https://github.com/pmd/pmd/pull/1888))
+  * [ ] FieldDeclaration (refs [#910](https://github.com/pmd/pmd/issues/910))
 * [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
 
 
@@ -386,6 +390,7 @@ Those have been ready for a super long time and will enable work to progress fas
 *   [ ] ASTShiftExpression (getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTSingleMemberAnnotation (getAnnotationName())
 *   [ ] ASTTypeBound (getBoundTypeNodes())
+*   [ ] ASTImportDeclaration (getPackage())
 
 <details>
 
@@ -451,7 +456,7 @@ Those have been ready for a super long time and will enable work to progress fas
     </details> 
 
     
-* [ ]  Remove the Name node in imports and package declaration, also module declaration. 
+* [ ] :fire: Remove the Name node in imports and package declaration,  (refs [#1888](https://github.com/pmd/pmd/pull/1888))
  
     <details>
       <summary>Why it makes sense...</summary>
