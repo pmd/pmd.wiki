@@ -251,7 +251,7 @@ Those have been ready for a super long time and will enable work to progress fas
    </details>
 
 * [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. 
-* [ ] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
+* [x] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
 
 * [ ] Use ArrayTypeDim in the other contexts it can appear in
 
@@ -330,6 +330,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
 
     * [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)?
+      * IMO it's better to unify them. That's because `@A` and `@A()` are semantically equivalent, yet are different nodes. The parsing is also not very natural and uses a lot of lookaheads, just to respect a syntax-only distinction.
 
 ### TypeNode related
 
@@ -516,13 +517,13 @@ Those have been ready for a super long time and will enable work to progress fas
 
 ## Open questions
 
-* [ ] Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal, Statement, Declaration.
+* Naming of AST Nodes: **Should all expression nodes end with the suffix Expr?** For example: `ArrayCreationExpr` instead of just ArrayAllocation. Other possible suffixes e.g. Type, Name, Literal, Statement, Declaration.
 
-* [ ] We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
-  * This doesn't strik me as a problem, could you elaborate?
+* We sometimes have \*List nodes, but sometimes they are #void. E.g. LambdaParameterList is not void, but AnnotationList is...
+  * This doesn't strike me as a problem, could you elaborate?
 
 
-* [ ] Should we remove checks for old java version (like check for bad diamond usage...)? In what measure? When do we do this? I think, it should be also done on the java-grammar branch?
+* Should we remove checks for old java version (like check for bad diamond usage...)? In what measure? When do we do this? I think, it should be also done on the java-grammar branch?
 
 
 * Comments
