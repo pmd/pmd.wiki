@@ -408,7 +408,13 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTAssignmentOperator
     *   ASTMemberSelector
     *   ASTMemberValuePairs
+    *   ASTPreIncrementExpression :fire: 
+    *   ASTPreDecrementExpression :fire: 
+    *   ASTPrimaryPrefix
+    *   ASTPrimarySuffix
+    *   ASTPostfixExpression :fire: 
     *   ASTTypeArgument
+    *   ASTTypeBound :fire: 
     *   ASTUnaryExpression (method getOperator())
     *   ASTUnaryExpressionNotPlusMinus
     *   ASTVariableInitializer
