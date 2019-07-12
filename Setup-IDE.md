@@ -7,31 +7,30 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 # Table of Contents
 
 1. [Preparation](#preparation)
-2. [Eclipse](#eclipse) 
+2. [Eclipse](#eclipse)
 3. [IntelliJ Idea](#intellij-idea)
 
 
 
 # Preparation
 
-1.  The first step is, to clone the repository to get the code:
-
-    `$ git clone https://github.com/pmd/pmd.git`
-
-    This creates the subfolder `pmd`, into which the repository is cloned.
+1.  The first step is, to clone the repository to get the code. Follow the
+    instructions on [[Newcomers'-Guide]].
 
     This first step is needed regardless which IDE you are going to use.
 
     _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
 
-2.  Make sure, you have [Java Platform (JDK) 10](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java10 in order to build PMD - older java versions are not supported.
+2.  Make sure, you have [Java Platform (JDK) 11](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java11 or later in order to build PMD - older java versions are not supported.
 
 3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integration. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
 
 4.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
     for configuring IDE:
 
-    `$ git clone https://github.com/pmd/build-tools.git`
+    ``` shell
+    $ git clone https://github.com/pmd/build-tools.git
+    ```
 
 
 # Eclipse
@@ -75,7 +74,7 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 5.  Install the next plugin for the URL `http://m2e-code-quality.github.com/m2e-code-quality/site/latest`
 6.  This time, select only "Checkstyle configuration plugin for M2Eclipse" and click `Next`
 7.  Restart eclipse if you are requested to do so.
-8.  Finally right click on one project in the package explorer. Select `Maven / Update project...` in the context 
+8.  Finally right click on one project in the package explorer. Select `Maven / Update project...` in the context
     menu. In the dialog, select all projects and click `OK`.
 
 
@@ -86,10 +85,15 @@ We are going to install two plugins: The checkstyle plugin itself and the m2e-co
 
 ## Executing the Designer
 
-Open the class `net.sourceforge.pmd.util.fxdesigner.Designer` via menu "Navigate / Open Type...". Make sure, the class is from the `fxdesigner` package.
+The designer lives now in a separate repository, that you'll need to clone first:
 
-The Designer uses JavaFX. But due to a bug in Java9, JavaFX is not available. Therefore, you first need to add
-a java8 JRE to eclipse: Menu `Window`, `Preferences`. Then under "Java / Installed JREs" use the "Add..." button to add a java8 JRE.
+``` shell
+$ git clone https://github.com/pmd/pmd-designer.git
+```
+
+Import the designer project via menu `File`, `Import...`. In the dialog, select `Maven / Existing Maven Projects` and click `Next`.
+
+Open the class `net.sourceforge.pmd.util.fxdesigner.DesignerStarter` via menu "Navigate / Open Type...".
 
 Right click in the editor window and select "Run as -> Java Application".
 
@@ -120,7 +124,7 @@ Right click in the editor window and select "Run as -> Java Application".
 ## Running Unit Tests
 
 *   Right click on "pmd-java" and select "Run 'All Tests'"
-*   You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9. 
+*   You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9.
 
 ## Setting up Checkstyle
 
@@ -147,9 +151,15 @@ Take some time to tweak your code style settings (formatter) so that it conforms
 
 Similarly, configure your inspections so that they conform to the code style, for example flagging switch statements with no `default` case. This takes some time but can make your code much cleaner.
 To do that, go to `File > Settings` then navigate to "Inspections > Java".
- 
+
 
 ## Running the designer
+
+The designer lives now in a separate repository, that you'll need to clone first:
+
+``` shell
+$ git clone https://github.com/pmd/pmd-designer.git
+```
 
 * We recommend creating and saving a new run configuration (see [IJ doc](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html)), using the "Application" template. On IJ < 2017.3, there is also a "JavaFX Application" template.
 * When editing the run configuration, add `-v` to the program arguments, to get debug output
@@ -157,6 +167,6 @@ To do that, go to `File > Settings` then navigate to "Inspections > Java".
 
 ## Known Issues
 *   Some compilation errors: If you didn't build PMD from command line outside of IDEA, then the sources, that are usually generated during the build, are not available. You can right click on the PMD project and select "Maven -> Generate Sources and Update Folders". It seems, that IDEA doesn't use the correct JDK when executing this command. Try again - it seems, it works on the second try only. After that, the folder are there, but IDEA doesn't use them. Select "Maven -> Reimport".
-* When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath when running. You need to run `mvn process-resources -pl pmd-ui`. 
+* When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath when running. You need to run `mvn process-resources -pl pmd-ui`.
 * As a quickfix for the two problems above, `mvn compile` is quick to execute when your Ivy dependency cache is up-to-date.
 * If, when building the whole project, IJ fails on `pmd-scala`, remove the module from `File > Project Structure...` .
