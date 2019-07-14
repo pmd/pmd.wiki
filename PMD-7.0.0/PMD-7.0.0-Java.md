@@ -5,7 +5,6 @@
 
 
 *   https://github.com/pmd/pmd/labels/in%3Aast
-*   [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 
 ## Implementation plan
 
@@ -347,6 +346,9 @@ Those have been ready for a super long time and will enable work to progress fas
   * [ ] :fire: ImportDeclaration (refs [#1888](https://github.com/pmd/pmd/pull/1888))
   * [ ] FieldDeclaration (refs [#910](https://github.com/pmd/pmd/issues/910))
 * [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
+* [ ] Fix [#905 [java] Add new node for anonymous class declaration](https://github.com/pmd/pmd/issues/905)
+    *   This is maybe already done? `AnonymousClassDeclaration`
+
 
 
 ### API-related
@@ -480,11 +482,14 @@ Those have been ready for a super long time and will enable work to progress fas
 
     </details> 
 
-* [ ] Sorting out receiver parameters
+* [ ] Sorting out receiver parameters: Deal with ExplicitReceiverParameters explicitly in the grammar
 
     <details>
   
-    https://docs.oracle.com/javase/specs/jls/se12/html/jls-8.html#jls-8.4 - in our grammar, we have packed it into VariableDeclaratorId, so it is allowed in more places (also it slows down VariableDeclaratorId). 
+    https://docs.oracle.com/javase/specs/jls/se12/html/jls-8.html#jls-8.4 - in our grammar, we have packed it into VariableDeclaratorId, so it is allowed in more places (also it slows down VariableDeclaratorId).
+    
+    See also [#1017 [java] Better handle explicit receiver parameters](https://github.com/pmd/pmd/pull/1017).
+  
     </details>
 
 * [ ] Remove ASTMethodDeclarator
@@ -506,8 +511,19 @@ Those have been ready for a super long time and will enable work to progress fas
 * [ ] Stop ClassScope building nodes itself to represent implicit declarations of enums
 
     <details>
-    Symbols should be used insteead
+    Symbols should be used instead
     </details> 
+
+* [ ] Fix [#998 [java] AST inconsistencies around FormalParameter](https://github.com/pmd/pmd/issues/998)
+    *   Separate FormalParameter from catch clause formal parameters (see [JLS §14.20](https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-CatchFormalParameter)) and other improvements around FormalParameter
+
+* [ ] Fix [#1128 [java] Improve ASTLocalVariableDeclaration](https://github.com/pmd/pmd/issues/1128)
+    *   Improvements to LocalVariableDeclaration and FieldDeclaration
+
+* [ ] Fix [#1307 [java] AccessNode API changes](https://github.com/pmd/pmd/issues/1307)
+    *   Remove setters from AccessNode interface and make FormalParameter, Resource and LocalVariableDeclaration not implement it anymore
+
+
 
 
 ### General improvements needed from core
@@ -553,7 +569,6 @@ Those have been ready for a super long time and will enable work to progress fas
     * Proposed guideline: `@NoAttribute` the image attribute on new node types
     * Also in TypeHelper: "FIXME checking against the image is for the most part meaningless."
 
-*   See [#1019 Breaking Java Grammar changes for PMD 7.0.0](https://github.com/pmd/pmd/issues/1019)
 *   AST simpler -> towards Universal AST?
 *   ClassOrInterfaceBodyDeclaration has a monstrous lookahead to check for enums
 *   Remove ASM dependency? Do we still need it for type resolution?
@@ -566,11 +581,14 @@ Those have been ready for a super long time and will enable work to progress fas
 *   Modifiers: Use different kinds - ClassModifiers, MethodModifiers, InterfaceMemberModifiers, ... to avoid problems like in [#1849 Preserve local class modifiers](https://github.com/pmd/pmd/pull/1849).
     * See comment about that, maybe it's useful to be lenient
 
+*   Split ForStatement into ForStatement and ForeachStatement
+
 
 ## Dropped changes
 
 * SwitchExpressions and lambda workaround (`inSwitchLabel` flag). Try to get rid of it.
-  * The flag cannot be removed, because a constant expr (in a switch label), 
+  * The flag cannot be removed, because a constant expr (in a switch label) can be `a ? b : c`, and c could be a lambda,
+    but in a switch label, this is ambigous with the switch rules.
   * TODO explain
 * Remove ASTResultType
     * If a method declaration has no Type node, then it's void. This removes yet another node from the grammar. Also, `void` is not a type, but rather denotes the absence of a type, and it's not useful to populate the type with `void.class`... Otherwise, I'd propose to have a VoidType node, but no intermediary ResultType node.
