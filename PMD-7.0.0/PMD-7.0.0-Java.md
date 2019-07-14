@@ -168,7 +168,14 @@ Those have been ready for a super long time and will enable work to progress fas
         + NumericLiteral["2"]
         + NumericLiteral["3"]
   ```
-  
+
+  * Operator nodes:
+    *   [x] Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
+    *   [ ] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
+        which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
+        to PMD 7. This means, the new methods `getOp()` will be removed again.
+    *   [ ] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869)
+
 
   <details>
     
