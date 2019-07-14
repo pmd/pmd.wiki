@@ -178,64 +178,63 @@ Those have been ready for a super long time and will enable work to progress fas
 
 
   <details>
-    
-  ### Expression grammar
 
-    * Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
-    * Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
-    * ExplicitConstructorInvocation uses ArgumentList
-    * Introduce new node types:
-      * ASTNumericLiteral, ASTStringLiteral, ASTCharLiteral
-        * those divide the work of ASTLiteral, they implement it along with preexisting ASTBooleanLiteral, ASTNullLiteral
-      * ASTFieldAccess
-        * Only when it has a LHS, e.g. "a.b"
-        * Only pushed when we're certain this cannot be a FQCN or type member
-      * ASTVariableReference
-        * Unqualified reference to a variable
-      * ASTAmbiguousName
-        * For those names that are *syntactically* ambiguous
-        * Most of them aren't semantically ambiguous, even with no auxclasspath, meaning
-          they can be rewritten to a more meaningful node (a VariableReference or FieldAccess).
-          The attribute AmbiguousName/@SemanticCheck makes a (very simple) disambiguation
-          using the current symbol table and other easy to grab stuff:
-          * If there's a variable in scope with the name, then it's classified as EXPR
-          * Otherwise, if there's a static import with the given name, then it's classified as EXPR
-          * Otherwise, if there's an import with the given name, it's classified as TYPE
-          * Otherwise, it's classified as AMBIGUOUS
-          * Many scenarios where there's no ambiguity without auxclasspath are not covered
-          * With an auxclasspath and a proper symbol table, we could reclassify them all
+### Expression grammar
 
-          This is a very simple prototype, any real implementation would use the more precise
-          JLS rules and some more heuristics.
-          I found that nevertheless, around 90% of syntactically ambiguous names are
-          semantically unambiguous using those simple rules (that was observed on several
-          large codebases). This is without any auxclasspath support.
+* Make ASTVariableInitializer, ASTExpression, ASTPrimaryExpression, ASTLiteral interfaces
+* ExplicitConstructorInvocation uses ArgumentList
+* Introduce new node types:
+  * ASTNumericLiteral, ASTStringLiteral, ASTCharLiteral
+    * those divide the work of ASTLiteral, they implement it along with preexisting ASTBooleanLiteral, ASTNullLiteral
+  * ASTFieldAccess
+    * Only when it has a LHS, e.g. "a.b"
+    * Only pushed when we're certain this cannot be a FQCN or type member
+  * ASTVariableReference
+    * Unqualified reference to a variable
+  * ASTAmbiguousName
+    * For those names that are *syntactically* ambiguous
+    * Most of them aren't semantically ambiguous, even with no auxclasspath, meaning
+      they can be rewritten to a more meaningful node (a VariableReference or FieldAccess).
+      The attribute AmbiguousName/@SemanticCheck makes a (very simple) disambiguation
+      using the current symbol table and other easy to grab stuff:
+      * If there's a variable in scope with the name, then it's classified as EXPR
+      * Otherwise, if there's a static import with the given name, then it's classified as EXPR
+      * Otherwise, if there's an import with the given name, it's classified as TYPE
+      * Otherwise, it's classified as AMBIGUOUS
+      * Many scenarios where there's no ambiguity without auxclasspath are not covered
+      * With an auxclasspath and a proper symbol table, we could reclassify them all
 
-      * ASTMethodCall
-        * Doesn't use ASTArguments anymore, ASTArgumentsList is enough
-      * ASTArrayAccess
-      * ASTClassLiteral
-      * ASTAssignmentExpression
-      * ASTArrayAllocation, ASTConstructorCall
-        * those replace ASTAllocationExpression
-      * ASTThisExpression, ASTSuperExpression
-        * those enclose their qualifier if any
-    * Remove unnecessary node types:
-      * ASTPrimarySuffix and ASTPrimaryPrefix
-        * they're productions, not nodes
-      * ASTUnaryExpressionNotPlusMinus
-        * Merged into ASTUnaryExpression
-      * ASTAssignmentOperator
-        * made obsolete by ASTAssignmentExpression
-      * ASTArguments
-        * To remove it, ASTExplicitConstructorInvocation must be changed too
-      * ASTVariableInitializer
-        * Is superseded by ASTExpression, through making ASTArrayInitializer implement ASTExpression.
-          This is only logical, they're expressions according to JLS. See deprecation note.
-      * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
-      * ASTAllocationExpression
-        * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation,  though we could make it an interface instead of removing it
- 
+      This is a very simple prototype, any real implementation would use the more precise
+      JLS rules and some more heuristics.
+      I found that nevertheless, around 90% of syntactically ambiguous names are
+      semantically unambiguous using those simple rules (that was observed on several
+      large codebases). This is without any auxclasspath support.
+
+  * ASTMethodCall
+    * Doesn't use ASTArguments anymore, ASTArgumentsList is enough
+  * ASTArrayAccess
+  * ASTClassLiteral
+  * ASTAssignmentExpression
+  * ASTArrayAllocation, ASTConstructorCall
+    * those replace ASTAllocationExpression
+  * ASTThisExpression, ASTSuperExpression
+    * those enclose their qualifier if any
+* Remove unnecessary node types:
+  * ASTPrimarySuffix and ASTPrimaryPrefix
+    * they're productions, not nodes
+  * ASTUnaryExpressionNotPlusMinus
+    * Merged into ASTUnaryExpression
+  * ASTAssignmentOperator
+    * made obsolete by ASTAssignmentExpression
+  * ASTArguments
+    * To remove it, ASTExplicitConstructorInvocation must be changed too
+  * ASTVariableInitializer
+    * Is superseded by ASTExpression, through making ASTArrayInitializer implement ASTExpression.
+      This is only logical, they're expressions according to JLS. See deprecation note.
+  * ASTRSIGNEDSHIFT, ASTRUNSIGNEDSHIFT
+  * ASTAllocationExpression
+    * The concrete node is replaced by ASTConstructorCall and ASTArrayAllocation,  though we could make it an interface instead of removing it
+
 
   </details>
 
