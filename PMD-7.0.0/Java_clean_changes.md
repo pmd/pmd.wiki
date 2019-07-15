@@ -277,3 +277,300 @@ ClassOrInterfaceType "List"
 </td>
 </tr>
 </table>
+
+### Annotation nesting
+
+* What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is
+  now a child of MethodDeclaration.
+* Why: Fixes a lot of inconsistencies, where sometimes the annotations were inside the node, and sometimes just somewhere in the parent, with no real structure.
+* [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+Method
+
+``` java
+@A
+public void set(int x) { }
+```
+
+</td><td>
+
+```
+ClassOrInterfaceBodyDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + MethodDeclaration
+    + ResultType[@Void=true]
+```
+
+</td><td>
+
+```
+MethodDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + ResultType[@Void=true]
+```
+
+</td></tr>
+<tr><td>
+
+Top-level type declaration
+
+```java
+@A class C {}
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + ClassOrInterfaceDeclaration
+    + ClassOrInterfaceBody
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + ClassOrInterfaceDeclaration
+     + MarkerAnnotation "A"
+     + ClassOrInterfaceBody
+```
+
+</td>
+</tr>
+<tr><td>
+
+Cast expression
+
+```java
+(@A T.@B S) expr
+```
+
+</td><td>
+
+N/A (Parse error)
+
+</td>
+<td>
+
+```
+CastExpression
+  + ClassOrInterfaceType "S"
+    + MarkerAnnotation "B"
+    + ClassOrInterfaceType "T"
+    + MarkerAnnotation "A"
+  + (Expression `expr`)
+```
+
+</td></tr>
+<tr><td>
+
+Cast expression with intersection
+
+```java
+(@A T & S) expr
+```
+
+</td><td>
+
+```
+CastExpression
+  + MarkerAnnotation "A"
+  + ClassOrInterfaceType "T"
+  + ClassOrInterfaceType "S"
+  + (Expression `expr`)
+```
+</td>
+<td>
+
+```
+CastExpression
+  + IntersectionType
+    + ClassOrInterfaceType "T"
+      + MarkerAnnotation "A"
+    + ClassOrInterfaceType "S"
+  + (Expression `expr`)
+```
+
+Notice `@A` binds to `T`, not `T & S`
+
+</td></tr>
+<tr><td>
+
+Constructor call
+
+```java
+new @A T()
+```
+
+</td><td>
+
+```
+AllocationExpression
+  + MarkerAnnotation "A"
+  + Type
+    + ReferenceType
+      + ClassOrInterfaceType "T"
+  + Arguments
+```
+</td>
+<td>
+
+```
+ConstructorCall
+  + ClassOrInterfaceType "T"
+    + MarkerAnnotation "A"
+  + ArgumentsList
+```
+</td></tr>
+
+<tr><td>
+
+Array allocation
+
+```java
+new @A int[0]
+```
+
+</td><td>
+
+```
+AllocationExpression
+  + MarkerAnnotation "A"
+  + Type
+    + PrimitiveType "int"
+  + ArrayDimsAndInits
+    + Expression
+      + PrimaryExpression
+        + Literal "0"
+```
+</td>
+<td>
+
+```
+ArrayAllocation
+  + PrimitiveType "int"
+  + MarkerAnnotation "A"
+  + ArrayAllocationDims
+    + ArrayDimExpr
+      + NumericLiteral "0"
+```
+
+</td></tr>
+<tr><td>
+
+Array type
+
+```java
+@A int @B[]
+```
+
+</td><td>
+
+N/A (parse error)
+</td>
+<td>
+
+```
+ArrayType
+  + PrimitiveType "int"
+    + MarkerAnnotation "A"
+  + ArrayTypeDims
+    + ArrayTypeDim
+      + MarkerAnnotation "B"
+```
+
+Notice `@A` binds to `int`, not `int[]`
+
+</td></tr>
+<tr><td>
+
+Type parameters
+
+```java
+<@A T, @B S extends @C Object>
+```
+
+</td><td>
+
+```
+TypeParameters
+  + MarkerAnnotation "A"
+  + TypeParameter "T"
+  + MarkerAnnotation "B"
+  + TypeParameter "S"
+    + MarkerAnnotation "C"
+    + TypeBound
+      + ReferenceType
+        + ClassOrInterfaceType "Object"
+```
+</td>
+<td>
+
+```
+TypeParameters
+  + TypeParameter "T"
+    + MarkerAnnotation "A"
+  + TypeParameter "S"
+    + MarkerAnnotation "B"
+    + ClassOrInterfaceType "Object"
+      + MarkerAnnotation "C"
+  
+```
+
+* TypeParameter*s* now only can have TypeParameter as a child
+* Annotations that apply to the param are *in* the param
+* Annotations that apply to the bound are *in* the type
+* This removes the need for TypeBound, because annotations are cleanly placed.
+
+</td></tr>
+
+<tr><td>
+
+Enum constants
+
+```java
+enum {
+ @A E1, @B E2   
+}
+```
+
+</td><td>
+
+```
+EnumBody
+  + MarkerAnnotation "A"
+  + EnumConstant "E1"
+  + MarkerAnnotation "B"
+  + EnumConstant "E2"
+```
+</td>
+<td>
+
+```
+EnumBody
+  + EnumConstant "E1"
+    + MarkerAnnotation "A"
+    + VariableDeclaratorId "E1"
+  + EnumConstant "E2"
+    + MarkerAnnotation "B"
+    + VariableDeclaratorId "E1"
+```
+
+* Annotations are not just randomly in the enum body anymore
+</td></tr>
+
+
+</table>

@@ -103,7 +103,6 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
 * [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
 * [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
 
@@ -286,7 +285,7 @@ Those have been ready for a super long time and will enable work to progress fas
     </details>
 
 
-  * [ ] :fire: **WIP** [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+  * [x] [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
 
     <details>
         
@@ -314,30 +313,168 @@ Those have been ready for a super long time and will enable work to progress fas
         > to find out which one is appropriate.
         >
         > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
-
-    *   [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
-    *   [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
-
-    
     </details>
   
-  * **TODO**
-    * [ ] Remove wrapper nodes that only serve to group the annotations with their subject
-  
-      <details>
-      
-      * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
-          * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
-          * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
-      *   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
-          * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
-          * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
-      
-      </details>
+**TODO**
+
+* [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
+
+* [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
+
+* [ ] Remove wrapper nodes that only serve to group the annotations with their subject
+
+<details>
+
+* ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
+    * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
+    * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
+*   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
+    * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
+    * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
+
+</details>
 
 
-    * [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)?
-      * IMO it's better to unify them. That's because `@A` and `@A()` are semantically equivalent, yet are different nodes. The parsing is also not very natural and uses a lot of lookaheads, just to respect a syntax-only distinction.
+* [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)? :+1:
+    * IMO it's better to unify them. That's because `@A` and `@A()` are semantically equivalent, yet are different nodes. The parsing is also not very natural and uses a lot of lookaheads, just to respect a syntax-only distinction.
+    
+* [ ] Annotated vargargs. See [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
+
+<details>
+
+* On the varargs ellipsis `...`: `void varargs(String @A ... last);`
+  * In that case, the `...` is treated just like array dimensions and annotations apply exactly as if the param was declared as `String @A [] last` 
+  * The sensible way to parse that would probably be to use ArrayTypeDims in some way... I'm not sure yet.
+  * Eg maybe we should parse `String...` just as if it was `String[]`, so use an ArrayType.
+    * This causes problems because ArrayType is not fully recursive, so that the component type of an ArrayType is not always represented by a node.
+      * Eg in `String[]`, the component type is represented by the ClassOrInterfaceType
+      * But in `String[][]`, there is no node representing the component type `String[]` , since `[][]` are flat.
+      * So maybe we should represent array types like the following:
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>Current 7.0 AST</th><th>Proposed representation</th></tr>
+<tr><td>
+
+```java
+String[][]
+```
+
+</td>
+<td>
+
+```java
+ +Type
+  +ReferenceType[@ArrayDepth=2]
+   +ClassOrInterfaceType "String"
+```
+
+</td>
+<td>
+
+```java
+
+ +ArrayType
+    +ClassOrInterfaceType "String"
+    +ArrayTypeDims
+       +ArrayTypeDim
+       +ArrayTypeDim
+```
+
+</td>
+<td>
+
+```diff
+ +ArrayType
+    +ArrayType
+      +ClassOrInterfaceType "String"
+```
+
+</td>
+</tr>
+
+<tr><td>
+
+```java
+ String @A [] @B []
+```
+
+</td>
+<td>
+
+N/A (Parse error)
+
+</td>
+
+<td>
+
+```java
+
+ +ArrayType
+    +ClassOrInterfaceType
+    +ArrayTypeDims
+       +ArrayTypeDim
+          +Annotation "A"
+       +ArrayTypeDim
+          +Annotation "B"
+```
+
+</td>
+<td>
+
+```diff
+
+ +ArrayType
+    +ArrayType
+      +ClassOrInterfaceType
+      +Annotation "A"
+    +Annotation "B"
+
+```
+
+</td>
+</tr>
+
+
+<tr><td>
+
+With varargs:
+
+```java
+ String @A [] @B ...
+```
+
+</td>
+<td>
+
+N/A (Parse error)
+
+</td>
+<td>
+
+N/A (Parse error)
+
+</td>
+<td>
+
+```java
+
+ +ArrayType[@Varargs = true()]
+    +ArrayType
+      +ClassOrInterfaceType
+      +Annotation "A"
+    +Annotation "B"
+
+```
+
+</td>
+</tr>
+
+</table>
+
+Note that this representation is both more economic in number of nodes (especially in the most common case where there are no annotations on the array dimensions), and also preserves every intermediary array type, which is nice.
+
+  </details>
+
 
 ### TypeNode related
 
@@ -400,7 +537,6 @@ Those have been ready for a super long time and will enable work to progress fas
 *   [ ] ASTNormalAnnotation (getAnnotationName())
 *   [ ] ASTShiftExpression (getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTSingleMemberAnnotation (getAnnotationName())
-*   [ ] ASTTypeBound (getBoundTypeNodes())
 *   [ ] ASTImportDeclaration (getPackage())
 
 <details>
@@ -463,12 +599,13 @@ Those have been ready for a super long time and will enable work to progress fas
 * [ ] Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
 
 
-* [ ]  Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
+* [ ] Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
 
     <details>
       <summary>Why it makes sense...</summary>
     
-    This uniformizes the representation of types everywhere. It is also more in line with the actual JLS grammar, since an exception type in a `throws` clause may be generic or annotated ([JLS](https://docs.oracle.com/javase/specs/jls/se10/html/jls-8.html#jls-Throws))
+    * This uniformizes the representation of types everywhere. It is also more in line with the actual JLS grammar, since an exception type in a `throws` clause may be generic or annotated ([JLS](https://docs.oracle.com/javase/specs/jls/se10/html/jls-8.html#jls-Throws))
+    * Allows for annotations, see [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
 
     </details> 
 
@@ -522,8 +659,6 @@ Those have been ready for a super long time and will enable work to progress fas
 
 * [ ] Fix [#1307 [java] AccessNode API changes](https://github.com/pmd/pmd/issues/1307)
     *   Remove setters from AccessNode interface and make FormalParameter, Resource and LocalVariableDeclaration not implement it anymore
-
-
 
 
 ### General improvements needed from core
