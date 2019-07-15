@@ -7,6 +7,7 @@
 * [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
 * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
 * [Type and ReferenceType](#type-and-referencetype)
+* [Annotation nesting](#annotation-nesting)
 
 ### Array changes
 
