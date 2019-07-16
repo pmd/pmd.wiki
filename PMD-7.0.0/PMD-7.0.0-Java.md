@@ -103,17 +103,18 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
-* [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
+* [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888) (in 'Tasks/Other Java-specific tasks')
+* [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890) (in 'Tasks/Expression-related')
+* [ ] [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897) (in 'Tasks/Other Java-specific tasks')
+  
 
 Those have been ready for a super long time and will enable work to progress faster:
 
-* [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622)
+* [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622) (in 'Tasks/API-related')
 
-* [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796)
+* [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796) (in 'Tasks/General improvements needed from core')
 
-* [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566)
-
+* [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566) (No dedicated category yet, but described on the dependency graph)
 
 
 
@@ -315,24 +316,24 @@ Those have been ready for a super long time and will enable work to progress fas
         > (Not all occurrences of ( Annotation() )* have been replaced yet in our grammar.)
     </details>
   
-**TODO**
-
-* [ ] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
+* [x] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
+  * Tested in [FullTypeAnnotations.java](https://github.com/pmd/pmd/blob/8dbf95d8e477506c8331f7fb3441321b914d878d/pmd-java/src/test/resources/net/sourceforge/pmd/ast/FullTypeAnnotations.java#L75)
 
 * [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
+  * Depends on "use ArrayTypeDims on VariableDeclaratorId, MethodDeclaration"
 
 * [ ] Remove wrapper nodes that only serve to group the annotations with their subject
 
-<details>
+  <details>
 
-* ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
-    * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
-    * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
-*   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
-    * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
-    * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
+  * ClassOrInterfaceBodyDeclaration, BlockStatement, TypeDeclaration, AnnotationTypeBodyDeclaration
+      * They're noise, circumvented awkwardly in every rule to reach the enclosed node. 
+      * Those were meant to be interfaces anyway, which are kind of emulated by eg ASTAnyTypeDeclaration and ASTAnyTypeBodyDeclaration. We should probably remove those and introduce interfaces like ASTDeclaration and ASTTypeDeclaration
+  *   ASTClassOrInterfaceBody, ASTEnumBody, ASTAnnotationTypeBody
+      * Provided we flatten the nodes like described in the above bullet point, then it would make sense to delete the `AST*Body` nodes completely too. This would make the declarations of a type declaration direct children of the node, which would basically let us eg get the methods of a type declaration with `node.children(ASTMethodDeclaration.class)` (using the node stream API). That means that "find boundaries" can be removed from the Java AST, and makes everything more efficient. The only practical way to fetch methods currently is to call `findDescendantsOfType`, which traverses all the tree, and that's why find boundaries were necessary (because otherwise we go too deep). Instead, if we just remove this level of nesting, we can avoid traversing all the tree all the time, and remove the "find boundaries", which were a workaround to begin with.
+      * This also removes three different node types which don't provide any information anyway, since their type is entirely determined by the type of their parent node.
 
-</details>
+  </details>
 
 
 * [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)? :+1:
@@ -340,140 +341,140 @@ Those have been ready for a super long time and will enable work to progress fas
     
 * [ ] Annotated vargargs. See [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
 
-<details>
+  <details>
 
-* On the varargs ellipsis `...`: `void varargs(String @A ... last);`
-  * In that case, the `...` is treated just like array dimensions and annotations apply exactly as if the param was declared as `String @A [] last` 
-  * The sensible way to parse that would probably be to use ArrayTypeDims in some way... I'm not sure yet.
-  * Eg maybe we should parse `String...` just as if it was `String[]`, so use an ArrayType.
-    * This causes problems because ArrayType is not fully recursive, so that the component type of an ArrayType is not always represented by a node.
-      * Eg in `String[]`, the component type is represented by the ClassOrInterfaceType
-      * But in `String[][]`, there is no node representing the component type `String[]` , since `[][]` are flat.
-      * So maybe we should represent array types like the following:
+  * On the varargs ellipsis `...`: `void varargs(String @A ... last);`
+    * In that case, the `...` is treated just like array dimensions and annotations apply exactly as if the param was declared as `String @A [] last` 
+    * The sensible way to parse that would probably be to use ArrayTypeDims in some way... I'm not sure yet.
+    * Eg maybe we should parse `String...` just as if it was `String[]`, so use an ArrayType.
+      * This causes problems because ArrayType is not fully recursive, so that the component type of an ArrayType is not always represented by a node.
+        * Eg in `String[]`, the component type is represented by the ClassOrInterfaceType
+        * But in `String[][]`, there is no node representing the component type `String[]` , since `[][]` are flat.
+        * So maybe we should represent array types like the following:
 
-<table>
-<tr><th>Code</th><th>Old AST</th><th>Current 7.0 AST</th><th>Proposed representation</th></tr>
-<tr><td>
+  <table>
+  <tr><th>Code</th><th>Old AST</th><th>Current 7.0 AST</th><th>Proposed representation</th></tr>
+  <tr><td>
 
-```java
-String[][]
-```
+  ```java
+  String[][]
+  ```
 
-</td>
-<td>
+  </td>
+  <td>
 
-```java
- +Type
-  +ReferenceType[@ArrayDepth=2]
-   +ClassOrInterfaceType "String"
-```
-
-</td>
-<td>
-
-```java
-
- +ArrayType
+  ```java
+  +Type
+    +ReferenceType[@ArrayDepth=2]
     +ClassOrInterfaceType "String"
-    +ArrayTypeDims
-       +ArrayTypeDim
-       +ArrayTypeDim
-```
+  ```
 
-</td>
-<td>
+  </td>
+  <td>
 
-```diff
- +ArrayType
-    +ArrayType
+  ```java
+
+  +ArrayType
       +ClassOrInterfaceType "String"
-```
+      +ArrayTypeDims
+        +ArrayTypeDim
+        +ArrayTypeDim
+  ```
 
-</td>
-</tr>
+  </td>
+  <td>
 
-<tr><td>
+  ```diff
+  +ArrayType
+      +ArrayType
+        +ClassOrInterfaceType "String"
+  ```
 
-```java
- String @A [] @B []
-```
+  </td>
+  </tr>
 
-</td>
-<td>
+  <tr><td>
 
-N/A (Parse error)
+  ```java
+  String @A [] @B []
+  ```
 
-</td>
+  </td>
+  <td>
 
-<td>
+  N/A (Parse error)
 
-```java
+  </td>
 
- +ArrayType
-    +ClassOrInterfaceType
-    +ArrayTypeDims
-       +ArrayTypeDim
-          +Annotation "A"
-       +ArrayTypeDim
-          +Annotation "B"
-```
+  <td>
 
-</td>
-<td>
+  ```java
 
-```diff
-
- +ArrayType
-    +ArrayType
+  +ArrayType
       +ClassOrInterfaceType
-      +Annotation "A"
-    +Annotation "B"
+      +ArrayTypeDims
+        +ArrayTypeDim
+            +Annotation "A"
+        +ArrayTypeDim
+            +Annotation "B"
+  ```
 
-```
+  </td>
+  <td>
 
-</td>
-</tr>
+  ```diff
+
+  +ArrayType
+      +ArrayType
+        +ClassOrInterfaceType
+        +Annotation "A"
+      +Annotation "B"
+
+  ```
+
+  </td>
+  </tr>
 
 
-<tr><td>
+  <tr><td>
 
-With varargs:
+  With varargs:
 
-```java
- String @A [] @B ...
-```
+  ```java
+  String @A [] @B ...
+  ```
 
-</td>
-<td>
+  </td>
+  <td>
 
-N/A (Parse error)
+  N/A (Parse error)
 
-</td>
-<td>
+  </td>
+  <td>
 
-N/A (Parse error)
+  N/A (Parse error)
 
-</td>
-<td>
+  </td>
+  <td>
 
-```java
+  ```java
 
- +ArrayType[@Varargs = true()]
-    +ArrayType
-      +ClassOrInterfaceType
-      +Annotation "A"
-    +Annotation "B"
+  +ArrayType[@Varargs = true()]
+      +ArrayType
+        +ClassOrInterfaceType
+        +Annotation "A"
+      +Annotation "B"
 
-```
+  ```
 
-</td>
-</tr>
+  </td>
+  </tr>
 
-</table>
+  </table>
 
-Note that this representation is both more economic in number of nodes (especially in the most common case where there are no annotations on the array dimensions), and also preserves every intermediary array type, which is nice.
+  Note that this representation is both more economic in number of nodes (especially in the most common case where there are no annotations on the array dimensions), and also preserves every intermediary array type, which is nice.
 
-  </details>
+    </details>
 
 
 ### TypeNode related
@@ -527,7 +528,6 @@ Note that this representation is both more economic in number of nodes (especial
 
 ### Deprecations due on PMD 6
 
-*   [ ] ASTAdditiveExpression (getOperator()) - although there is no fix while on PMD 6. It is merely a hint, that this will break when switching to PMD 7 - need to use getOp instead.
 *   [ ] ASTCastExpression (hasIntersectionType()) - no direct replacement
 *   [ ] ASTClassOrInterfaceType (isArray() and getArrayDepth())
 *   [ ] ASTEnumConstant (getQualifiedName())
@@ -597,6 +597,33 @@ Note that this representation is both more economic in number of nodes (especial
 
 * [ ] Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
 * [ ] Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
+
+    <details>
+
+    It's actually a bit subtler than that. StatementExpression in the JLS *is a kind of expression*. That's why the Statement production has an extra `;` at the end: *expression statements* are defined as `StatementExpression ";"`. Same thing for `StatementExpressionList` in `ForInit`: `StatementExpression ("," StatementExpression)*`
+
+    However, the distinction between Expression and StatementExpression is confined to the syntax level: it's just there to prevent writing eg `1+1;` as a statement. So, `ASTStatementExpression` usages in the API can be replaced with just `ASTExpression`, while the grammar file should keep using a `#void` StatementExpression production to prevent writing incorrect *expression statements*.
+
+    Finally, `ASTStatement` would be a useful abstraction to group all statements under a common interface (eg, allowing making `ASTBlock` an `Iterable<ASTStatement>`). However in this case, we need an intermediary node to represent an "expression statement", ie a new `ExpressionStatement` node (which conceptually is different from StatementExpression). Making some ASTExpression nodes implement directly ASTStatement is in my experience writing other parsers not a good idea, and we should keep the ASTStatement hierarchy strictly separate from the ASTExpression hierarchy.
+ 
+    </details>
+
+* [ ] :fire: Improve try-with-resources grammar (refs [#1897](https://github.com/pmd/pmd/pull/1897))
+    
+    <details>
+
+    PR summary:
+
+    * ASTResources is made void. There were two layers of nodes that represented the "resource list" abstraction, and that wasn't necessary
+    * Rename ResourceSpecification to ResourceList (this is more consistent with some other *List nodes we have: ExtendsList, ArgumentList, ImplementsList, soon-to-be ThrowsList) 
+    * Add a LocalVariableDeclaration node inside Resource node, when they're not a concise resource
+      * This is because Resource in that case has an identical API/ represents the same concept
+      * This simplifies type resolution, since ClassTypeResolver can work on the VariableDeclarator's initializer just like in other LocalVariableDeclaration
+    * Remove the workaround in OccurenceFinder. This worked around the fact that concise resources were just a Name, however, it's now an expression, so is handled by the rest of the class
+    * Resource doesn't extend FormalParameter anymore, refs #998 point 3
+    * Add an attribute to ResourceList to expose whether there was a trailing semicolon or not -> we can make a rule later to check that
+
+    </details>
 
 
 * [ ] Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
@@ -729,3 +756,6 @@ Note that this representation is both more economic in number of nodes (especial
     * If a method declaration has no Type node, then it's void. This removes yet another node from the grammar. Also, `void` is not a type, but rather denotes the absence of a type, and it's not useful to populate the type with `void.class`... Otherwise, I'd propose to have a VoidType node, but no intermediary ResultType node.
     * **Why it's problematic:** 
       * In fact we probably need to keep that, to have a node whose type is the result type of the method declaration, taking into account additionnal brackets after the formal parameters. This is a corner case, yet we should probably handle it gracefully. Alternatively, maybe make MethodDeclaration a TypeNode ?
+
+
+* Deprecate getOperator methods. We'll simply change the return type from String to BinaryOp. This breaks Java compat, but ensures a smooth transition for XPath users.
