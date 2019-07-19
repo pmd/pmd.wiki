@@ -63,6 +63,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
         *   CLI
             *   I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
             *   [#1445 Allow CLI to take globs as parameters](https://github.com/pmd/pmd/issues/1445)
+            *   Add `--version` option to display the version and capabilities (supported languages). See also discussion on [#1913 [core] "-help" CLI option ends with status code != 0](https://github.com/pmd/pmd/issues/1913).
         *   [#461 Please externalize the mapping of file extensions to languages as preference file](https://github.com/pmd/pmd/issues/461)
             *   [#1540 Maven POM Rules don't check files named "pom.xml"](https://github.com/pmd/pmd/issues/1540)
         *   Core AST API - see below [Language Specific Improvements](#language-specific-improvements)
