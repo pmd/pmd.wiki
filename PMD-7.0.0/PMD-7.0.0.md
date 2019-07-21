@@ -169,7 +169,9 @@ This includes changes to the AST.
 ## Features
 *   XPath 3 support
 *   Migration Tool PMD 6->7?
-*   New Logo: [#1663 Call For Logo](https://github.com/pmd/pmd/issues/1663)
+*   New Logo
+    *   [#1663 Call For Logo](https://github.com/pmd/pmd/issues/1663)
+    *   [#1931 [all] Integrate new PMD logo](https://github.com/pmd/pmd/issues/1931)
 *   ANTLR support
 
 **Key Feature List** of PMD in general
