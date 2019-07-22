@@ -132,7 +132,7 @@ Those have been ready for a super long time and will enable work to progress fas
   * [x] [#1855 [java] Make new java expression grammar stricter](https://github.com/pmd/pmd/pull/1855)
   * [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
   * [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
-  * [ ] Fix text bounds of parenthesized expressions. For now, a parenthesized expression's text span is only the span of the innermost expr, but the first and last token should be the parentheses 
+  * [x] Fix text bounds of parenthesized expressions. For now, a parenthesized expression's text span is only the span of the innermost expr, but the first and last token should be the parentheses -> fixed via [cf43a6f18e3](https://github.com/pmd/pmd/commit/cf43a6f18e38ed3e81e839d5fa6fbaf3881d007d)
   * [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
 
     <details>
