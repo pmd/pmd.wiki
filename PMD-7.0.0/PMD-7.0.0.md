@@ -148,6 +148,7 @@ This includes changes to the AST.
     *   Rhino update
 *   Apex
     *   make `ApexNode.getNode()` package-private
+    *   [#1937 [apex] Apex should only have a single RootNode](https://github.com/pmd/pmd/issues/1937)
     *   On `ASTLiteralExpression.getLiteralType()`, we expose a Jorje-internal Enum. Using this, makes the rule again dependent on jorje. Same with `ASTBooleanExpression.getOperator()`.
     *   the class `apex.rule.security.Helper` provides many utility methods for generating a fully qualified name of variables, fields, methods. They use the format "<defining_type>:<name>". I'm wondering, whether this actually works here in PMD, if Class A references Class B, but we let parse the files separately. I guess, the parser then doesn't resolve this?
     *   Expose the "definingType" on the AbstractApexNode: Each jorje node has a reference to its defining type, which holds information about the compilation unit name.
