@@ -71,6 +71,13 @@ pull requests later for your fix.
     $ ./mvnw clean verify
     ```
 
+    If your changes are only within one module (e.g. pmd-apex or pmd-java), then it is sufficient to only execute this 
+    module. In order to rebuild only pmd-apex, execute this command:
+
+    ``` shell
+    $ ./mvnw clean verify -pl pmd-apex
+    ```
+
     We recommend to read the [[Setup IDE]] documentation and [Building PMD from source](https://pmd.github.io/latest/pmd_devdocs_building.html), which explains how to prepare
     your local development environment in order to work on PMD.
 
