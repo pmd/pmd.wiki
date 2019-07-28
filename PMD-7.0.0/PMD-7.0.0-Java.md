@@ -103,7 +103,6 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888) (in 'Tasks/Other Java-specific tasks' and 'Tasks/TypeNode related')
 * [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890) (in 'Tasks/Expression-related')
 * [ ] [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897) (in 'Tasks/Other Java-specific tasks')
   
@@ -638,7 +637,7 @@ Those have been ready for a super long time and will enable work to progress fas
     </details> 
 
     
-* [ ] :fire: Remove the Name node in imports and package declaration,  (refs [#1888](https://github.com/pmd/pmd/pull/1888))
+* [x] Remove the Name node in imports and package declaration,  (refs [#1888](https://github.com/pmd/pmd/pull/1888))
  
     <details>
       <summary>Why it makes sense...</summary>

@@ -8,6 +8,7 @@
 * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
 * [Type and ReferenceType](#type-and-referencetype)
 * [Annotation nesting](#annotation-nesting)
+* [Import and Package declarations](#import-and-package-declarations)
 
 ### Array changes
 
@@ -574,4 +575,63 @@ EnumBody
 </td></tr>
 
 
+</table>
+
+### Import and Package declarations
+* What: Remove the Name node in imports and package declaration nodes.
+* Why: Name is a TypeNode, but it's equivalent to AmbiguousName in that it describes *nothing* about what it represents. The name in an import may represent a method name, a type name, a field name... It's too ambiguous to treat in the parser and could just be the image of the import, or package, or module.
+* [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+import java.util.ArrayList;
+import static java.util.Comparator.reverseOrder;
+import java.util.*;
+```
+
+</td><td>
+
+```
+ImportDeclaration
+  + Name "java.util.ArrayList"
+ImportDeclaration[@Static=true()]
+  + Name "java.util.Comparator.reverseOrder"
+ImportDeclaration[@ImportOnDemand=true()]
+  + Name "java.util"
+```
+
+</td><td>
+
+```
+ImportDeclaration "java.util.ArrayList"
+ImportDeclaration[@Static=true()] "java.util.Comparator.reverseOrder"
+ImportDeclaration[@ImportOnDemand=true()] "java.util"
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+package com.example.tool;
+```
+
+</td>
+<td>
+
+```
+PackageDeclaration
+  + Name "com.example.tool"
+```
+
+</td>
+<td>
+
+```
+PackageDeclaration "com.example.tool"
+```
+
+</td></tr>
 </table>
