@@ -124,6 +124,17 @@ TODO
     * The current `getUserData` would map naturally to this new system. 
     * This makes the AST "extensible" externally by our internal subsystems, and by external tools (eg designer)
 
+*   Consider introducing a real "RootNode" kind of node type. In Java we have now (in PMD 7 java-grammar) both
+    a `ASTCompilationUnit` and a `getRootNode()` method. Apex has multiple root nodes (see [#1937 [apex] Apex
+    should only have a single RootNode](https://github.com/pmd/pmd/issues/1937). In PLSQL, I've implemented a way
+    to get hold of the complete source code of the analyzed file. In that case, this root node
+    might be a file node "FileNode" (however, the analyzed source code does not need to originate from files only,
+    it could also be downloaded from the web or from a database).
+    *   Each language should have only one node type, that serves a a root node.
+    *   It might be a "virtual"/"artificial" node like "CompilationUnit". Maybe the name should be
+        something like "CodeUnit", "AnalyzedCodeUnit". It is the "thing" on which PMD operates,
+        the "DataSource".
+
 ## Metrics API
 
 *   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
