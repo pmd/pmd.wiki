@@ -138,7 +138,9 @@ TODO
 *   Which methods should we expose on the AST classes? Currently we have these **jjt\*** methods like
     `jjtAddChild()`, `jjtClose()`, `jjtGetParent()`, ... . While we definitely need to have methods to traverse
     the tree (getParent(), getChild(int)), they probably shouldn't be called that way. It's PMD's AST API, not
-    javacc/jtree.
+    javacc/jjtree.
+    If the methods are needed by jjtree, then maybe we can make them package-private. Probably needs adjustment
+    of the generator/ant script.
 
 *   AbstractNode is becoming completely irrelevant, each language implementation is only using a different subset
     of the fields.
@@ -153,6 +155,9 @@ TODO
     so that these four `int` fields are redundant.
     
     With Java 8, we can use default methods and so AbstractNode is more and more useless.
+
+*   Deprecate `getImage()`, introduce getters with speaking names, like `getVariableName()`, `getMethodName()`,
+    `getLiteralAsString()`.
     
     Note: The Designer will need some way to "pretty print" the nodes for the tree view. Maybe we need to provide
     some kind of "NamingService", that each language can provide. The default implementation could just use
