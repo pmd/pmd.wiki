@@ -11,6 +11,7 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 *   [Support Language Server Protocol](#support-language-server-protocol)
 *   [Multifile Analysis](#multifile-analysis)
 *   [Complete type resolution for Java](#complete-type-resolution-for-java)
+*   [Language Server Protocol](#language-server-protocol)
 
 
 # Add Support for TypeScript
@@ -106,6 +107,25 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 
 *   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
 *   [Andreas Dangel](https://github.com/adangel)
+
+# Language Server Protocol
+
+Probably not usable by pmd, since the protocol's abstraction level is text positions & files
+(very IDE-oriented, goal is to hide everything about AST and semantics inside the server, away from IDE).
+
+However, PMD could be **embedded into a language server** to provide linting results.
+
+This is described eg. in https://www.eclipse.org/community/eclipse_newsletter/2017/may/article1.php:
+
+> We started dogfooding the protocol with what we called linter language servers. A linter language server
+> responds to requests to lint a file and returns a set of detected warnings and errors. We wanted to lint
+> a file as the user edits in a document which means that VS Code will emit many linting requests during
+> an editor session. We therefore wanted to keep a server up and running so that we did not need to start
+> a new linting process for each user edit.
+
+That would make it easier to provide PMD for multiple different IDEs (maybe).
+
+
 
 # Template
 
