@@ -135,6 +135,31 @@ TODO
         something like "CodeUnit", "AnalyzedCodeUnit". It is the "thing" on which PMD operates,
         the "DataSource".
 
+*   Which methods should we expose on the AST classes? Currently we have these **jjt\*** methods like
+    `jjtAddChild()`, `jjtClose()`, `jjtGetParent()`, ... . While we definitely need to have methods to traverse
+    the tree (getParent(), getChild(int)), they probably shouldn't be called that way. It's PMD's AST API, not
+    javacc/jtree.
+
+*   AbstractNode is becoming completely irrelevant, each language implementation is only using a different subset
+    of the fields.
+    
+    Eg. the "id" of a node is widely misunderstood in all our codebase as something that must be unique for each
+    node (see the number of tests that create nodes manually with an ID of zero or one), but it's just something
+    that JJTree forces on us to select the xpath name of a node. Non-jjtree implementations don't need it,
+    and JJTree could just as well be passing the string directly. Meaning, that has nothing to do on the interface.
+    
+    Wrapper implementations delegate most state to the underlying node and don't make use of the fields.
+    Even some JJTree ASTs delegate their text positions to their tokens (new Java grammar),
+    so that these four `int` fields are redundant.
+    
+    With Java 8, we can use default methods and so AbstractNode is more and more useless.
+    
+    Note: The Designer will need some way to "pretty print" the nodes for the tree view. Maybe we need to provide
+    some kind of "NamingService", that each language can provide. The default implementation could just use
+    `toString()`, but languages could return more info for specific nodes, like for VariableDeclarationId the
+    variable name.
+
+
 ## Metrics API
 
 *   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
