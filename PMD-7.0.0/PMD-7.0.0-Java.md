@@ -170,7 +170,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
   * Operator nodes:
     *   [x] Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
-    *   [ ] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
+    *   [x] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
         which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
         to PMD 7. This means, the new methods `getOp()` will be removed again.
     *   [ ] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness
@@ -586,13 +586,10 @@ Those have been ready for a super long time and will enable work to progress fas
 *   [ ] ASTCastExpression (hasIntersectionType()) - no direct replacement
 *   [ ] ASTClassOrInterfaceType (isArray() and getArrayDepth())
 *   [ ] ASTEnumConstant (getQualifiedName())
-*   [ ] ASTEqualityExpression (constructor, getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTMarkerAnnotation (getAnnotationName())
-*   [ ] ASTMultiplicativeExpression (getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTNormalAnnotation (getAnnotationName())
-*   [ ] ASTShiftExpression (getOperator()) - need to use getOp with PMD 7.
 *   [ ] ASTSingleMemberAnnotation (getAnnotationName())
-*   [ ] ASTImportDeclaration (getPackage())
+*   [x] ASTImportDeclaration (getPackage() - 295759456dacef)
 
 <details>
 
@@ -613,8 +610,7 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTPrimarySuffix
     *   ASTPostfixExpression :fire: 
     *   ASTTypeArgument
-    *   ASTTypeBound :fire: 
-    *   ASTUnaryExpression (method getOperator())
+    *   ASTTypeBound
     *   ASTUnaryExpressionNotPlusMinus
     *   ASTVariableInitializer
     *   ASTWildcardBounds
