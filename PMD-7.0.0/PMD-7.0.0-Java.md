@@ -173,7 +173,62 @@ Those have been ready for a super long time and will enable work to progress fas
     *   [ ] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
         which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
         to PMD 7. This means, the new methods `getOp()` will be removed again.
-    *   [ ] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869)
+    *   [ ] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness
+
+    <details>
+      <summary>About left-recursiveness</summary>
+
+      Sensible solution would be to make AdditiveExpression be parsed completely left-recursively, but then, it looks weird that all other binary expressions are not left-recursive…
+      The problem also arises for operators `&`, `|`, `^`, which may be boolean non-shortcut expressions or numeric bitwise expressions
+      
+      ### Arguments for left recursiveness:
+      
+      * Preserve all intermediary type resolution results, because of numeric promotion -> the whole point of #497
+      * AST is JLS-like, easier to document (we don’t have to explain “sometimes it’s left-recursive and sometimes not”)
+      * Easier mapping of type resolution algorithms from the JLS
+      * Stronger contract for binary expressions: all can present the same interface:
+
+      ``` 
+      getLhs() : ASTExpression
+      getRhs() : ASTExpression
+      getOperator() : BinaryOp
+      ```
+
+      * **Classpath independent**
+        * Users should configure their tool correctly anyway
+        * But eg the structure should be not too different between a no-classpath designer and a real run with classpath
+
+      ### Arguments against:
+      
+      * Not super intuitive
+      * Breaks away from previous AST structure, needs to be relearned
+      * Needs more tooling for some use cases: Eg how to catch a string concat statement like `a =  …  + a + …;` (taken from AvoidConcatInLoop #1932)
+
+        * In Java we can imagine the following method for ASTAdditiveExpression which yields all operands that are added with the same operator: `operandStream(): NodeStream<ASTExpression>`
+        * Eg for `<a + b + c * d>`, operandStream returns `Stream.of(<a>, <b>, <c*d>)`. So you can do eg:
+
+        ```java
+          additiveExpr.operandStream()
+                            .filter(ASTVariableReference.class)
+                            .any(ref -> ref.getName().equals(“a”))
+        ```
+
+          * However in XPath it’s less trivial.. We’d have to provide access to the node stream with a function:
+            * Old way, with flat additive expr: 
+
+        ```java
+        AdditiveExpression[@Operator=”+”]/VariableReference[@Image = “a”]
+        ```
+
+          New way:
+
+        ```java
+        AdditiveExpression[@Operator=”+”]
+          [pmd-java:operandsOf(.)/self::VariableReference[@Image = “a”]]
+        ```
+
+    </details>
+
 
 
   <details>
