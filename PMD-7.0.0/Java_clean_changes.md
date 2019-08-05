@@ -9,7 +9,7 @@
 * [Type and ReferenceType](#type-and-referencetype)
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
-* [Merge different increment/decrement expressions](#merge-different-increment-decrement-expressions)
+* [Merge different increment/decrement expressions](#merge-different-increment-and-decrement-expressions)
 
 ### Array changes
 
@@ -637,7 +637,7 @@ PackageDeclaration "com.example.tool"
 </td></tr>
 </table>
 
-### Merge different increment/decrement expressions
+### Merge different increment and decrement expressions
 * What: Merge different AST node types of increment/decrement and post/prefix expressions
 * Why: The 3 nodes are asymmetric. Most usages of those classes don't care about the different node
   type and try to get all of them.
