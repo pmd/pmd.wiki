@@ -9,6 +9,7 @@
 * [Type and ReferenceType](#type-and-referencetype)
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
+* [Merge different increment/decrement expressions](#merge-different-increment-decrement-expressions)
 
 ### Array changes
 
@@ -631,6 +632,72 @@ PackageDeclaration
 
 ```
 PackageDeclaration "com.example.tool"
+```
+
+</td></tr>
+</table>
+
+### Merge different increment/decrement expressions
+* What: Merge different AST node types of increment/decrement and post/prefix expressions
+* Why: The 3 nodes are asymmetric. Most usages of those classes don't care about the different node
+  type and try to get all of them.
+* [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+++a;
+--b;
+c++;
+d--;
+```
+
+</td><td>
+
+```
+StatementExpression
+  + PreIncrementExpression
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "a"
+StatementExpression
+  + PreDecrementExpression
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "b"
+StatementExpression
+  + PostfixExpression "++"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "c"
+StatementExpression
+  + PostfixExpression "--"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "d"
+```
+
+</td><td>
+
+```
+StatementExpression
+  + IncrementExpression[@Prefix=true()][@Increment=true()]
+    + PrimaryExpression
+      + AmbiguousName "a"
+StatementExpression
+  + IncrementExpression[@Prefix=true()][@Increment=false()]
+    + PrimaryExpression
+      + AmbiguousName "b"
+StatementExpression
+  + IncrementExpression[@Prefix=false()][@Increment=true()]
+    + PrimaryExpression
+      + AmbiguousName "c"
+StatementExpression
+  + IncrementExpression[@Prefix=false()][@Increment=false()]
+    + PrimaryExpression
+      + AmbiguousName "d"
 ```
 
 </td></tr>
