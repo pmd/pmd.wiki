@@ -604,17 +604,20 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTAssignmentOperator
     *   ASTMemberSelector
     *   ASTMemberValuePairs
-    *   ASTPreIncrementExpression :fire: 
-    *   ASTPreDecrementExpression :fire: 
     *   ASTPrimaryPrefix
     *   ASTPrimarySuffix
-    *   ASTPostfixExpression :fire: 
+    *   ASTResources
     *   ASTTypeArgument
     *   ASTTypeBound
     *   ASTUnaryExpressionNotPlusMinus
     *   ASTVariableInitializer
     *   ASTWildcardBounds
     *   JavaParserVisitorReducedAdapter
+
+*   List of classes, that are removed with PMD 7: :fire:
+    *   ASTPreIncrementExpression
+    *   ASTPreDecrementExpression
+    *   ASTPostfixExpression
 
 *   [ ] Document in Javadoc and next major development, that these classes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
 
