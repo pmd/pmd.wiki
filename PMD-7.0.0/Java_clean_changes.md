@@ -684,20 +684,16 @@ StatementExpression
 ```
 StatementExpression
   + IncrementExpression[@Prefix=true()][@Increment=true()]
-    + PrimaryExpression
-      + AmbiguousName "a"
+    + VariableAccess "a"
 StatementExpression
   + IncrementExpression[@Prefix=true()][@Increment=false()]
-    + PrimaryExpression
-      + AmbiguousName "b"
+    + VariableAccess "b"
 StatementExpression
   + IncrementExpression[@Prefix=false()][@Increment=true()]
-    + PrimaryExpression
-      + AmbiguousName "c"
+    + VariableAccess "c"
 StatementExpression
   + IncrementExpression[@Prefix=false()][@Increment=false()]
-    + PrimaryExpression
-      + AmbiguousName "d"
+    + VariableAccess "d"
 ```
 
 </td></tr>
