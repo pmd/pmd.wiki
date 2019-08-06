@@ -10,6 +10,7 @@
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
 * [Merge different increment/decrement expressions](#merge-different-increment-and-decrement-expressions)
+* [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 
 ### Array changes
 
@@ -694,6 +695,96 @@ StatementExpression
 StatementExpression
   + IncrementExpression[@Prefix=false()][@Increment=false()]
     + VariableAccess "d"
+```
+
+</td></tr>
+</table>
+
+### Improve try-with-resources grammar
+* What: The AST representation of a try-with-resources statement has been simplified.
+  It uses now LocalVariableDeclaration unless it is a concise try-with-resources grammar.
+* Why: Simpler integration try-with-resources into symboltable and type resolution.
+* [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+try (InputStream in = new FileInputStream(); OutputStream out = new FileOutputStream();) { }
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceSpecification
+    + Resources
+      + Resource
+        + Type
+          + ReferenceType
+            + ClassOrInterfaceType "InputStream"
+        + VariableDeclaratorId "in"
+        + Expression
+          + ...
+      + Resource
+        + Type
+          + ReferenceType
+            + ClassOrInterfaceType "OutputStream"
+        + VariableDeclaratorId "in"
+        + Expression
+          + ...
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceList[@TrailingSemiColon=true()]
+    + Resource[@ConciseResource=false()]
+      + LocalVariableDeclaration
+        + Type
+        + VariableDeclarator
+          + VariableDeclaratorId "in"
+          + ConstructorCall
+            + ClassOrInterfaceType
+            + ArgumentList
+    + Resource[@ConciseResource=false()]
+      + LocalVariableDeclaration
+        + Type
+        + VariableDeclarator
+          + VariableDeclaratorId "in"
+          + ConstructorCall
+            + ClassOrInterfaceType
+            + ArgumentList
+
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+InputStream in = new FileInputStream();
+try (in) {}
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceSpecification
+    + Resources
+      + Resource
+        + Name "in"
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceList[@TrailingSemiColon=false()]
+    + Resource[@ConciseResource=true()]
+      + VariableAccess[@VariableName='in']
 ```
 
 </td></tr>

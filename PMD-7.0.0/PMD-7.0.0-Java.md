@@ -103,9 +103,6 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890) (in 'Tasks/Expression-related')
-* [ ] [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897) (in 'Tasks/Other Java-specific tasks')
-  
 
 Those have been ready for a super long time and will enable work to progress faster:
 
@@ -148,7 +145,7 @@ Those have been ready for a super long time and will enable work to progress fas
       *   Something like "SwitchLabeledStatementGroup"?
     </details>
 
-  * [ ] :fire: Merge different increment/decrement expressions [#1890](https://github.com/pmd/pmd/pull/1890)
+  * [x] Merge different increment/decrement expressions [#1890](https://github.com/pmd/pmd/pull/1890)
 
   * [ ] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
 
@@ -619,6 +616,9 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTPreDecrementExpression
     *   ASTPostfixExpression
 
+*   List of renamed AST classes:
+    *   ASTResourceSpecification -> ASTResourceList
+
 *   [ ] Document in Javadoc and next major development, that these classes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
 
 #### Nodes that are moved from class to interface
@@ -662,8 +662,8 @@ Those have been ready for a super long time and will enable work to progress fas
  
     </details>
 
-* [ ] :fire: Improve try-with-resources grammar (refs [#1897](https://github.com/pmd/pmd/pull/1897))
-    
+* [x] Improve try-with-resources grammar (refs [#1897](https://github.com/pmd/pmd/pull/1897))
+
     <details>
 
     PR summary:
