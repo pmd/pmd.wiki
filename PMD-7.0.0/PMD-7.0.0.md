@@ -60,6 +60,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
             *   properties… on the command line
             *   deprecate properties? renderer properties should be private, implementation detail.
             *   Proper handling of charset/encoding
+            *   [#1962 [core] Simplify Report API](https://github.com/pmd/pmd/issues/1962)
         *   CLI
             *   I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
             *   [#1445 Allow CLI to take globs as parameters](https://github.com/pmd/pmd/issues/1445)
