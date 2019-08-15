@@ -103,6 +103,11 @@ Plan:
 
 ## Work in Progress :fire:
 
+* [ ] [#1979 [java] Make binary operators left-recursive](https://github.com/pmd/pmd/pull/1979) (in 'Tasks/Expression-related')
+
+* [ ] [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980) (in 'Tasks/Other Java-specific tasks')
+
+* [ ] [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981) (in 'Tasks/Expression-related')
 
 Those have been ready for a super long time and will enable work to progress faster:
 
@@ -129,6 +134,7 @@ Those have been ready for a super long time and will enable work to progress fas
   * [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
   * [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
   * [x] Fix text bounds of parenthesized expressions. For now, a parenthesized expression's text span is only the span of the innermost expr, but the first and last token should be the parentheses -> fixed via [cf43a6f18e3](https://github.com/pmd/pmd/commit/cf43a6f18e38ed3e81e839d5fa6fbaf3881d007d)
+  * [ ] :fire: [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981)
   * [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
 
     <details>
@@ -170,7 +176,7 @@ Those have been ready for a super long time and will enable work to progress fas
     *   [x] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
         which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
         to PMD 7. This means, the new methods `getOp()` will be removed again.
-    *   [ ] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness
+    *   [ ] :fire: [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness (refs [#1979](https://github.com/pmd/pmd/pull/1979))
 
     <details>
       <summary>About left-recursiveness</summary>
@@ -700,7 +706,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
     </details> 
 
-* [ ] Sorting out receiver parameters: Deal with ExplicitReceiverParameters explicitly in the grammar
+* [ ] :fire: Sorting out receiver parameters: Deal with ExplicitReceiverParameters explicitly in the grammar (refs [#1980](https://github.com/pmd/pmd/pull/1980))
 
     <details>
   
