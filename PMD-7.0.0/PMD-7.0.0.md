@@ -142,6 +142,7 @@ This includes changes to the AST.
         *   [AvoidFinalLocalVariable](https://pmd.github.io/latest/pmd_rules_java_codestyle.html#avoidfinallocalvariable):
             Deprecate because it does not make much sense. See discussion at [#1482](https://github.com/pmd/pmd/pull/1482) and [#811](https://github.com/pmd/pmd/issues/811).
         *   [SimplifyStartsWith](https://pmd.github.io/latest/pmd_rules_java_performance.html#simplifystartswith): This might not be a performance benefit anymore. The suggested code is not only to so readable but also prone to IndexOutOfBounds - see [#1868](https://github.com/pmd/pmd/issues/1868).
+        *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
 *   PLSQL
     *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
     *   Document+Test DBURI data source possibility
@@ -153,6 +154,7 @@ This includes changes to the AST.
     *   On `ASTLiteralExpression.getLiteralType()`, we expose a Jorje-internal Enum. Using this, makes the rule again dependent on jorje. Same with `ASTBooleanExpression.getOperator()`.
     *   the class `apex.rule.security.Helper` provides many utility methods for generating a fully qualified name of variables, fields, methods. They use the format "<defining_type>:<name>". I'm wondering, whether this actually works here in PMD, if Class A references Class B, but we let parse the files separately. I guess, the parser then doesn't resolve this?
     *   Expose the "definingType" on the AbstractApexNode: Each jorje node has a reference to its defining type, which holds information about the compilation unit name.
+    *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
 *   Quickstart rulesets / use case rulesets
 
 ## Internal Improvements
