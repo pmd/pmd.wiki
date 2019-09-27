@@ -103,11 +103,9 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#1979 [java] Make binary operators left-recursive](https://github.com/pmd/pmd/pull/1979) (in 'Tasks/Expression-related')
 
-* [ ] [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980) (in 'Tasks/Other Java-specific tasks')
 
-* [ ] [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981) (in 'Tasks/Expression-related')
+* [ ] [#2034 [java] Align method and constructor declaration grammar](https://github.com/pmd/pmd/pull/2034) (in 'Tasks/Other Java-specific tasks')
 
 Those have been ready for a super long time and will enable work to progress faster:
 
@@ -134,7 +132,7 @@ Those have been ready for a super long time and will enable work to progress fas
   * [x] [#1857 [java] Make ClassLiteral not an ASTLiteral](https://github.com/pmd/pmd/pull/1857)
   * [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
   * [x] Fix text bounds of parenthesized expressions. For now, a parenthesized expression's text span is only the span of the innermost expr, but the first and last token should be the parentheses -> fixed via [cf43a6f18e3](https://github.com/pmd/pmd/commit/cf43a6f18e38ed3e81e839d5fa6fbaf3881d007d)
-  * [ ] :fire: [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981)
+  * [x] [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981)
   * [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
 
     <details>
@@ -176,7 +174,7 @@ Those have been ready for a super long time and will enable work to progress fas
     *   [x] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
         which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
         to PMD 7. This means, the new methods `getOp()` will be removed again.
-    *   [ ] :fire: [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness (refs [#1979](https://github.com/pmd/pmd/pull/1979))
+    *   [x] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness (refs [#1979](https://github.com/pmd/pmd/pull/1979))
 
     <details>
       <summary>About left-recursiveness</summary>
@@ -315,7 +313,6 @@ Those have been ready for a super long time and will enable work to progress fas
 
    </details>
 
-* [ ] Add documentation for ClassOrInterfaceTypeNesting to next_major_development from [[Java_clean_changes]]. 
 * [x] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
 
 * [ ] Use ArrayTypeDim in the other contexts it can appear in
@@ -409,6 +406,9 @@ Those have been ready for a super long time and will enable work to progress fas
         * Eg in `String[]`, the component type is represented by the ClassOrInterfaceType
         * But in `String[][]`, there is no node representing the component type `String[]` , since `[][]` are flat.
         * So maybe we should represent array types like the following:
+
+  Edit: this is impossible, array types are not left-recursive in that way. Extra dimensions nest more closely.
+  Eg `int @A[]  f @B[];`, the type of `f` is `int @B[] @A[]`, not `int @A[] @B[]`, see https://docs.oracle.com/javase/specs/jls/se11/html/jls-10.html#jls-10.2
 
   <table>
   <tr><th>Code</th><th>Old AST</th><th>Current 7.0 AST</th><th>Proposed representation</th></tr>
@@ -539,7 +539,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
 * [ ] Make those nodes unimplement TypeNode:
   * [ ] CompilationUnit
-  * [ ] :fire: ImportDeclaration (refs [#1888](https://github.com/pmd/pmd/pull/1888))
+  * [x] ImportDeclaration (refs [#1888](https://github.com/pmd/pmd/pull/1888))
   * [ ] FieldDeclaration (refs [#910](https://github.com/pmd/pmd/issues/910))
 * [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
 * [ ] Fix [#905 [java] Add new node for anonymous class declaration](https://github.com/pmd/pmd/issues/905)
@@ -607,6 +607,7 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTAssignmentOperator
     *   ASTMemberSelector
     *   ASTMemberValuePairs
+    *   ASTMethodDeclarator
     *   ASTPrimaryPrefix
     *   ASTPrimarySuffix
     *   ASTResources
@@ -615,9 +616,10 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTUnaryExpressionNotPlusMinus
     *   ASTVariableInitializer
     *   ASTWildcardBounds
+    *   ASTAnnotationMethodDeclaration
     *   JavaParserVisitorReducedAdapter
-
-*   List of classes, that are removed with PMD 7: :fire:
+    
+*   List of classes, that are already removed on the 7.0 branch:
     *   ASTPreIncrementExpression
     *   ASTPreDecrementExpression
     *   ASTPostfixExpression
@@ -686,7 +688,7 @@ Those have been ready for a super long time and will enable work to progress fas
     </details>
 
 
-* [ ] Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.
+* [ ] :fire: Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.  (refs [#2034](https://github.com/pmd/pmd/pull/2034))
 
     <details>
       <summary>Why it makes sense...</summary>
@@ -706,7 +708,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
     </details> 
 
-* [ ] :fire: Sorting out receiver parameters: Deal with ExplicitReceiverParameters explicitly in the grammar (refs [#1980](https://github.com/pmd/pmd/pull/1980))
+* [x] Sorting out receiver parameters: Deal with ExplicitReceiverParameters explicitly in the grammar (refs [#1980](https://github.com/pmd/pmd/pull/1980))
 
     <details>
   
@@ -716,7 +718,8 @@ Those have been ready for a super long time and will enable work to progress fas
   
     </details>
 
-* [ ] Remove ASTMethodDeclarator
+* [ ] :fire: Align method and constructor declaration grammar (refs [#2034](https://github.com/pmd/pmd/pull/2034))
+* [ ] :fire: Remove ASTMethodDeclarator (refs [#2034](https://github.com/pmd/pmd/pull/2034))
 
   <details>
       The info should be added directly to ASTMethodDeclaration. This is because, the node isn't even shared with AnnotationMethodDeclaration, so it only introduces inconsistencies.
