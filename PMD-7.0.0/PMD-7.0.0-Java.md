@@ -760,6 +760,7 @@ Those have been ready for a super long time and will enable work to progress fas
 
 * [ ] Externalise suppression, eg with a `Suppressor` interface, to isolate the AST from rules
   * That can use rule category and tags, eg use tag information to know, which rules to suppress with "unused", etc.
+  * Java impl. is now `AnnotationSuppressionUtil`, see [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927)
 
 
 * [ ] Split `AbstractNode` to not force the root class to have `beginLine`, `endLine`, etc fields 

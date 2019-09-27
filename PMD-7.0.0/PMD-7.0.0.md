@@ -118,6 +118,10 @@ This includes changes to the AST.
         * [ ]   XPath support for Antlr based grammars
         * [ ]   Unit tests for Antlr support
         * [ ]   Documentation
+    *   Support for language agnostic suppression mechanism (like `@SuppressWarning('abc')`). This applies
+        at least for Java and Apex.
+        * See [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927) (`AnnotationSuppressionUtil`)
+        * Could use rule tags/category information?
 
 *   Java
     *   Grammar changes: see [[Java changes|PMD-7.0.0-Java]]
@@ -155,6 +159,7 @@ This includes changes to the AST.
     *   the class `apex.rule.security.Helper` provides many utility methods for generating a fully qualified name of variables, fields, methods. They use the format "<defining_type>:<name>". I'm wondering, whether this actually works here in PMD, if Class A references Class B, but we let parse the files separately. I guess, the parser then doesn't resolve this?
     *   Expose the "definingType" on the AbstractApexNode: Each jorje node has a reference to its defining type, which holds information about the compilation unit name.
     *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
+    *   AnnotationSuppressionUtil, similar like [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927), since `CanSuppressWarnings` is deprecated.
 *   Quickstart rulesets / use case rulesets
 
 ## Internal Improvements
