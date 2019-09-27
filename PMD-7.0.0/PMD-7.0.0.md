@@ -101,6 +101,10 @@ Is this maybe part of language module api?
     *   Usage of [plantuml](http://en.plantuml.com/), e.g. via https://github.com/yegor256/jekyll-plantuml
 * See also https://github.com/pmd/pmd/wiki/Roadmap-and-future-directions#better-documentation
 *   More concrete examples/use cases, e.g. `-min` cli parameter.
+*   Compatibility Notes PMD 6 -> PMD 7:
+    *   For the statistical rules (like NcssCount, ExcessivePackageBodyLineCount, ...) the parameter "minimum"
+        is now an integer and not a decimal anymore. See [#2005](https://github.com/pmd/pmd/pull/2005),
+        [#1772](https://github.com/pmd/pmd/pull/1772), [#1750](https://github.com/pmd/pmd/pull/1750).
 
 ## Language Specific Improvements
 This includes changes to the AST.
