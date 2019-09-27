@@ -126,6 +126,7 @@ This includes changes to the AST.
         at least for Java and Apex.
         * See [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927) (`AnnotationSuppressionUtil`)
         * Could use rule tags/category information?
+        * See also [#1900 [java] Full @SuppressWarnings support](https://github.com/pmd/pmd/issues/1900)
 
 *   Java
     *   Grammar changes: see [[Java changes|PMD-7.0.0-Java]]

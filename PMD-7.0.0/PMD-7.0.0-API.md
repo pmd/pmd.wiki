@@ -164,6 +164,8 @@ TODO
     `toString()`, but languages could return more info for specific nodes, like for VariableDeclarationId the
     variable name.
 
+*   The methods "testingOnly..." must be removed.
+
 
 ## Metrics API
 
