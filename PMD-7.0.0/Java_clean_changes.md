@@ -12,6 +12,7 @@
 * [Merge different increment/decrement expressions](#merge-different-increment-and-decrement-expressions)
 * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
+* [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
 
 ### Array changes
 
@@ -845,3 +846,49 @@ Expression
 
 </td></tr>
 </table>
+
+### New node for explicit receiver parameter
+What: A separate node type `ReceiverParameter` is introduced to differentiate it from formal parameters.
+Why: A receiver parameter is not a formal parameter, even though it looks like one: it doesn't declare a variable,
+and doesn't affect the arity of the method or constructor. It's so rarely used that giving it its own node avoids
+matching it by mistake and simplifies the API and grammar of the ubiquitous FormalParameter and VariableDeclaratorId.
+* [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+(@A Foo this, Foo other)
+```
+
+</td><td>
+
+```
+FormalParameters
+  + FormalParameter[@ReceiverParameter=true()]
+    + ClassOrInterfaceType
+       + Annotation "A"
+    + VariableDeclaratorId[@Image="this", @ReceiverParameter=true()]
+  + FormalParameter
+    + ClassOrInterfaceType
+    + VariableDeclaratorId "other"
+```
+
+</td><td>
+
+```
+FormalParameters
+  + ReceiverParameter
+    + ClassOrInterfaceType
+       + Annotation "A"
+  + FormalParameter
+    + ClassOrInterfaceType
+    + VariableDeclaratorId "other"
+```
+
+
+</td></tr>
+</table>
+
+
