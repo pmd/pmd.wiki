@@ -16,9 +16,10 @@
 
 ### Array changes
 
-What: Additional nodes `ArrayType`, `ArrayTypeDim`, `ArrayTypeDims`.
+What: Additional nodes `ArrayType`, `ArrayTypeDim`, `ArrayTypeDims`, `ArrayAllocation`.
 
 Why: Support annotated array types ([#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997))
+* [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981)
 
 Examples:
 
@@ -72,6 +73,84 @@ ArrayType
       + MarkerAnnotation "Annotation1"
     + ArrayTypeDim
       + MarkerAnnotation "Annotation2"
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+new int[2][]
+new @Bar int[3][2]
+new Foo[] { f, g }
+```
+
+</td><td>
+
+```
+AllocationExpression
+  + PrimitiveType "int"
+  + ArrayDimsAndInits
+    + Expression
+      + PrimaryExpression
+        + PrimaryPrefix
+          + Literal "2"
+AllocationExpression
+  + Annotation
+    + MarkerAnnotation
+      + Name "Bar"
+  + PrimitiveType "int"
+  + ArrayDimsAndInits
+    + Expression
+      + PrimaryExpression
+        + PrimaryPrefix
+          + Literal "3"
+    + Expression
+      + PrimaryExpression
+        + PrimaryPrefix
+          + Literal "2"
+AllocationExpression
+  + ClassOrInterfaceType "Foo"
+  + ArrayDimsAndInits
+    + ArrayInitializer
+      + VariableInitializer
+        + Expression
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Name "f"
+      + VariableInitializer
+        + Expression
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Name "g"
+```
+
+</td><td>
+
+```
+ArrayAllocation
+  + ArrayType
+    + PrimitiveType "int"
+    + ArrayDimensions
+      + ArrayDimExpr
+        + NumericLiteral "2"
+      + ArrayTypeDim
+ArrayAllocation
+  + ArrayType
+    + PrimitiveType "int"
+      + MarkerAnnotation "Bar"
+    + ArrayDimensions
+      + ArrayDimExpr
+        + NumericLiteral "3"
+      + ArrayDimExpr
+        + NumericLiteral "2"
+ArrayAllocation
+  + ArrayType
+    + ClassOrInterfaceType "Foo"
+    + ArrayDimensions
+      + ArrayTypeDim
+  + ArrayInitializer
+    + VariableAccess "f"
+    + VariableAccess "g"
 ```
 
 </td></tr>
