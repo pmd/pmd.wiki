@@ -11,6 +11,7 @@
 * [Import and Package declarations](#import-and-package-declarations)
 * [Merge different increment/decrement expressions](#merge-different-increment-and-decrement-expressions)
 * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
+* [Binary operators are left-recursive](#binary-operators-are-left-recursive)
 
 ### Array changes
 
@@ -785,6 +786,61 @@ TryStatement
   + ResourceList[@TrailingSemiColon=false()]
     + Resource[@ConciseResource=true()]
       + VariableAccess[@VariableName='in']
+```
+
+</td></tr>
+</table>
+
+### Binary operators are left-recursive
+* What: For each operator, there were separate AST nodes (like AdditiveExpression, AndExpression, ...).
+These are now unified into a `InfixExpression`, which gives access to the operator via `getOperator()`
+and to the operands (`getLhs()`, `getRhs()`). Additionally, the resulting AST is not flat anymore,
+but a more structured tree.
+* Why: Having different AST node types doesn't add information, that the operator doesn't already provide.
+The new structure as a result, that the expressions are now parsed left recursive, makes the AST more JLS-like.
+This makes it easier for the type mapping algorithms. It also provides the information, which operands are
+used with which operator. This information was lost if more than 2 operands where used and the tree was
+flattened with PMD 6.
+* [#1979 [java] Make binary operators left-recursive](https://github.com/pmd/pmd/pull/1979)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+int i = 1 * 2 * 3 % 4;
+```
+
+</td><td>
+
+```
+Expression
+  + MultiplicativeExpression "%"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "1"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "2"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "3"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "4"
+```
+
+</td><td>
+
+```
+Expression
+  + InfixExpression[@Operator='MOD']
+    + InfixExpression[@Operator='MUL']
+      + InfixExpression[@Operator='MUL']
+        + NumericLiteral[@IntLiteral=true()][@ValueAsInt=1]
+        + NumericLiteral[@ValueAsInt=2]
+      + NumericLiteral[@ValueAsInt=3]
+    + NumericLiteral[@ValueAsInt=4]
 ```
 
 </td></tr>
