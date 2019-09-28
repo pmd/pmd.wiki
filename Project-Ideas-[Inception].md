@@ -24,7 +24,7 @@ See <https://sourceforge.net/p/pmd/bugs/1137/>
 
 # Dead Code Detection
 
-Stumbled across [DCD](https://github.com/pmd/pmd/blob/master/pmd-core/src/main/java/net/sourceforge/pmd/dcd/DCD.java) - maybe worth to put forward?
+PMD used to have a non-working embryo for a dead code detector ([DCD](https://github.com/pmd/pmd/blob/bda77805d31b44cea0680b769d655b2c7a44197d/pmd-core/src/main/java/net/sourceforge/pmd/dcd/DCD.java)). This  has been removed for 7.0.0, as nobody had worked on it for over a decade. The related feature request, containing some ideas about a possible reimplementation, is available at [#439](https://github.com/pmd/pmd/issues/439).
 
 **Expected outcome:**
 
