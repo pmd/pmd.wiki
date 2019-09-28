@@ -914,9 +914,9 @@ Expression
 
 ```
 Expression
-  + InfixExpression[@Operator='MOD']
-    + InfixExpression[@Operator='MUL']
-      + InfixExpression[@Operator='MUL']
+  + InfixExpression[@Operator='%']
+    + InfixExpression[@Operator='*']
+      + InfixExpression[@Operator='*']
         + NumericLiteral[@IntLiteral=true()][@ValueAsInt=1]
         + NumericLiteral[@ValueAsInt=2]
       + NumericLiteral[@ValueAsInt=3]
