@@ -605,9 +605,11 @@ Those have been ready for a super long time and will enable work to progress fas
     *   ASTArguments
     *   ASTArrayDimsAndInits
     *   ASTAssignmentOperator
+    *   ASTInstanceOfExpression
     *   ASTMemberSelector
     *   ASTMemberValuePairs
     *   ASTMethodDeclarator
+    *   ASTNameList
     *   ASTPrimaryPrefix
     *   ASTPrimarySuffix
     *   ASTResources
