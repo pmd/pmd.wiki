@@ -913,14 +913,13 @@ Expression
 </td><td>
 
 ```
-Expression
-  + InfixExpression[@Operator='%']
-    + InfixExpression[@Operator='*']
-      + InfixExpression[@Operator='*']
-        + NumericLiteral[@IntLiteral=true()][@ValueAsInt=1]
-        + NumericLiteral[@ValueAsInt=2]
-      + NumericLiteral[@ValueAsInt=3]
-    + NumericLiteral[@ValueAsInt=4]
+InfixExpression[@Operator='%']
+ + InfixExpression[@Operator='*']
+   + InfixExpression[@Operator='*']
+     + NumericLiteral[@ValueAsInt=1]
+     + NumericLiteral[@ValueAsInt=2]
+   + NumericLiteral[@ValueAsInt=3]
+ + NumericLiteral[@ValueAsInt=4]
 ```
 
 </td></tr>
@@ -944,7 +943,7 @@ matching it by mistake and simplifies the API and grammar of the ubiquitous Form
 </td><td>
 
 ```
-FormalParameters
+FormalParameters[@ParameterCount = 1]
   + FormalParameter[@ReceiverParameter=true()]
     + ClassOrInterfaceType
        + Annotation "A"
@@ -957,7 +956,7 @@ FormalParameters
 </td><td>
 
 ```
-FormalParameters
+FormalParameters[@ParameterCount = 1]
   + ReceiverParameter
     + ClassOrInterfaceType
        + Annotation "A"
