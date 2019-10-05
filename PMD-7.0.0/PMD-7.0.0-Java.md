@@ -103,15 +103,11 @@ Plan:
 
 ## Work in Progress :fire:
 
-
-
 * [ ] [#2034 [java] Align method and constructor declaration grammar](https://github.com/pmd/pmd/pull/2034) (in 'Tasks/Other Java-specific tasks')
 
 Those have been ready for a super long time and will enable work to progress faster:
 
 * [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622) (in 'Tasks/API-related')
-
-* [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796) (in 'Tasks/General improvements needed from core')
 
 * [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566) (No dedicated category yet, but described on the dependency graph)
 
@@ -153,28 +149,12 @@ Those have been ready for a super long time and will enable work to progress fas
 
   * [ ] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
 
-
-  * [ ] Document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
-    *    document left recursiveness when we're done discussing the semantic rewrite phase
-    *    write a summary of changes in the javadoc of the package, will be more accessible.
-
-
-  * [ ] In Javadoc: Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
-  
-  ```java
-      AdditiveExpression[@Operator="+"]
-      + NumericLiteral["1"]
-      + MultiplicativeExpression[@Operator="/"]
-        + NumericLiteral["2"]
-        + NumericLiteral["3"]
-  ```
-
   * Operator nodes:
     *   [x] Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
     *   [x] The methods `getOperator()` should not be deprecated. We'll change the return type from String to BinaryOp,
         which will be a breaking change on PMD 6, but is acceptable. There are anyway more changes to do when switching
         to PMD 7. This means, the new methods `getOp()` will be removed again.
-    *   [x] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness (refs [#1979](https://github.com/pmd/pmd/pull/1979))
+    *   [x] [Problems with String concat and + operators](https://github.com/pmd/pmd/issues/1661#issuecomment-507224869) -> try left recursiveness (refs [#1979](https://github.com/pmd/pmd/pull/1979), [#2039](https://github.com/pmd/pmd/pull/2039))
 
     <details>
       <summary>About left-recursiveness</summary>
@@ -583,6 +563,19 @@ Those have been ready for a super long time and will enable work to progress fas
     *   parsing
     *   rewrite ast / symbol table / disambiguation
     *   type resolution
+* [ ] Document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
+    *    document left recursiveness when we're done discussing the semantic rewrite phase
+    *    write a summary of changes in the javadoc of the package, will be more accessible.
+* [ ] In Javadoc: Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
+  
+  ```java
+      AdditiveExpression[@Operator="+"]
+      + NumericLiteral["1"]
+      + MultiplicativeExpression[@Operator="/"]
+        + NumericLiteral["2"]
+        + NumericLiteral["3"]
+  ```
+
 
 ### Deprecations due on PMD 6
 
@@ -756,7 +749,7 @@ Those have been ready for a super long time and will enable work to progress fas
 ### General improvements needed from core
 
 
-* [ ] :fire: [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796)
+* [x] [#1796 [core] Wire processing stages into SourceCodeProcessor ](https://github.com/pmd/pmd/issues/1796)
 
 * [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787) (e.g. `//*[nodeIsOfType(Expression)]`)
 
