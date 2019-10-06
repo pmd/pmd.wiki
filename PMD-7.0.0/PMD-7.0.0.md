@@ -36,6 +36,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
               plays well with multifile (only data available is
               in the nodes).
         * Dataflow api
+        * Custom Violation Suppressors (see [#2055](https://github.com/pmd/pmd/pull/2055))
     *   Rule ("adding custom rule")
         *   Test framework (pmd-test, pmd-lang-test)
             *   Kotlin DSL for node/AST tests
@@ -44,6 +45,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
             *   See [[Discussion: property framework|Property-framework-7-0-0]]
             *   allow to use properties in rule messages, e.g. `$0 exceeds the configured minimumLength of $minimumLength`...
         *   XPath, see [[XPath for 7.0.0|PMD-7.0.0-XPath]]
+        *   Reporting violations
     *   Ruleset management (loading, schema, …)
         *   Goals:
           * better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference.
