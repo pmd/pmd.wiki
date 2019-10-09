@@ -154,6 +154,7 @@ This includes changes to the AST.
             Deprecate because it does not make much sense. See discussion at [#1482](https://github.com/pmd/pmd/pull/1482) and [#811](https://github.com/pmd/pmd/issues/811).
         *   [SimplifyStartsWith](https://pmd.github.io/latest/pmd_rules_java_performance.html#simplifystartswith): This might not be a performance benefit anymore. The suggested code is not only to so readable but also prone to IndexOutOfBounds - see [#1868](https://github.com/pmd/pmd/issues/1868).
         *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
+        *   [#1609 [java] Drop AtLeastOneConstructor](https://github.com/pmd/pmd/issues/1609) - maybe. Need to understand the motivation behind the rule. Seems to be just style.
 *   PLSQL
     *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
     *   Document+Test DBURI data source possibility
