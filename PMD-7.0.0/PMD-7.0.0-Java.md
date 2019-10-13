@@ -103,8 +103,6 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [#2034 [java] Align method and constructor declaration grammar](https://github.com/pmd/pmd/pull/2034) (in 'Tasks/Other Java-specific tasks')
-
 Those have been ready for a super long time and will enable work to progress faster:
 
 * [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622) (in 'Tasks/API-related')
@@ -683,7 +681,7 @@ Those have been ready for a super long time and will enable work to progress fas
     </details>
 
 
-* [ ] :fire: Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.  (refs [#2034](https://github.com/pmd/pmd/pull/2034))
+* [x] Create a ThrowsList node instead of that horrible NameList for methods & constructors. Children should be ClassOrInterfaceType, not Name.  (refs [#2034](https://github.com/pmd/pmd/pull/2034))
 
     <details>
       <summary>Why it makes sense...</summary>
@@ -713,8 +711,8 @@ Those have been ready for a super long time and will enable work to progress fas
   
     </details>
 
-* [ ] :fire: Align method and constructor declaration grammar (refs [#2034](https://github.com/pmd/pmd/pull/2034))
-* [ ] :fire: Remove ASTMethodDeclarator (refs [#2034](https://github.com/pmd/pmd/pull/2034))
+* [x] Align method and constructor declaration grammar (refs [#2034](https://github.com/pmd/pmd/pull/2034))
+* [x] Remove ASTMethodDeclarator (refs [#2034](https://github.com/pmd/pmd/pull/2034))
 
   <details>
       The info should be added directly to ASTMethodDeclaration. This is because, the node isn't even shared with AnnotationMethodDeclaration, so it only introduces inconsistencies.

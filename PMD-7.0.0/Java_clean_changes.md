@@ -13,6 +13,7 @@
 * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
 * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
+* [Method and Constructor declarations](#method-and-constructor-declarations)
 
 ### Array changes
 
@@ -926,8 +927,8 @@ InfixExpression[@Operator='%']
 </table>
 
 ### New node for explicit receiver parameter
-What: A separate node type `ReceiverParameter` is introduced to differentiate it from formal parameters.
-Why: A receiver parameter is not a formal parameter, even though it looks like one: it doesn't declare a variable,
+* What: A separate node type `ReceiverParameter` is introduced to differentiate it from formal parameters.
+* Why: A receiver parameter is not a formal parameter, even though it looks like one: it doesn't declare a variable,
 and doesn't affect the arity of the method or constructor. It's so rarely used that giving it its own node avoids
 matching it by mistake and simplifies the API and grammar of the ubiquitous FormalParameter and VariableDeclaratorId.
 * [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980)
@@ -970,3 +971,110 @@ FormalParameters[@ParameterCount = 1]
 </table>
 
 
+### Method and Constructor declarations
+* What: Simplify and align the grammar used for method and constructor declarations. The methods in an annotation
+type are now also method declarations.
+* Why: The method declaration had an nested node "MethodDeclarator", which was not available for constructor
+declarations. This made it difficult to write rules, that concern both methods and constructors without
+explicitly differentiate between these two.
+* [#2034 [java] Align method and constructor declaration grammar](https://github.com/pmd/pmd/pull/2034)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+public class Sample {
+    public Sample(int arg) throws Exception {
+        super();
+        greet(arg);
+    }
+    public void greet(int arg) throws Exception {
+        System.out.println("Hello");
+    }
+}
+```
+
+</td><td>
+
+```
+ConstructorDeclaration "Sample"
+  + FormalParameters
+    + FormalParameter ...
+  + NameList
+    + Name "Exception"
+  + ExplicitConstructorInvocation
+    + Arguments
+  + BlockStatement
+    + Statement ...
+MethodDeclaration
+  + ReturnType
+  + MethodDeclarator "greet"
+    + FormatParameters
+      + FormalParameter ...
+  + NameList
+    + Name "Exception"
+  + Block
+    + BlockStatement
+      + Statement ...
+```
+
+</td>
+<td>
+
+```
+ConstructorDeclaration "Sample"
+  + FormalParameters
+    + FormalParameter ...
+  + ThrowsList
+    + ClassOrInterfaceType ...
+  + Block
+    + ExplicitConstructorInvocation
+      + ArgumentList
+    + BlockStatement
+      + Statement ...
+MethodDeclaration "greet"
+  + ResultType
+  + FormalParameters
+    + FormalParameter ...
+  + ThrowsList
+    + ClassOrInterfaceType ...
+  + Block
+    + BlockStatement
+      + Statement ...
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+public @interface MyAnnotation {
+    int value() default 1;
+}
+```
+
+</td><td>
+
+```
+AnnotationTypeDeclaration "MyAnnotation"
+  + AnnotationTypeBody
+    + AnnotationTypeMemberDeclaration
+      + AnnotationMethodDeclaration "value"
+        + Type ...
+        + DefaultValue ...
+```
+
+</td><td>
+
+```
+AnnotationTypeDeclaration "MyAnnotation"
+  + AnnotationTypeBody
+    + AnnotationTypeMemberDeclaration
+      + MethodDeclaration
+        + ResultType ...
+        + FormalParameters
+        + DefaultValue ...
+```
+
+</td></tr>
+</table>
