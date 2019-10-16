@@ -176,9 +176,28 @@ TODO
 
 *   TODO...
 
+## Language implementations
+
+* PMD publishes an API to implement new languages
+* For a package `p` for a feature (eg rule violations):
+  * published API are in `p`
+    * This should be enough to understand what the feature does while browsing javadocs
+    * eg the interface RuleViolation, ViolationSuppressor
+  * implementation classes that we publish and support for language implementations to use are in `p.impl` 
+    * these are classes that are irrelevant to understanding the API, but ease implementation/ share behaviour
+    * eg the DefaultRuleViolationFactory, the RuleViolationFactory interface (if we need it anyway)
+  * internal API, that `p.impl` is built upon, or that we don't want to publish yet are in `p.internal`
+
+* PMD should offer minimal extension points
+  * Prefer composition to inheritance (ie prefer aggregating many small, orthogonal services instead of extending a big base class)
+  * For example, providing custom ViolationSuppressors and ViolationDecorators is better than extending `RuleViolationFactory` and `RuleViolation`
+
+* The *only* service that is truly required for a PMD language implementation is a Parser
+  * The Parser interface should be simplified to just `RootNode parse(DataSource source, LanguageVersion version);`
+    * Many Parsers don't expose a tokenizer, and that's only relevant for CPD, so should be another extension point
+
 ## Open questions
 
-*   Are the language implementation base classes really internal API?
 *   Should the AST nodes store additional data ("user data")? e.g. metrics, possibly lazily initialized. For metrics, that would be great to get rid of the static storage and store the data in the nodes themselves.
 
 # Deprecated APIs
