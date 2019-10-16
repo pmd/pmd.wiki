@@ -198,8 +198,6 @@ TODO
 
 ## Open questions
 
-*   Should the AST nodes store additional data ("user data")? e.g. metrics, possibly lazily initialized. For metrics, that would be great to get rid of the static storage and store the data in the nodes themselves.
-
 # Deprecated APIs
 
 ## pmd-apex
