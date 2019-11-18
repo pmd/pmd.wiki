@@ -37,6 +37,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
               in the nodes).
         * Dataflow api
         * Custom Violation Suppressors (see [#2055](https://github.com/pmd/pmd/pull/2055))
+        * Designer Bindings (see [#2118](https://github.com/pmd/pmd/pull/2118))
     *   Rule ("adding custom rule")
         *   Test framework (pmd-test, pmd-lang-test)
             *   Kotlin DSL for node/AST tests
