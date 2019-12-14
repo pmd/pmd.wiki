@@ -105,8 +105,6 @@ Plan:
 
 Those have been ready for a super long time and will enable work to progress faster:
 
-* [ ] [#1622 [core] Node stream api ](https://github.com/pmd/pmd/pull/1622) (in 'Tasks/API-related')
-
 * [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566) (No dedicated category yet, but described on the dependency graph)
 
 
@@ -530,8 +528,6 @@ Those have been ready for a super long time and will enable work to progress fas
 * [ ] Remove `ASTExtendsList::extendsMoreThanOne` -> too specific
 
 * [ ] Remove `ASTThrowStatement::getFirstClassOrInterfaceTypeImage` -> too specific
-
-* [ ] :fire: Merge [[core] Node stream api #1622](https://github.com/pmd/pmd/pull/1622)
 
 * [ ] Verify AST nodes comply to our "standard"
 

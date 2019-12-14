@@ -167,6 +167,122 @@ TODO
 *   The methods "testingOnly..." must be removed.
 
 
+### Description of the new NodeStream API
+
+Package: **net.sourceforge.pmd.lang.ast**
+
+Implementation: [#1622 [core] NodeStream API](https://github.com/pmd/pmd/pull/1622)
+
+In java rule implementations, you often need to navigate the AST to find the interesting nodes. In PMD 6, this
+was often done by calling `jjtGetChild(int)` or `jjtGetParent(int)` and then checking the node type
+with `instanceof`. There are also helper methods available, like `getFirstChildOfType(Class)` or
+`findDescendantsOfType(Class)`. These methods might return `null` and you need to check this for every
+level.
+
+Therefore, the **NodeStream API** provides easy to use methods that follow the Java Stream API (`java.util.stream`).
+
+![Node and Node Stream](https://www.plantuml.com/plantuml/png/nLNRRjim37tFL-ZH0O9yGU1sA3gWmveEZeizApAT2955GvAtTaF_VPJjn4uYPywkVh1byl285v6Ise79kG2sn0pOzmcZnozNpW0l5duPCswRtsWQrekjL9a1FQJFm0hG6TVEZe0ycHMeV0Z8jG3hqDYV0WuyfxYav_6TujPwYQbNqm2sx_q8UEVW6VXjCf572M-ishIt5BTBrCjAAPR6pE5GuearLzmzyZ9wNsdX9Eh53RDL2OQbCtR3uCMHqvRTUYw-LlqD5vqwYMDMy9BCGbiKLz0dWqGKI2uLnHrzCf19mHqSoFhHbdjjYA44s4Ltg6rLW0cQyzhDOARGx3wWr5qiyxdtoLWtOqSo2m9rTYASp-VCK4r3Rlc8THO5Sqjg8pVRe1t5-ck6WeijP558vVWE8ZfWL8UNbVmMJ6DciAmnUeZXCxK612frNg0_rg11MCcfFuS7nh-SEJagXL-btgpaMj5da94I92X5bu3_RVWCDUKItU_qPKFoo1r5fJVdqw8Z2e-DvzWB3JKlcXbxPW8BgZpNMR2HwyqUhelkh_bMlxwWpFo0kQU-73-VV0SAhBHh3yWQKG7NJAE-BqhtUYAMDYJb-dLKd_R8uIe3hjGeVCesuFfJ9Ms6Q-llK-a3vwgf2ib941q3n-oIjDXWxLD6wprhqlm4WGdbNIaGf6w-QFetsxkPlyZ4NjNOV9JMrUCH_Ihg2PE3yF8rUN8v1euhvb5ty5AgLHPkDuF50vrh3ulsYqNFCcQobKw3k-oB4VMhWgLR3cn8VgN-0lGE1VkiqaGpT8zvIrkBBzWUmkWi1-ZYIsJGjiZR3m00 "Node and NodeStream")
+
+<details>
+<summary>plantuml source</summary>
+<p>
+
+```
+interface Node {
+    NodeStream<Node> asStream()
+    NodeStream<Node> children()
+    NodeStream<Node> descendants()
+    NodeStream<Node> descendantsOrSelf()
+    NodeStream<Node> ancestors()
+    NodeStream<Node> ancestorsOrSelf()
+
+    NodeStream<R> children(Class<R> rClass)
+    NodeStream<R> descendants(Class<R> rClass)
+    NodeStream<R> ancestors(Class<R> rClass)
+}
+
+interface NodeStream {
+    Stream<@NonNull T> toStream()
+    NodeStream<R> flatMap(Function<? super T, ? extends @Nullable NodeStream<? extends R>> mapper)
+    NodeStream<R> map(Function<? super T, ? extends @Nullable R> mapper)
+    NodeStream<T> filter(Predicate<? super @NonNull T> predicate)
+    NodeStream<T> peek(Consumer<? super @NonNull T> action)
+    NodeStream<R> forkJoin(Function<..> first, Function<..> second, Function<..> ... rest)
+    NodeStream<T> append(NodeStream<? extends T> right)
+    NodeStream<T> prepend(NodeStream<? extends T> right)
+    NodeStream<T> cached()
+    NodeStream<T> take(int maxSize)
+    NodeStream<T> drop(int n)
+    NodeStream<T> takeWhile(Predicate<? super T> predicate)
+    
+    NodeStream<Node> ancestors()
+    NodeStream<Node> ancestorsOrSelf()
+    NodeStream<Node> parents()
+    NodeStream<Node> children()
+    NodeStream<Node> descendants()
+    NodeStream<Node> descendantsOrSelf()
+    NodeStream<Node> followingSiblings()
+    NodeStream<Node> precedingSiblings()
+    NodeStream<R> children(Class<R> rClass)
+    NodeStream<R> descendants(Class<R> rClass)
+    NodeStream<R> ancestors(Class<R> rClass)
+    NodeStream<T> filterNot(Predicate<? super @NonNull T> predicate)
+    NodeStream<T> filterMatching(Function<? super @NonNull T, ? extends @Nullable U> extractor, U comparand)
+    NodeStream<R> filterIs(Class<R> rClass)
+    NodeStream<T> filterNotMatching(Function<? super @NonNull T, ? extends @Nullable U> extractor, U comparand)
+    
+    void forEach(Consumer<? super @NonNull T> action)
+    int count()
+    boolean nonEmpty()
+    boolean isEmpty()
+    boolean any(Predicate<? super T> predicate)
+    boolean none(Predicate<? super T> predicate)
+    boolean all(Predicate<? super T> predicate)
+    T get(int n)
+    T first()
+    Optional<T> firstOpt()
+    T first(Predicate<? super T> predicate)
+    R first(Class<R> rClass)
+    T last()
+    R last(Class<R> rClass)
+    R collect(Collector<? super T, A, R> collector)
+    List<T> toList()
+    List<R> toList(Function<? super T, ? extends R> mapper)
+    
+    NodeStream<T> of(@Nullable T node)
+    NodeStream<T> fromIterable(Iterable<@Nullable T> iterable)
+    NodeStream<T> ofOptional(Optional<T> optNode)
+    NodeStream<T> of(T... nodes)
+    NodeStream<T> union(NodeStream<? extends T>... streams)
+    NodeStream<T> union(Iterable<? extends NodeStream<? extends T>> streams)
+    NodeStream<T> empty()
+}
+```
+
+</p>
+</details>
+
+
+Many complex predicates about nodes can be expressed by testing the emptiness of a node stream.
+E.g. the following tests if the node is a variable declarator id initialized to the value `0`:
+
+Example:
+
+```java
+
+     NodeStream.of(someNode)                           // the stream here is empty if the node is null
+               .filterIs(ASTVariableDeclaratorId.class)// the stream here is empty if the node was not a variable declarator id
+               .followingSiblings()                    // the stream here contains only the siblings, not the original node
+               .filterIs(ASTVariableInitializer.class)
+               .children(ASTExpression.class)
+               .children(ASTPrimaryExpression.class)
+               .children(ASTPrimaryPrefix.class)
+               .children(ASTLiteral.class)
+               .filterMatching(Node::getImage, "0")
+               .filterNot(ASTLiteral::isStringLiteral)
+               .nonEmpty(); // If the stream is non empty here, then all the pipeline matched
+```
+
 ## Metrics API
 
 *   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
