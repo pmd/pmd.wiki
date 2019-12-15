@@ -103,11 +103,7 @@ Plan:
 
 ## Work in Progress :fire:
 
-Those have been ready for a super long time and will enable work to progress faster:
-
-* [ ] [#1566 [java] Symbol reference framework](https://github.com/pmd/pmd/pull/1566) (No dedicated category yet, but described on the dependency graph)
-
-
+* [ ] [[java] Improve statement grammar #2164](https://github.com/pmd/pmd/pull/2164)
 
 ## Tasks
 
@@ -637,7 +633,7 @@ Those have been ready for a super long time and will enable work to progress fas
 ### Other Java-specific tasks
 
 
-* [ ] Turn Statement into interface, remove BlockStatement
+* [ ] :fire: Turn Statement into interface, remove BlockStatement
 
     <details>
       <summary>Why it makes sense...</summary>
@@ -646,8 +642,8 @@ Those have been ready for a super long time and will enable work to progress fas
 
     </details>
 
-* [ ] Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
-* [ ] Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
+* [ ] :fire: Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
+* [ ] :fire: Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
 
     <details>
 
@@ -658,6 +654,8 @@ Those have been ready for a super long time and will enable work to progress fas
     Finally, `ASTStatement` would be a useful abstraction to group all statements under a common interface (eg, allowing making `ASTBlock` an `Iterable<ASTStatement>`). However in this case, we need an intermediary node to represent an "expression statement", ie a new `ExpressionStatement` node (which conceptually is different from StatementExpression). Making some ASTExpression nodes implement directly ASTStatement is in my experience writing other parsers not a good idea, and we should keep the ASTStatement hierarchy strictly separate from the ASTExpression hierarchy.
  
     </details>
+
+* [ ] :fire: Extract ForeachStatement from ForStatement 
 
 * [x] Improve try-with-resources grammar (refs [#1897](https://github.com/pmd/pmd/pull/1897))
 
@@ -747,9 +745,10 @@ Those have been ready for a super long time and will enable work to progress fas
 
 * [ ] [#1787 Match abstract types in XPath queries](https://github.com/pmd/pmd/issues/1787) (e.g. `//*[nodeIsOfType(Expression)]`)
 
-* [ ] Externalise suppression, eg with a `Suppressor` interface, to isolate the AST from rules
+* [x] Externalise suppression, eg with a `Suppressor` interface, to isolate the AST from rules
   * That can use rule category and tags, eg use tag information to know, which rules to suppress with "unused", etc.
   * Java impl. is now `AnnotationSuppressionUtil`, see [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927)
+  * [#2055 [core] Violation Suppressors](https://github.com/pmd/pmd/issues/2055)
 
 
 * [ ] Split `AbstractNode` to not force the root class to have `beginLine`, `endLine`, etc fields 
