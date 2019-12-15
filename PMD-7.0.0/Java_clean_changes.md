@@ -9,7 +9,7 @@
 * [Type and ReferenceType](#type-and-referencetype)
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
-* [Merge different increment/decrement expressions](#merge-different-increment-and-decrement-expressions)
+* [Merge unary expressions](#merge-unary-expressions)
 * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
 * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
@@ -720,11 +720,15 @@ PackageDeclaration "com.example.tool"
 </td></tr>
 </table>
 
-### Merge different increment and decrement expressions
-* What: Merge different AST node types of increment/decrement and post/prefix expressions
-* Why: The 3 nodes are asymmetric. Most usages of those classes don't care about the different node
-  type and try to get all of them.
+### Merge unary expressions
+* What: Merge AST nodes for postfix and prefix expressions into the single UnaryExpression node. The merged nodes are:
+  * PreIncrementExpression
+  * PreDecrementExpression
+  * UnaryExpression
+  * UnaryExpressionNotPlusMinus
+* Why: Those nodes were asymmetric, and inconsistently nested within UnaryExpression. By definition they're all unary, so that using a single node is appropriate. 
 * [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
+* [#2155 [java] Merge prefix/postfix expressions into one node](https://github.com/pmd/pmd/pull/2155)
 
 <table>
 <tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
@@ -766,17 +770,50 @@ StatementExpression
 
 ```
 StatementExpression
-  + IncrementExpression[@Prefix=true()][@Increment=true()]
+  + UnaryExpression[@Prefix=true()][@Operator="++"]
     + VariableAccess "a"
 StatementExpression
-  + IncrementExpression[@Prefix=true()][@Increment=false()]
+  + UnaryExpression[@Prefix=true()][@Operator="--"]
     + VariableAccess "b"
 StatementExpression
-  + IncrementExpression[@Prefix=false()][@Increment=true()]
+  + UnaryExpression[@Prefix=false()][@Operator="++"]
     + VariableAccess "c"
 StatementExpression
-  + IncrementExpression[@Prefix=false()][@Increment=false()]
+  + UnaryExpression[@Prefix=false()][@Operator="--"]
     + VariableAccess "d"
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+~a
++a
+```
+
+</td><td>
+
+```
+UnaryExpression[@Image=null]
+  + UnaryExpressionNotPlusMinus[@Image="~"]
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "a"
+
+UnaryExpression[@Image="+"]
+  + PrimaryExpression
+    + PrimaryPrefix
+      + Name "a"
+```
+
+</td><td>
+
+```
++ UnaryExpression[@Operator="~"]
+  + VariableAccess "a"
+
++ UnaryExpression[@Operator="+"]
+  + VariableAccess "a"
 ```
 
 </td></tr>
