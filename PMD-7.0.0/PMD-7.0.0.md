@@ -156,6 +156,7 @@ This includes changes to the AST.
         *   [SimplifyStartsWith](https://pmd.github.io/latest/pmd_rules_java_performance.html#simplifystartswith): This might not be a performance benefit anymore. The suggested code is not only to so readable but also prone to IndexOutOfBounds - see [#1868](https://github.com/pmd/pmd/issues/1868).
         *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
         *   [#1609 [java] Drop AtLeastOneConstructor](https://github.com/pmd/pmd/issues/1609) - maybe. Need to understand the motivation behind the rule. Seems to be just style.
+        *   AvoidLiteralsInIfCondition: Change default value of property "ignoreExpressions" - see [#2150](https://github.com/pmd/pmd/pull/2150)
 *   PLSQL
     *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
     *   Document+Test DBURI data source possibility
