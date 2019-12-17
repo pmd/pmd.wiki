@@ -71,6 +71,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
         *   [#461 Please externalize the mapping of file extensions to languages as preference file](https://github.com/pmd/pmd/issues/461)
             *   [#1540 Maven POM Rules don't check files named "pom.xml"](https://github.com/pmd/pmd/issues/1540)
         *   Core AST API - see below [Language Specific Improvements](#language-specific-improvements)
+        *   "Document Manipulation API" - `net.sourceforge.pmd.document`. API added when working on quick fixes/autofixes.
 *   API Tooling
     *   We should really consider JApiCmp or similar, see [#494 [core] Adopt JApiCmp to enforce control over API changes](https://github.com/pmd/pmd/issues/494)
 *   Existing issues (to be integrated into this wiki)
