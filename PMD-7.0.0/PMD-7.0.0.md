@@ -53,6 +53,9 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
           * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
           * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings"), e.g. avoid issues like [#1794 [core] Ruleset Compatibility fails with excluding rules](https://github.com/pmd/pmd/issues/1794)
           * See also [sf issue 1537 [core] Implement strict ruleset parsing](https://sourceforge.net/p/pmd/bugs/1537/)
+        *   Better output of what's going on: e.g. active rules, ignored rules due to minimum priority, ...
+            *   See [comment at #2006#issuecomment-540242439](https://github.com/pmd/pmd/issues/2006#issuecomment-540242439)
+            *   Currently this is logged only in debug
         *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
     *   Logging/ error handling
         *   Error handling: We should avoid flooding users with deprecation warnings.
