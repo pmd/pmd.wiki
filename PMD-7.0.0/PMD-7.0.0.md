@@ -53,10 +53,25 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
           * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
           * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings"), e.g. avoid issues like [#1794 [core] Ruleset Compatibility fails with excluding rules](https://github.com/pmd/pmd/issues/1794)
           * See also [sf issue 1537 [core] Implement strict ruleset parsing](https://sourceforge.net/p/pmd/bugs/1537/)
+          * Maybe allow for multiple instances of the same rule in a ruleset. USe case could be:
+            *   Rule A with property X=Y and priority 1 (e.g. EmptyCatchBlock with allowCommentedBlocks=true)
+            *   Rule A with property X=Z and priority 3 (e.g. EmptyCatchBlock with allowCommentedBlocks=false)
+            *   In that case, both rules should be executed, but the reported violations have a different priority.
+                This allows for failing the build for "serious" problems and have a report with all problems at
+                the same time. One issue with that is of course, that the two rules overlap, so that for
+                catch blocks with comments, two violations will be reported. We might consolidate that and
+                just retain the violation with the highest priority.
+            *   See [comment #2006#issuecomment-547212238](https://github.com/pmd/pmd/issues/2006#issuecomment-547212238).
         *   Better output of what's going on: e.g. active rules, ignored rules due to minimum priority, ...
             *   See [comment at #2006#issuecomment-540242439](https://github.com/pmd/pmd/issues/2006#issuecomment-540242439)
             *   Currently this is logged only in debug
         *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
+        *   Tooling:
+            *   Have a tool, that analysis your ruleset and tells you: Which rules are available but not used by your ruleset?
+                Which rules are used by your ruleset, but a deprecated? That would be a interesting info when
+                upgrading from one PMD version to the next.
+            *   Maybe part of a ruleset editor?
+            *   See [comment at #2059#issuecomment-547274683](https://github.com/pmd/pmd/pull/2059#issuecomment-547274683)
     *   Logging/ error handling
         *   Error handling: We should avoid flooding users with deprecation warnings.
     *   Programmatic API
