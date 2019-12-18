@@ -52,6 +52,7 @@ back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
           * better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference.
           * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
           * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings"), e.g. avoid issues like [#1794 [core] Ruleset Compatibility fails with excluding rules](https://github.com/pmd/pmd/issues/1794)
+          * See also [sf issue 1537 [core] Implement strict ruleset parsing](https://sourceforge.net/p/pmd/bugs/1537/)
         *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
     *   Logging/ error handling
         *   Error handling: We should avoid flooding users with deprecation warnings.
