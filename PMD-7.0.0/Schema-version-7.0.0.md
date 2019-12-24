@@ -94,8 +94,68 @@ I think each of these use cases could use a separate element.
 
 ### Cosmetic, free changes
 
-* `priority` is turned into an attribute for consistency
+* ~`priority` is turned into an attribute for consistency~
 * `example` elements are wrapped into an `examples` element for consistency with properties.
+* I think it would be better style to use attributes very sparingly and prefer nested elements. Eg:
+
+  * `name` is kept an attribute for rules & properties, so that they can be validated to be unique 
+  * `language` uses an `id` attribute.
+    * The language element may contain `minimumVersion` and `maximumVersion` nested elements
+  * Using a nested element for property descriptions encourages writing more than a one-liner
+
+```
+  <xpath-rule name="ControlStatementBraces">
+        <language id="java" />
+        <message>This statement should have braces</message>
+        <since>6.2.0</since>
+        <priority>3</priority>
+        <description>
+            Enforce a policy for braces on control statements. It is recommended to use braces on 'if ... else'
+            statements and loop statements, even if they are optional. This usually makes the code clearer, and
+            helps prepare the future when you need to add another statement. That said, this rule lets you control
+            which statements are required to have braces via properties.
+        </description>
+
+        <xpath>
+          <expr>
+            <![CDATA[
+               (: ... :)
+            ]]>
+          </expr>
+        </xpath>
+        <property-defs>
+            <property-def name="checkSingleIfStmt">
+                <type>Boolean</type>
+                <description>Require that 'if' statements with a single branch use braces</description>
+                <default>
+                    <value>true</value>
+                </default>
+            </property-def>
+
+            <property-def name="checkWhileStmt">
+                <type>Boolean</type>
+                <description>Require that 'if' statements with a single branch use braces</description>
+                <default>
+                    <value>true</value>
+                </default>
+            </property-def>
+        </property-defs>
+
+        <examples>
+            <example>
+                <![CDATA[
+while (true)    // not recommended
+  x++;
+
+while (true) {  // preferred approach
+  x++;
+}
+                ]]>
+            </example>
+        </examples>
+  </xpath-rule>
+```
+
 
 ### Deprecated element
 
