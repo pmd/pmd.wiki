@@ -103,7 +103,7 @@ I think each of these use cases could use a separate element.
     * The language element may contain `minimumVersion` and `maximumVersion` nested elements
   * Using a nested element for property descriptions encourages writing more than a one-liner
 
-```
+```xml
   <xpath-rule name="ControlStatementBraces">
         <language id="java" />
         <message>This statement should have braces</message>
