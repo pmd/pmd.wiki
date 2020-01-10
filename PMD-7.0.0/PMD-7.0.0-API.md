@@ -293,6 +293,53 @@ Example:
                .nonEmpty(); // If the stream is non empty here, then all the pipeline matched
 ```
 
+### Description of Node API
+
+Package: **net.sourceforge.pmd.lang.ast**
+
+Implementation: see [#2172 [core] Deprecate jjtree methods from the Node interface](https://github.com/pmd/pmd/pull/2172)
+
+The naming of the methods `jjt*` was bad, since these methods indicate, they are from javacc, while we as PMD own
+these methods.
+
+The purpose of the **Node API** is
+
+* Tree traversal
+* XPath support
+* Location metadata
+
+#### Tree traversal
+
+Navigate the AST. This is an alternative way to **NodeStream API** for convenience.
+
+```
+Node getParent()
+List<Node> getChildren()
+```
+
+#### XPath support
+
+Describes nodes in a form understandable by XPath expressions.
+
+```
+String getXPathNodeName()
+Iterator<Attribute> getXPathAttributesIterator()
+```
+
+#### Location metadata
+
+Provides access to the location of the node in the source code.
+
+```
+int getBeginLine()
+int getBeginColumn()
+int getEndLine()
+int getEndColumn()
+```
+
+TODO: This should be changed to provide higher level access to location metadata, e.g. `Location getLocation()`
+with location having access to line-based-location and offset-based-location.
+
 ## Metrics API
 
 *   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
