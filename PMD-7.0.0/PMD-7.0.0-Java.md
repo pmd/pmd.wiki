@@ -103,7 +103,6 @@ Plan:
 
 ## Work in Progress :fire:
 
-* [ ] [[java] Improve statement grammar #2164](https://github.com/pmd/pmd/pull/2164)
 
 ## Tasks
 
@@ -133,7 +132,7 @@ Plan:
     </details>
 
 
-  * [ ] Improve SwitchExpression structure
+  * [x] Improve SwitchExpression structure [Refactor switch grammar #2204](https://github.com/pmd/pmd/pull/2204)
     <details>
       *   TODO Do we group the statements of a SwitchNormalBlock ? Do we unify their interface ? SwitchStatement implements Iterator&lt;SwitchLabel&gt; which seems shitty tbh.
       *   Something like "SwitchLabeledStatementGroup"?
@@ -289,7 +288,8 @@ Plan:
 
 * [x] Close [#1150 ClassOrInterfaceType AST improvements](https://github.com/pmd/pmd/issues/1150).
 
-* [ ] Use ArrayTypeDim in the other contexts it can appear in
+* [x] Use ArrayTypeDim in the other contexts it can appear in
+  * [#2203 Leftovers about Dimensionable & type annotations](https://github.com/pmd/pmd/pull/2203)
 
   <details>
   * After a VariableDeclaratorId
@@ -348,7 +348,7 @@ Plan:
 * [x] Verify that [#1367 Parsing error on annotated subclass](https://github.com/pmd/pmd/issues/1367) is fixed and documented (next major development, template in [[Java_clean_changes]])
   * Tested in [FullTypeAnnotations.java](https://github.com/pmd/pmd/blob/8dbf95d8e477506c8331f7fb3441321b914d878d/pmd-java/src/test/resources/net/sourceforge/pmd/ast/FullTypeAnnotations.java#L75)
 
-* [ ] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
+* [x] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
   * Depends on "use ArrayTypeDims on VariableDeclaratorId, MethodDeclaration"
 
 * [ ] Remove wrapper nodes that only serve to group the annotations with their subject
@@ -368,7 +368,8 @@ Plan:
 * [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)? :+1:
     * IMO it's better to unify them. That's because `@A` and `@A()` are semantically equivalent, yet are different nodes. The parsing is also not very natural and uses a lot of lookaheads, just to respect a syntax-only distinction.
     
-* [ ] Annotated vargargs. See [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
+* [x] Annotated vargargs. See [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
+  * [#2203 Leftovers about Dimensionable & type annotations](https://github.com/pmd/pmd/pull/2203)
 
   <details>
 
@@ -590,6 +591,7 @@ Plan:
     *   ASTArguments
     *   ASTArrayDimsAndInits
     *   ASTAssignmentOperator
+    *   ASTBlockStatement
     *   ASTInstanceOfExpression
     *   ASTMemberSelector
     *   ASTMemberValuePairs
@@ -598,6 +600,7 @@ Plan:
     *   ASTPrimaryPrefix
     *   ASTPrimarySuffix
     *   ASTResources
+    *   ASTStatementExpression
     *   ASTTypeArgument
     *   ASTTypeBound
     *   ASTUnaryExpressionNotPlusMinus
@@ -613,6 +616,8 @@ Plan:
 
 *   List of renamed AST classes:
     *   ASTResourceSpecification -> ASTResourceList
+    *   ASTCatchStatement -> ASTCatchClause
+    *   ASTFinallyStatement -> ASTFinallyClause
 
 *   [ ] Document in Javadoc and next major development, that these classes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
 
@@ -626,6 +631,7 @@ Plan:
     *   ASTPrimaryExpression
     *   ASTReferenceType
     *   ASTType
+    *   ASTStatement
 
 *   [ ] Document in Javadoc and next major development, that these nodes will go away? We don't deprecate them, because we have no replacement for the users in PMD 6 (it would only be noise).
 
@@ -635,7 +641,7 @@ Plan:
 ### Other Java-specific tasks
 
 
-* [ ] :fire: Turn Statement into interface, remove BlockStatement
+* [x] Turn Statement into interface, remove BlockStatement
 
     <details>
       <summary>Why it makes sense...</summary>
@@ -644,8 +650,8 @@ Plan:
 
     </details>
 
-* [ ] :fire: Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
-* [ ] :fire: Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
+* [x] Rename CatchStatement and FinallyStatement to CatchClause and FinallyClause -> they're not statements, they're components of TryStatement
+* [x] Rename StatementExpression to ExpressionStatement -> it's a statement, not an expression
 
     <details>
 
@@ -657,7 +663,7 @@ Plan:
  
     </details>
 
-* [ ] :fire: Extract ForeachStatement from ForStatement 
+* [x] Extract ForeachStatement from ForStatement 
 
 * [x] Improve try-with-resources grammar (refs [#1897](https://github.com/pmd/pmd/pull/1897))
 
@@ -731,9 +737,9 @@ Plan:
     </details> 
 
 * [ ] Fix [#998 [java] AST inconsistencies around FormalParameter](https://github.com/pmd/pmd/issues/998)
-    *   Separate FormalParameter from catch clause formal parameters (see [JLS §14.20](https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-CatchFormalParameter)) and other improvements around FormalParameter
+    * [x] Separate FormalParameter from catch clause formal parameters (see [JLS §14.20](https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-CatchFormalParameter)) and other improvements around FormalParameter
 
-* [ ] Fix [#1128 [java] Improve ASTLocalVariableDeclaration](https://github.com/pmd/pmd/issues/1128)
+* [x] Fix [#1128 [java] Improve ASTLocalVariableDeclaration](https://github.com/pmd/pmd/issues/1128)
     *   Improvements to LocalVariableDeclaration and FieldDeclaration
 
 * [ ] Fix [#1307 [java] AccessNode API changes](https://github.com/pmd/pmd/issues/1307)
