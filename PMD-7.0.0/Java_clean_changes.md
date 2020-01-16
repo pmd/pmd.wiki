@@ -1115,3 +1115,246 @@ AnnotationTypeDeclaration "MyAnnotation"
 
 </td></tr>
 </table>
+
+
+### Formal parameters
+
+* What: Use FormalParameter only for method and constructor declaration. Lambdas use LambdaParameter, catch clauses use CatchParameter
+* Why: FormalParameter's API is different from the other ones. 
+  * FormalParameter must mention a type node.
+  * LambdaParameter can be inferred
+  * CatchParameter cannot be varargs
+  * CatchParameter can have multiple exception types (a UnionType now)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+try {
+
+} catch (@A IOException | IllegalArgumentException e) {
+
+}
+```
+
+</td><td>
+
+```
+TryStatement
+  + Block
+  + CatchStatement
+    + FormalParameter
+      + Annotation "A"
+      + Type
+        + ReferenceType
+          + ClassOrInterfaceType "IOException"
+      + Type
+        + ReferenceType
+          + ClassOrInterfaceType "IllegalArgumentException"
+      + VariableDeclaratorId
+    + Block
+```
+
+</td>
+<td>
+
+```
+TryStatement
+  + Block
+  + CatchClause
+    + CatchParameter
+      + Annotation "A"
+      + UnionType
+        + ClassOrInterfaceType "IOException"
+        + ClassOrInterfaceType "IllegalArgumentException"
+      + VariableDeclaratorId
+    + Block
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+(a, b) -> {}
+c -> {} 
+(@A var d) -> {}
+(@A int e) -> {}
+```
+
+</td><td>
+
+```
+Expression
+  + PrimaryExpression
+    + PrimaryPrefix
+      + LambdaExpression
+        + VariableDeclaratorId "a"
+        + VariableDeclaratorId "b"
+        + Block
+
+Expression
+  + PrimaryExpression
+    + PrimaryPrefix
+      + LambdaExpression
+        + VariableDeclaratorId "c"
+        + Block
+
+
+Expression
+  + PrimaryExpression
+    + PrimaryPrefix
+      + LambdaExpression
+        + FormalParameters
+          + FormalParameter
+            + Annotation "A"
+              + ...
+            + VariableDeclaratorId "d"
+        + Block
+
+        
+Expression
+  + PrimaryExpression
+    + PrimaryPrefix
+      + LambdaExpression
+        + FormalParameters
+          + FormalParameter
+            + Annotation "A"
+              + ...
+            + Type
+              + PrimitiveType
+            + VariableDeclaratorId "e"
+        + Block
+```
+
+</td><td>
+
+```
+LambdaExpression
+  + LambdaParameters
+    + LambdaParameter
+      + VariableDeclaratorId "a"
+    + LambdaParameter
+      + VariableDeclaratorId "b"
+  + Block
+
++ LambdaExpression
+  + LambdaParameters
+    + LambdaParameter
+      + VariableDeclaratorId "c"
+  + Block
+
+
+LambdaExpression
+  + LambdaParameters
+    + LambdaParameter
+      + Annotation "A"
+      + VariableDeclaratorId "d"
+  + Block
+
+LambdaExpression
+  + LambdaParameters
+    + LambdaParameter
+      + Annotation "A"
+      + PrimitiveType "int"
+      + VariableDeclaratorId "e"
+  + Block
+```
+
+</td></tr>
+</table>
+
+
+### Varargs
+
+* What: parse the varargs ellipsis as an ArrayType
+* Why: this improves regularity of the grammar, and allows type annotations to be added to the ellipsis
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+(int... is)
+```
+
+</td><td>
+
+```
++ FormalParameter[ @Varargs = true() ]
+  + Type
+    + PrimitiveType "int"
+  + VariableDeclaratorId "is"
+```
+
+</td>
+<td>
+
+```
++ FormalParameter[ @Varargs = true() ]
+  + ArrayType
+    + PrimitiveType "int"
+    + ArrayDimensions
+      + ArrayTypeDim[ @Varargs = true() ]
+  + VariableDeclaratorId "is"
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+(int @A ... is)
+```
+
+</td><td>
+
+n/a (parse error)
+
+</td>
+<td>
+
+```
++ FormalParameter[ @Varargs = true() ]
+  + ArrayType
+    + PrimitiveType "int"
+    + ArrayDimensions
+      + ArrayTypeDim[ @Varargs = true() ]
+        + Annotation "A"
+  + VariableDeclaratorId "is"
+```
+
+</td></tr>
+
+<tr><td>
+
+``` java
+(int[]... is)
+```
+
+</td><td>
+
+
+```
++ FormalParameter[ @Varargs = true() ]
+  + Type
+    + ReferenceType
+      + PrimitiveType "int"
+  + VariableDeclaratorId "is"
+```
+
+</td>
+<td>
+
+```
++ FormalParameter[ @Varargs = true() ]
+  + ArrayType
+    + PrimitiveType "int"
+    + ArrayDimensions
+      + ArrayTypeDim
+      + ArrayTypeDim[ @Varargs = true() ]
+        + Annotation "A"
+  + VariableDeclaratorId "is"
+```
+
+</td></tr>
+</table>
