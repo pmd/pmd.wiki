@@ -328,7 +328,7 @@ T getFirstChildOfType(Class<T> childType)
 List<T> findChildrenOfType(Class<T> childType)
 T getFirstDescendantOfType(Class<T> descendantType)
 List<T> findDescendantsOfType(Class<T> targetType)
-void findDescendantsOfType(Class<T> targetType, List<T> results, boolean crossFindBoundaries)
+List<T> findDescendantsOfType(Class<T> targetType, boolean crossFindBoundaries)
 boolean hasDescendantOfType(Class<T> type)
 ```
 
