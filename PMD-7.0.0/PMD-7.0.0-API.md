@@ -300,7 +300,7 @@ Package: **net.sourceforge.pmd.lang.ast**
 Implementation: see [#2172 [core] Deprecate jjtree methods from the Node interface](https://github.com/pmd/pmd/pull/2172)
 
 The naming of the methods `jjt*` was bad, since these methods indicate, they are from javacc, while we as PMD own
-these methods.
+these methods and javacc is a implementation detail.
 
 The purpose of the **Node API** is
 
@@ -314,7 +314,22 @@ Navigate the AST. This is an alternative way to **NodeStream API** for convenien
 
 ```
 Node getParent()
-List<Node> getChildren()
+Node getChild(int index)
+int getNumChildren()
+int getIndexInParent()
+Iterable<? extends Node> children()
+
+Node getNthParent(int n)
+T getFirstParentOfType(Class<T> parentType)
+List<T> getParentsOfType(Class<T> parentType)
+T getFirstParentOfAnyType(Class<? extends T>... parentType)
+
+T getFirstChildOfType(Class<T> childType)
+List<T> findChildrenOfType(Class<T> childType)
+T getFirstDescendantOfType(Class<T> descendantType)
+List<T> findDescendantsOfType(Class<T> targetType)
+void findDescendantsOfType(Class<T> targetType, List<T> results, boolean crossFindBoundaries)
+boolean hasDescendantOfType(Class<T> type)
 ```
 
 #### XPath support
@@ -339,6 +354,8 @@ int getEndColumn()
 
 TODO: This should be changed to provide higher level access to location metadata, e.g. `Location getLocation()`
 with location having access to line-based-location and offset-based-location.
+
+See also "Document API" (`net.sourceforge.pmd.document`) and RegionByLine/RegionByOffset.
 
 ## Metrics API
 
