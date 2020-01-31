@@ -14,6 +14,8 @@
 * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
 * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
 * [Method and Constructor declarations](#method-and-constructor-declarations)
+* [Formal parameters](#formal-parameters)
+* [Varargs](#varargs)
 
 ### Array changes
 
