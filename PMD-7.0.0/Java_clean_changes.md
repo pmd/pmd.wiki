@@ -366,6 +366,99 @@ ClassOrInterfaceType "List"
 </tr>
 </table>
 
+### Modifier lists
+
+* What: AccessNode is now based on a node: ModifierList. That node represents modifiers occurring before
+a declaration. It provides a flexible API to query modifiers, both explicit and implicit. All declaration
+nodes now have such a modifier list, even if it's implicit (no explicit modifiers).
+* Why: AccessNode gave a lot of irrelevant methods to its subtypes. E.g. `ASTFieldDeclaration::isSynchronized`
+makes no sense. Now, these irrelevant methods don't clutter the API. The API of ModifierList is both more
+general and flexible
+* See [#2259 [java] Rework AccessNode](https://github.com/pmd/pmd/pull/2259)
+
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+Method
+
+``` java
+@A
+public void set(final int x, int y) { }
+```
+
+</td><td>
+
+```
+ClassOrInterfaceBodyDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + MethodDeclaration[@Public = true()]
+    + ResultType[@Void=true]
+    + MethodDeclarator
+      + FormalParameters
+        + FormalParameter[@Final = true()]
+          + VariableDeclaratorId "x"
+        + FormalParameter[@Final = false()]
+          + VariableDeclaratorId "y"
+```
+
+</td><td>
+
+```
+MethodDeclaration
+  + ModifierList[@Modifiers=("public")]
+    + MarkerAnnotation "A"
+  + ResultType[@Void=true]
+  + FormalParameters
+    + FormalParameter
+      + ModifierList[@Modifiers=("final")]
+      + VariableDeclaratorId "x"
+    + FormalParameter
+      + ModifierList[@Modifiers=()]
+      + VariableDeclaratorId "y"
+```
+
+</td></tr>
+<tr><td>
+
+Top-level type declaration
+
+```java
+public @A class C {}
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + ClassOrInterfaceDeclaration[@Public=true()]
+    + ClassOrInterfaceBody
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + ClassOrInterfaceDeclaration
+     + ModifierList[@Modifiers=("public")]
+       + MarkerAnnotation "A"
+     + ClassOrInterfaceBody
+```
+
+</td>
+</tr>
+
+</table>
+
+
 ### Annotation nesting
 
 * What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is now a child of a ModifierList, inside the MethodDeclaration.
