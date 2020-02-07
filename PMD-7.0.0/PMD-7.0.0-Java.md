@@ -727,7 +727,7 @@ Plan:
   </details> 
 
 
-*   [ ] Add openjdk12 sources for use with pmd-regression-tester
+* [ ] Add openjdk12 sources for use with pmd-regression-tester
 
 
 * [ ] Stop ClassScope building nodes itself to represent implicit declarations of enums
@@ -743,7 +743,8 @@ Plan:
     *   Improvements to LocalVariableDeclaration and FieldDeclaration
 
 * [ ] Fix [#1307 [java] AccessNode API changes](https://github.com/pmd/pmd/issues/1307)
-    *   Remove setters from AccessNode interface and make FormalParameter, Resource and LocalVariableDeclaration not implement it anymore
+    * Remove setters from AccessNode interface and make FormalParameter, Resource and LocalVariableDeclaration not implement it anymore
+    * Partial fix: [#2259 [java] Rework AccessNode](https://github.com/pmd/pmd/pull/2259), see https://github.com/pmd/pmd/pull/2259#issuecomment-580846980 
 
 
 ### General improvements needed from core
