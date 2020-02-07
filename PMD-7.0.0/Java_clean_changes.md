@@ -368,8 +368,7 @@ ClassOrInterfaceType "List"
 
 ### Annotation nesting
 
-* What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is
-  now a child of MethodDeclaration.
+* What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is now a child of a ModifierList, inside the MethodDeclaration.
 * Why: Fixes a lot of inconsistencies, where sometimes the annotations were inside the node, and sometimes just somewhere in the parent, with no real structure.
 * [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
 
@@ -399,9 +398,8 @@ ClassOrInterfaceBodyDeclaration
 
 ```
 MethodDeclaration
-  + Annotation
-    + MarkerAnnotation
-      + Name "A"
+  + ModifierList
+    + MarkerAnnotation "A"
   + ResultType[@Void=true]
 ```
 
@@ -432,7 +430,8 @@ TypeDeclaration
 ```
 TypeDeclaration
   + ClassOrInterfaceDeclaration
-     + MarkerAnnotation "A"
+     + ModifierList
+       + MarkerAnnotation "A"
      + ClassOrInterfaceBody
 ```
 
@@ -650,10 +649,12 @@ EnumBody
 ```
 EnumBody
   + EnumConstant "E1"
-    + MarkerAnnotation "A"
+    + ModifierList
+      + Annotation "A"
     + VariableDeclaratorId "E1"
   + EnumConstant "E2"
-    + MarkerAnnotation "B"
+    + ModifierList
+      + Annotation "B"
     + VariableDeclaratorId "E1"
 ```
 
@@ -717,6 +718,7 @@ PackageDeclaration
 
 ```
 PackageDeclaration "com.example.tool"
++ ModifierList
 ```
 
 </td></tr>
@@ -864,6 +866,7 @@ TryStatement
   + ResourceList[@TrailingSemiColon=true()]
     + Resource[@ConciseResource=false()]
       + LocalVariableDeclaration
+        + ModifierList
         + Type
         + VariableDeclarator
           + VariableDeclaratorId "in"
@@ -872,6 +875,7 @@ TryStatement
             + ArgumentList
     + Resource[@ConciseResource=false()]
       + LocalVariableDeclaration
+        + ModifierList
         + Type
         + VariableDeclarator
           + VariableDeclaratorId "in"
@@ -1001,6 +1005,7 @@ FormalParameters[@ParameterCount = 1]
     + ClassOrInterfaceType
        + Annotation "A"
   + FormalParameter
+    + ModifierList
     + ClassOrInterfaceType
     + VariableDeclaratorId "other"
 ```
@@ -1063,6 +1068,7 @@ MethodDeclaration
 
 ```
 ConstructorDeclaration "Sample"
+  + ModifierList
   + FormalParameters
     + FormalParameter ...
   + ThrowsList
@@ -1073,6 +1079,7 @@ ConstructorDeclaration "Sample"
     + BlockStatement
       + Statement ...
 MethodDeclaration "greet"
+  + ModifierList
   + ResultType
   + FormalParameters
     + FormalParameter ...
@@ -1166,7 +1173,8 @@ TryStatement
   + Block
   + CatchClause
     + CatchParameter
-      + Annotation "A"
+      + ModifierList
+        + Annotation "A"
       + UnionType
         + ClassOrInterfaceType "IOException"
         + ClassOrInterfaceType "IllegalArgumentException"
@@ -1235,14 +1243,17 @@ Expression
 LambdaExpression
   + LambdaParameters
     + LambdaParameter
+      + ModifierList
       + VariableDeclaratorId "a"
     + LambdaParameter
+      + ModifierList
       + VariableDeclaratorId "b"
   + Block
 
 + LambdaExpression
   + LambdaParameters
     + LambdaParameter
+      + ModifierList
       + VariableDeclaratorId "c"
   + Block
 
@@ -1250,14 +1261,16 @@ LambdaExpression
 LambdaExpression
   + LambdaParameters
     + LambdaParameter
-      + Annotation "A"
+      + ModifierList
+        + Annotation "A"
       + VariableDeclaratorId "d"
   + Block
 
 LambdaExpression
   + LambdaParameters
     + LambdaParameter
-      + Annotation "A"
+      + ModifierList
+        + Annotation "A"
       + PrimitiveType "int"
       + VariableDeclaratorId "e"
   + Block
@@ -1317,6 +1330,7 @@ n/a (parse error)
 
 ```
 + FormalParameter[ @Varargs = true() ]
+  + ModifierList
   + ArrayType
     + PrimitiveType "int"
     + ArrayDimensions
@@ -1338,6 +1352,7 @@ n/a (parse error)
 
 ```
 + FormalParameter[ @Varargs = true() ]
+  + ModifierList
   + Type
     + ReferenceType
       + PrimitiveType "int"
@@ -1349,6 +1364,7 @@ n/a (parse error)
 
 ```
 + FormalParameter[ @Varargs = true() ]
+  + ModifierList
   + ArrayType
     + PrimitiveType "int"
     + ArrayDimensions
