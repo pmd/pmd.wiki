@@ -7,6 +7,7 @@
 * [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
 * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
 * [Type and ReferenceType](#type-and-referencetype)
+* [Modifier lists](#modifier-lists)
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
 * [Merge unary expressions](#merge-unary-expressions)
