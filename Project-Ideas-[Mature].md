@@ -294,7 +294,11 @@ in case they seem useful - in this case, we might think about reimplementing the
 *   [HeaderCommentsRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/documentation/HeaderCommentsRule.java):
     Restrictions regarding the legal placement and content of the file header. Could be used to verify/enforce
     a common license header.
-*
+
+Other ideas:
+
+*   Enum rule: Rule to enforce trailing comma for enum constants. Possible with PMD 7.0.0.
+
 
 #### Impact
 
