@@ -177,6 +177,7 @@ This includes changes to the AST.
         *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
         *   [#1609 [java] Drop AtLeastOneConstructor](https://github.com/pmd/pmd/issues/1609) - maybe. Need to understand the motivation behind the rule. Seems to be just style.
         *   AvoidLiteralsInIfCondition: Change default value of property "ignoreExpressions" - see [#2150](https://github.com/pmd/pmd/pull/2150)
+        *   Unused rules (rules that have not been referenced by any ruleset) have been removed: [#2022](https://github.com/pmd/pmd/pull/2022). The list of rules is maintained here: https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#new-rules
 *   PLSQL
     *   [#1500 Rework grammar for better maintainability](https://github.com/pmd/pmd/issues/1500)
     *   Document+Test DBURI data source possibility

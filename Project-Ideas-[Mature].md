@@ -270,6 +270,32 @@ General ideas for security rules are e.g (in)correct usage of the java cryptogra
 Other rule ideas are already tracked in our issue tracker:
 https://github.com/pmd/pmd/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aa%3Anew-rule
 
+Rules, that were not referenced by any ruleset (and thus have not been used), have been removed with PMD 7.
+The reason is, that these rules were not fully implemented and had no tests. But here is a list of the rules,
+in case they seem useful - in this case, we might think about reimplementing them:
+
+*   [GenericLiteralCheckerRule](https://github.com/pmd/pmd/blob/86cc64f3e025f6451901e13e232ba89c03a60018/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/GenericLiteralCheckerRule.java): rule that matches a (string) literal
+    against a configurable regex. Could be used to implement AvoidUsingHardCodedIP.
+*   [StringConcatenationRule](https://github.com/pmd/pmd/blob/86cc64f3e025f6451901e13e232ba89c03a60018/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/StringConcatenationRule.java): Not sure, maybe it was intended to look
+    for patterns like `"a" + "b" + "c" + "d"` in combination with (for) loops.
+*   [UselessAssignment](https://github.com/pmd/pmd/blob/86cc64f3e025f6451901e13e232ba89c03a60018/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/UselessAssignment.java): It's a dataflow based rule. Detects, if a variable is
+    assigned, but not used - e.g. because another value is assigned. It seems to be the same, what the rule
+    DataflowAnomalyAnalysis can detect: DD (definition definition) and DU (definition undefinition).
+*   [GenericClassCounterRule](https://github.com/pmd/pmd/blob/86cc64f3e025f6451901e13e232ba89c03a60018/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/design/GenericClassCounterRule.java):
+    A generic rule that can be configured to "count" classes of certain type
+    based on either their name (full name, prefix, suffixes anything can be
+    matched with a regex), and/or their type.
+*   [PositionalIteratorRule](https://github.com/pmd/pmd/blob/86cc64f3e025f6451901e13e232ba89c03a60018/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/design/PositionalIteratorRule.java):
+    Finds while-loops that loop over a iterator and advance the iterator via `next`
+    more than once: e.g. `while (it.hasNext()) { Object o1 = it.next(); Object o2 = it.next(); }`.
+*   [CodeInCommentsRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/documentation/CodeInCommentsRule.java):
+    That could be implemented by some regexes, that are applied against any comments.
+    The regex could look for assignments (`.*=.*`) and method calls (`.*\(.*\)`).
+*   [HeaderCommentsRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/documentation/HeaderCommentsRule.java):
+    Restrictions regarding the legal placement and content of the file header. Could be used to verify/enforce
+    a common license header.
+*
+
 #### Impact
 
 PMD can be used to identify security issues.
