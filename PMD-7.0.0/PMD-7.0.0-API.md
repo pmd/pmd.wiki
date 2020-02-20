@@ -357,6 +357,20 @@ with location having access to line-based-location and offset-based-location.
 
 See also "Document API" (`net.sourceforge.pmd.document`) and RegionByLine/RegionByOffset.
 
+#### Data Map
+
+TODO...
+
+## Symbol (Table) API
+
+`net.sourceforge.pmd.lang.java.symbols`
+
+TODO...
+
+## (Rule) Properties API
+
+TODO...
+
 ## Metrics API
 
 *   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
@@ -365,6 +379,11 @@ See also "Document API" (`net.sourceforge.pmd.document`) and RegionByLine/Region
 ## Dataflow API
 
 *   TODO...
+
+## Properties for Renderer/Formatter API
+
+TODO...
+
 
 ## Language implementations
 
