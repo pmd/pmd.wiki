@@ -594,7 +594,6 @@ Plan:
     *   ASTBlockStatement
     *   ASTInstanceOfExpression
     *   ASTMemberSelector
-    *   ASTMemberValuePairs
     *   ASTMethodDeclarator
     *   ASTNameList
     *   ASTPrimaryPrefix
@@ -610,9 +609,13 @@ Plan:
     *   JavaParserVisitorReducedAdapter
     
 *   List of classes, that are already removed on the 7.0 branch:
+    *   ASTMarkerAnnotation
+    *   ASTMemberValuePairs
+    *   ASTNormalAnnotation
     *   ASTPreIncrementExpression
     *   ASTPreDecrementExpression
     *   ASTPostfixExpression
+    *   ASTSingleMemberAnnotation
 
 *   List of renamed AST classes:
     *   ASTResourceSpecification -> ASTResourceList
