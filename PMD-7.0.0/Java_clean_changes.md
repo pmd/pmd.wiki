@@ -8,6 +8,7 @@
 * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
 * [Type and ReferenceType](#type-and-referencetype)
 * [Modifier lists](#modifier-lists)
+* [Annotations](#annotations)
 * [Annotation nesting](#annotation-nesting)
 * [Import and Package declarations](#import-and-package-declarations)
 * [Merge unary expressions](#merge-unary-expressions)
@@ -457,6 +458,172 @@ TypeDeclaration
 </td>
 </tr>
 
+</table>
+
+### Annotations
+
+* What: Annotations are consolidated into a single node. SingleMemberAnnotation, NormalAnnotation and MarkerAnnotation are removed in favour of Annotation. The Name node is removed.
+* Why: Those different node types implement a syntax-only distinction, that only makes semantically equivalent annotations have different possible representations. For example, `@A` and `@A()` are semantically equivalent, yet they were parsed as MarkerAnnotation resp. NormalAnnotation. Similarly, `@A("")` and `@A(value="")` were parsed as SingleMemberAnnotation resp. NormalAnnotation. This also makes parsing much simpler.
+* [#2282 [java] Use single node for annotations](https://github.com/pmd/pmd/pull/2282)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+@A
+```
+
+</td><td>
+
+```js
++ Annotation
+  + MarkerAnnotation
+    + Name "A"
+```
+
+</td><td>
+
+```js
++ Annotation "A"
+```
+
+</td></tr>
+<tr><td>
+
+
+```java
+@A()
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + AnnotationMemberList
+```
+
+</td>
+</tr>
+<tr><td>
+
+
+```java
+@A(value="v")
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+    + MemberValuePairs
+      + MemberValuePair "value"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal '"v"'
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=false()]
+      + StringLiteral '"v"'
+```
+
+</td>
+</tr>
+<tr><td>
+
+
+```java
+@A("v")
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + SingleMemberAnnotation
+    + Name "A"
+    + MemberValue
+      + PrimaryExpression
+        + PrimaryPrefix
+          + Literal '"v"'
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=true()]
+      + StringLiteral '"v"'
+```
+
+</td>
+</tr>
+
+<tr><td>
+
+
+```java
+@A(value="v", on=true)
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+    + MemberValuePairs
+      + MemberValuePair "value"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal '"v"'
+      + MemberValuePair "on"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal
+                + BooleanLiteral [@True=true()]
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=false()]
+      + StringLiteral '"v"'
+    + MemberValuePair "on"
+      + BooleanLiteral [@True=true()]
+```
+
+</td>
+</tr>
 </table>
 
 
