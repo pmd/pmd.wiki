@@ -41,20 +41,20 @@ String[][] myArray;
 <td>
 
 ```
-Type
-  + ReferenceType[@Array=true()][@ArrayDepth=2]
-    + ClassOrInterfaceType
+└─ Type
+   └─ ReferenceType[ @Array = true() ][ @ArrayDepth = 2 ]
+      └─ ClassOrInterfaceType
 ```
 
 </td>
 <td>
 
 ```
-ArrayType[@ArrayDepth=2]
-  + ClassOrInterfaceType
-  + ArrayTypeDims[@Size=2]
-    + ArrayTypeDim
-    + ArrayTypeDim
+└─ ArrayType[ @ArrayDepth = 2 ]
+   ├─ ClassOrInterfaceType
+   └─ ArrayDimensions[ @Size = 2 ]
+      ├─ ArrayTypeDim
+      └─ ArrayTypeDim
 ```
 
 </td>
@@ -72,13 +72,13 @@ n/a (parse error)
 </td><td>
 
 ```
-ArrayType
-  + ClassOrInterfaceType
-  + ArrayTypeDims
-    + ArrayTypeDim
-      + MarkerAnnotation "Annotation1"
-    + ArrayTypeDim
-      + MarkerAnnotation "Annotation2"
+└─ ArrayType
+   ├─ ClassOrInterfaceType
+   └─ ArrayDimensions
+      ├─ ArrayTypeDim
+      │  └─ Annotation[ @AnnotationName = 'Annotation1' ]
+      └─ ArrayTypeDim
+         └─ Annotation[ @AnnotationName = 'Annotation2' ]
 ```
 
 </td></tr>
