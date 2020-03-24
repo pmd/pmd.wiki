@@ -607,6 +607,7 @@ Plan:
     *   ASTWildcardBounds
     *   ASTAnnotationMethodDeclaration
     *   JavaParserVisitorReducedAdapter
+    *   ASTAnyTypeBodyDeclaration
     
 *   List of classes, that are already removed on the 7.0 branch:
     *   ASTMarkerAnnotation
@@ -616,6 +617,8 @@ Plan:
     *   ASTPreDecrementExpression
     *   ASTPostfixExpression
     *   ASTSingleMemberAnnotation
+    *   ASTAnnotationTypeMemberDeclaration
+    *   ASTTypeDeclaration
 
 *   List of renamed AST classes:
     *   ASTResourceSpecification -> ASTResourceList

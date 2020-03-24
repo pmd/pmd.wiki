@@ -18,6 +18,7 @@
 * [Method and Constructor declarations](#method-and-constructor-declarations)
 * [Formal parameters](#formal-parameters)
 * [Varargs](#varargs)
+* [Flattened body declarations](#flattened-body-declarations)
 
 ### Array changes
 
@@ -1633,6 +1634,99 @@ n/a (parse error)
       + ArrayTypeDim[ @Varargs = true() ]
         + Annotation "A"
   + VariableDeclaratorId "is"
+```
+
+</td></tr>
+</table>
+
+### Flattened body declarations
+
+* What: Removes ClassOrInterfaceBodyDeclaration, TypeDeclaration, and AnnotationTypeMemberDeclaration.
+  These were unnecessary since annotations are nested (see above [Annotation nesting](#annotation-nesting)).
+* Why: This flattens the tree, makes it less verbose and simpler.
+* [#2300 [java] Flatten body declarations](https://github.com/pmd/pmd/pull/2300)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+```java
+public class Flat {
+    private int f;
+}
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ TypeDeclaration
+      └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
+         └─ ClassOrInterfaceBody
+            └─ ClassOrInterfaceBodyDeclaration
+               └─ FieldDeclaration
+                  ├─ Type
+                  │  └─ PrimitiveType
+                  └─ VariableDeclarator
+                     └─ VariableDeclaratorId[ @VariableName = 'f' ]
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
+      ├─ ModifierList
+      └─ ClassOrInterfaceBody
+         └─ FieldDeclaration
+            ├─ ModifierList
+            ├─ PrimitiveType
+            └─ VariableDeclarator
+               └─ VariableDeclaratorId[ @VariableName = 'f' ]
+```
+
+</td></tr>
+<tr><td>
+
+```java
+public @interface FlatAnnotation {
+    String value() default "";
+}
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ TypeDeclaration
+      └─ AnnotationTypeDeclaration
+         └─ AnnotationTypeBody
+            └─ AnnotationTypeMemberDeclaration
+               └─ AnnotationMethodDeclaration
+                  ├─ Type
+                  │  └─ ReferenceType
+                  │     └─ ClassOrInterfaceType
+                  └─ DefaultValue
+                     └─ MemberValue
+                        └─ PrimaryExpression
+                           └─ PrimaryPrefix
+                              └─ Literal
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ AnnotationTypeDeclaration
+      ├─ ModifierList
+      └─ AnnotationTypeBody
+         └─ MethodDeclaration
+            ├─ ModifierList
+            ├─ ResultType
+            │  └─ ClassOrInterfaceType
+            ├─ FormalParameters
+            └─ DefaultValue
+               └─ StringLiteral
 ```
 
 </td></tr>
