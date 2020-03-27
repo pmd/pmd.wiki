@@ -373,8 +373,10 @@ TODO...
 
 ## Metrics API
 
-*   Caching, if any, should be put on the nodes. That way, garbage collection is natural, and the order of file processing does not affect the result of `JavaMetrics#get` when you're querying some metric outside of the current compilation unit.
-    * The data key system described above would accomodate this very well
+*   Caching is now on the nodes, this is implemented on master. Subsequent API removal has been done on 7.0.x.
+    * https://github.com/pmd/pmd/pull/2241
+    * https://github.com/pmd/pmd/pull/2292
+*   It's possible that the framework will be further changed, for example to stop limiting each language to 2 node types for metrics, which is an artificial limitation. See https://github.com/pmd/pmd/pull/2292#discussion_r396693472
 
 ## Dataflow API
 
