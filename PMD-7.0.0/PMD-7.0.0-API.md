@@ -407,6 +407,171 @@ TODO...
   * The Parser interface should be simplified to just `RootNode parse(DataSource source, LanguageVersion version);`
     * Many Parsers don't expose a tokenizer, and that's only relevant for CPD, so should be another extension point
 
+
+## Spitballing on the programmatic usage of PMD
+
+* General observations
+  * RuleContext is an internal detail, one should not have to provide it themselves
+  * RuleContext is stateful but doesn't need to be (language version + file name are properties of the nodes)
+  * SourceCodeProcessor is a mess (+ we have PMDTask, AbstractPMDProcessor and its implementations), it's really difficult to know how to launch PMD
+  * Most of the times a user doesn't need a Report, the renderer could just append a violation to the output stream 
+
+* PMD at its core boils down to a function `(files, rules) -> violations`
+* Of course as input it also takes more configuration, eg number of threads wanted, classloader, language versions to use etc
+* On a higher level we can also ignore the "return type" of the function type above, and instead use listeners to handle violations as they come. We already have this concept: ThreadSafeReportListener
+
+Consider enriching this interface and making it more central to the API, eg:
+```java
+// this listens to an analysis
+// example implementations: 
+//  * appending to a Report
+//  * forwarding to a Renderer
+//  * teeing to several listeners
+//  * synchronized wrapper (makes a listener thread safe)
+interface PmdAnalysisListener {
+    void handleViolation(RuleViolation)
+    void handleSuppressedViolation(SuppressedViolation)
+    void handleError(ProcessingError)
+}
+
+// now rulecontext doesn't store language version or file name
+// it's just the API to create violations and forward to the listener
+class RuleContext {
+   // this listener creates the result of the analysis 
+   PmdAnalysisListener listener;
+   
+
+   void addViolation(node, message, messageArgs) {
+       var v = createViolation(node, message, messageArgs);
+       var suppressed = node.getLanguage().getViolationSuppressor().suppressOrNull(v);
+       if (suppressed != null) 
+        listener.handleSuppressedViolation(suppressed)
+       else
+        listener.handleViolation(v);
+   }
+
+   // + overloads for convenience
+}
+```
+
+A rule implementation could look like: 
+
+```java
+
+class SomeRule {
+    void visit(Node n, RuleContext ctx) { // (we don't have to keep the parameters as Object, would be safer if it was RuleContext).
+        if (n is violation)
+            ctx.addViolation(n, ...)
+    }
+}
+```
+
+
+Calling PMD could look like:
+```java
+
+var report = new Report()
+var renderer = new HtmlRenderer()
+var files = PmdFiles.collectFromDirs(dirnames)
+var ruleset = RuleSetFactory.parse(url)
+
+var listener = PmdAnalysisListener.tee(report.listener(), renderer.listener())
+
+var extraConfig = ExtraConfig.DEFAULT.withThreads(4)
+                                     .withClasspath(someClassPath)
+                                     .useLanguageVersion("java", "8")
+                                     .addExtension("xml", ".fxml")
+                                     // logging options, etc
+
+PMD.call(files, ruleset, listener, extraConfig)
+
+// when this returns the result is both the output of the renderer and the stuff in the Report
+```
+
+
+```java
+
+void callPmd(files, ruleset, listener, extraConfig) {
+   var rc =  new RuleContext(PmdAnalysisListener.threadSafe(listener))
+   var buckets = partitionFiles(files, extraConfig.numThreads) 
+   var tasks = buckets.map { bucket -> new PMDTask(bucket, rc, ruleset.deepCopy()) }
+   startAll(tasks)
+   join(tasks)
+}
+```
+
+#### Parser API
+
+* ParsingOptions is useless
+  * Used atm for suppressMarker
+  * in Javascript for Rhino Version -> convert to LanguageVersion
+  * in XML for XML parser options -> figure out common denominator
+* Deprecate `Rule::getParserOptions`  
+* `Parser::parse` could use much more data
+  * Suppress marker
+  * LanguageVersion
+  * TextDocument(filename + Reader + line mapper, etc)
+  * Semantic logger
+    * `semanticError(node, “....”)`/warning/etc
+    * `benchmark(“...”, () -> { /*action*/ })`  -> this is public api for language impls
+  * -> wrap all this into a ParsingTask or something
+
+* Return a RootNode which knows about its TextDocument, LanguageVersion, etc
+* Replace processing stages
+
+#### Rulechain revamp
+
+```java
+
+
+class TreeIdx {
+   RootNode root;
+   Map<String, List<Node>> byName;
+   Map<Class, List<Node>> byClass;
+}
+
+
+class RuleNodeSelector {
+ abstract List<Node> selectInTree(TreeIdx);
+
+ class StringSelector extends ... {
+      List<Node> selectInTree(TreeIdx) {
+         idx.byName().get(“PrimaryExpr”);
+     }
+ }
+ class RootSelector extends ... { }
+}
+
+// Replaces Rule::getRulechainVisits
+Rule::getSelector(): RuleNodeSelector
+// Replaces Rule::apply
+Rule::apply(Node, RuleContext) { }
+
+
+// Reimplement Ruleset::apply
+RuleSet::apply(RootNode n, RuleContext ctx) {
+   TreeIdx idx = indexTree(n);
+   this.foreach { rule ->
+      List<Node> todo = rule.getSelector().selectInTree(idx)
+      todo.foreach { node -> 
+        try {
+          rule.appy(node, ctx);   
+        } catch (_) {
+            ctx.handleError(_)
+        }
+      }
+   }
+}  
+```
+
+Missing lifecycle methods in `Rule`:
+* Rule::beforeAllFiles
+* Rule::afterAllFiles
+* Rule::beforeFile (currently start())
+* Rule::afterFile (currently end())
+
+TODO figure out parameters for these methods
+
 ## Open questions
 
 # Deprecated APIs
