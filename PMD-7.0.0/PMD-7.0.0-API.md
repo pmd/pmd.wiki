@@ -3,6 +3,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 # Status
 
 *   unclear
+* [[New Schema|Schema-version-7.0.0]]
+* [[Property framework|Property-framework-7-0-0]]
 
 # What's left to do
 
