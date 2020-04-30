@@ -9,8 +9,8 @@ Milestone: https://github.com/pmd/pmd/milestone/19
 Development happens on branch [pmd/7.0.x](https://github.com/pmd/pmd/tree/pmd/7.0.x).
 The goal is, to keep this branch stable and buildable and working.
 
-* Build artifacts: https://sourceforge.net/projects/pmd/files/pmd/7.0.0-SNAPSHOT/</li>
-* *TODO*: Current produced documentation is here...</li>
+* Build artifacts: <https://sourceforge.net/projects/pmd/files/pmd/7.0.0-SNAPSHOT/>
+* Current produced documentation is here: <https://docs.pmd-code.org/pmd-doc-7.0.0-SNAPSHOT/>
 
 If a feature/change is bigger than one PR, then an extra branch must be used, which
 can be broken. E.g. changing the grammar most likely breaks the rule, but fixing
