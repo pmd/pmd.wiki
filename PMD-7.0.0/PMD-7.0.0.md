@@ -26,7 +26,8 @@ not yet to introduce new features.
 you want to work with (eg `mvn clean install -pl pmd-core,pmd-lang-test,pmd-test,pmd-java`),
 then run the designer from your IDE (in Intellij there are some pre-made run configurations).
 If you can't run the designer from your IDE, the slow path is to install `pmd-ui` locally,
-then `pmd-dist`, and use the `pmd-bin-7.0.0-SNAPSHOT.zip`.
+then `pmd-dist` (`mvn clean install -pl pmd-dist -Dpmd-designer.version=7.0.0-SNAPSHOT`),
+and use the `pmd-bin-7.0.0-SNAPSHOT.zip`.
 
 ---
 
