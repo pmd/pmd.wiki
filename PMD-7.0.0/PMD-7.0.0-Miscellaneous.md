@@ -10,6 +10,8 @@ Main Issue: ??
 
 # Related issues
 
+*   [ ] [[all] Use slf4j #896](https://github.com/pmd/pmd/issues/896)
+
 -----
 
 # First details

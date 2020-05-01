@@ -18,21 +18,43 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 ### Package Names
 
+### Compatibility
+
 ### Glossary
 
 
-
 ## CLI API
+
+*   Issues
+    *   [ ] [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
+    *   [ ] [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
+    *   [ ] [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
+    *   [ ] [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
+
 
 ## Programmatic API to call PMD
 
 *   Loading files -> file extensions, data sources
 *   Processing API
+    *   progress report
 *   Multifiles Analysis
+
+*   Issues
+    *   [x] [[core] Remove filters #2198](https://github.com/pmd/pmd/pull/2198)
+    *   [ ] [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
+    *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
+    *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
+
 
 ## RuleSet API
 
 *   [[New Schema|Schema-version-7.0.0]]
+
+*   Issues
+    *   [ ] [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
+    *   [ ] [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
+    *   [ ] [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
+
 
 ## Rule API
 
@@ -47,11 +69,26 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Rule Development Lifecycle (incubating, stable, deprecated)
 *   Rule Chain
 
+*   Issues
+    *   [x] [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
+    *   [x] [[core] Remove statistical rule (final step) #2005](https://github.com/pmd/pmd/pull/2005)
+    *   [ ] [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
+    *   [ ] [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
+    *   [ ] [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
+    *   [ ] [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
+    *   [ ] [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
+    *   [ ] [[core] Allow numeric properties to be within an unbounded range #1204](https://github.com/pmd/pmd/issues/1204)
+
 
 ## Reporting API
 
 *   Renderers
 *   Logging of processing errors (cross-cutting!)
+
+*   Issues
+    *   [ ] [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962)
+    *   [ ] [[core] Render config errors #194](https://github.com/pmd/pmd/issues/194)
+    *   [ ] [[core] PMD must display number of rules contravened or errors found #1995](https://github.com/pmd/pmd/issues/1995)
 
 
 ## Language Implementing API
@@ -73,12 +110,35 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   antlr
     *   decorater / treebuilder
 
+*   Issues
+    *   [x] [[core] Add wildcards to node stream API #2405](https://github.com/pmd/pmd/pull/2405)
+    *   [x] [[core] Generify GenericToken, cleanup Token managers & CPD #2371](https://github.com/pmd/pmd/pull/2371)
+    *   [x] [[core] Simplify metrics framework (for PMD 7) #2292](https://github.com/pmd/pmd/pull/2292)
+    *   [x] [[core] Cleanup language version handlers #2248](https://github.com/pmd/pmd/pull/2248)
+    *   [x] [[core] Merge JavaCC build scripts #2211](https://github.com/pmd/pmd/pull/2211)
+    *   [x] [[core] Things missing in the node stream API #2220](https://github.com/pmd/pmd/pull/2220)
+    *   [x] [[core] NodeStream API #1622](https://github.com/pmd/pmd/pull/1622)
+    *   [x] [[core] Wire processing stages into SourceCodeProcessor #1796](https://github.com/pmd/pmd/pull/1796)
+    *   [x] [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
+    *   [x] [[core] Abstract away optional AST traversals (first step) #1426](https://github.com/pmd/pmd/pull/1426)
+    *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
+    *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
+    *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
+    *   [ ] [[core] Support configurable tabsize for AST node position in reports #292](https://github.com/pmd/pmd/issues/292)
+    *   [ ] [[core] RFC: Analyzing embedded snippets from other languages #237](https://github.com/pmd/pmd/issues/237)
+    *   [ ] [[core] DFA hits a hard limit of 6 iterations without results and logs #873](https://github.com/pmd/pmd/issues/873)
+    *   [ ] [[cpd][core] Add displaying total number of tokens per file #1569](https://github.com/pmd/pmd/issues/1569)
+    *   [ ] [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
 
 ## XPath
 
 *   XML schema of AST
 *   @NoAttribute extension
 *   Logging of processing errors (cross-cutting!)
+
+*   Issues
+    *   [x] [[core] Support NoAttribute for XPath #1825](https://github.com/pmd/pmd/pull/1825)
+    *   [x] [[core] Remove default implementation of getXPathNodeName #1826](https://github.com/pmd/pmd/pull/1826)
 
 
 
@@ -90,6 +150,12 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Testframework
 *   Benchmark
 
+*   Issues
+    *   [x] [[core] Remove dummy language modules #2035](https://github.com/pmd/pmd/pull/2035)
+    *   [x] [[core] Remove dump facade #1801](https://github.com/pmd/pmd/pull/1801)
+    *   [ ] [[test] Rule tests don't handle Rule configuration errors #1473](https://github.com/pmd/pmd/issues/1473)
+
+
 ## Miscellaneous
 
 Stuff the doesn't fit into the categories above.
@@ -100,61 +166,12 @@ Stuff the doesn't fit into the categories above.
 
 # Related issues
 
-*   Depends on
-    *   ?
-*   Unsorted list of related issues (open):
-    *   [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
-    *   [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962)
-    *   [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
-    *   [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
-    *   [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
-    *   [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
-    *   [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
-    *   [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
-    *   [[all] Use slf4j #896](https://github.com/pmd/pmd/issues/896) - because it's about logging
-    *   [[all] Breaking API changes for 7.0.0 #881](https://github.com/pmd/pmd/issues/881)
-    *   [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
-    *   [[[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
-    *   [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
-    *   [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
-    *   [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
-    *   [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
-    *   [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
-    *   [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
-    *   [[core] Support configurable tabsize for AST node position in reports #292](https://github.com/pmd/pmd/issues/292)
-    *   [[core] RFC: Analyzing embedded snippets from other languages #237](https://github.com/pmd/pmd/issues/237)
-    *   [[core] Render config errors #194](https://github.com/pmd/pmd/issues/194)
-    *   [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
-    *   [[core] DFA hits a hard limit of 6 iterations without results and logs #873](https://github.com/pmd/pmd/issues/873)
-    *   [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
-    *   [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
-    *   [[core] Allow numeric properties to be within an unbounded range #1204](https://github.com/pmd/pmd/issues/1204)
-    *   [[pom] Maven POM Rules don't check files named "pom.xml" #1540](https://github.com/pmd/pmd/issues/1540)
-    *   [[test] Rule tests don't handle Rule configuration errors #1473](https://github.com/pmd/pmd/issues/1473)
-    *   [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
-    *   [[cpd][core]Add displaying total number of tockens per file #1569](https://github.com/pmd/pmd/issues/1569)
-    *   [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
-    *   [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
-    *   [[core] PMD must display number of rules contravened or errors found #1995](https://github.com/pmd/pmd/issues/1995)
-*   Unsorted list of related issues (closed):
-    *   [[core] Add wildcards to node stream API #2405](https://github.com/pmd/pmd/pull/2405)
-    *   [[core] Generify GenericToken, cleanup Token managers & CPD #2371](https://github.com/pmd/pmd/pull/2371)
-    *   [[core] Simplify metrics framework (for PMD 7) #2292](https://github.com/pmd/pmd/pull/2292)
-    *   [[core] Cleanup language version handlers #2248](https://github.com/pmd/pmd/pull/2248)
-    *   [[core] Merge JavaCC build scripts #2211](https://github.com/pmd/pmd/pull/2211)
-    *   [[core] Things missing in the node stream API #2220](https://github.com/pmd/pmd/pull/2220)
-    *   [[core] Remove filters #2198](https://github.com/pmd/pmd/pull/2198)
-    *   [[core] NodeStream API #1622](https://github.com/pmd/pmd/pull/1622)
-    *   [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
-    *   [[core] Wire processing stages into SourceCodeProcessor #1796](https://github.com/pmd/pmd/pull/1796)
-    *   [[core] Remove dummy language modules #2035](https://github.com/pmd/pmd/pull/2035)
-    *   [[core] Remove statistical rule (final step) #2005](https://github.com/pmd/pmd/pull/2005)
-    *   [[core] Support NoAttribute for XPath #1825](https://github.com/pmd/pmd/pull/1825)
-    *   [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
-    *   [[core] Add checker-qual dependency #1827](https://github.com/pmd/pmd/pull/1827)
-    *   [[core] Remove default implementation of getXPathNodeName #1826](https://github.com/pmd/pmd/pull/1826)
-    *   [[core] Remove dump facade #1801](https://github.com/pmd/pmd/pull/1801)
-    *   [[core] Abstract away optional AST traversals (first step) #1426](https://github.com/pmd/pmd/pull/1426)
+*   Unsorted list of related issues:
+    *   [x] [[core] Add checker-qual dependency #1827](https://github.com/pmd/pmd/pull/1827)
+    *   [ ] [[all] Breaking API changes for 7.0.0 #881](https://github.com/pmd/pmd/issues/881)
+    *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
+    *   [ ] [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
+    *   [ ] [[pom] Maven POM Rules don't check files named "pom.xml" #1540](https://github.com/pmd/pmd/issues/1540)
 
 -----
 
