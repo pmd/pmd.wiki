@@ -2,11 +2,84 @@ Main Issue: ??
 
 # Status
 
-*   unclear
+## AST
+
+Grammar is mostly done, these are most of these PRs in the past year: https://github.com/pmd/pmd/pulls?page=2&q=label%3Ain%3Aast+is%3Aclosed+is%3Apr
+
+This wiki page has some more details further down
+
+Some changes were ported back to be developed on pmd 7.0.x. This includes
+* #2166 (TextAvailableNode)
+* #2055 (ViolationSuppressor)
+* Some changes to core utilities like CollectionUtil, NodeStream
+
+## Symbol table
+
+<details>
+
+<summary>Background info</summary>
+
+The point of the java grammar rewrite is to have a *more* abstract syntax tree, with 1. more regularity, and 2. more specificity in the type of nodes it exposes. In particular, one end goal is to remove *ambiguous names* from the tree, by using semantic information.
+
+To that end the symbol table code has been rewritten to be more general and more useful. Where the old symbol table was mostly an index of AST nodes, and type resolution complemented it with information extracted from Class instances, the new symbol table bridges these two representation with the concept of *symbols*.
+
+Symbols are an abstraction over a java class. Currently, two implementations are provided:
+* one backed by AST nodes
+* one backed by Class instances
+
+</details>
+
+Timeline until now: https://github.com/pmd/pmd/pulls?q=is%3Apr+label%3Ain%3Asymbol-table+updated%3A%3E%3D2019-10-24+
+
+Summary of what is already merged:
+* symbols implementations for Class and AST nodes
+* there is also a "placeholder" implementation for unresolved symbols in case the classpath is incomplete.
+* symbol tables are implemented
+* disambiguation is implemented
+
+#### Type resolution
+
+<details>
+
+<summary>Background info</summary>
+
+TODO
+
+Downsides of current typeres
+* unmaintainable code
+* no separation of concerns
+* using Class doesn't preserve generics, needs a complete classpath
+* performance
+  * too many classloader calls
+  * type inference engine is exponential in number of variables
+* functionality
+  * inference of lambdas/method refs
+  * inference using context information (java 8+)
+  * too much information that could be used by rules is just thrown away
+
+</details>
+
 
 # What's left to do
 
-*   unclear
+## Symbol table
+
+* inherited members are not considered for disambiguation (easy to do but needs a lot of tests)
+* error reporting of disambiguation is ok, but the logger implementation is a placeholder that needs to be moved to pmd-core (needs changes to the Parser API)
+* symbols have no access to type information
+* using Class is not a great solution, we could use ASM to read class files instead, so we can avoid loading the classes. We can also get more info this way, eg constant initializers, and we avoid reading and decoding the body of methods for nothing.
+
+## Type resolution
+
+* provide a set of classes and interfaces to represent types
+  * class and interface types, and type variables, will be backed by symbols
+  * primitive types are their own thing, don't need user-supplied symbols
+  * intersection, wildcard, array types just combine other types
+* refactor the API of TypeNode and subclasses (not a big change)
+* provide an alternative to ClassTypeResolver
+* implement a new type inference engine
+* lastly, remove the old implementation 
+
 
 # Related issues
 
