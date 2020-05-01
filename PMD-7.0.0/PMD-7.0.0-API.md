@@ -1,3 +1,185 @@
+Main Issue: [[core] Define clearly private and public API #995](https://github.com/pmd/pmd/issues/995)
+
+# Status
+
+*   unclear
+* [[New Schema|Schema-version-7.0.0]]
+* [[Property framework|Property-framework-7-0-0]]
+
+# What's left to do
+
+*   unclear
+*   First step: clarify general principles (not null, logging, exceptions, assertions, internal vs. impl, ...)
+*   Second step: break this up into smaller pieces, that means, define separate API parts. Define package names, modules.
+
+# Related issues
+
+*   Depends on
+    *   ?
+*   Unsorted list of related issues (open):
+    *   [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
+    *   [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962)
+    *   [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
+    *   [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
+    *   [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
+    *   [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
+    *   [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
+    *   [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
+    *   [[all] Use slf4j #896](https://github.com/pmd/pmd/issues/896) - because it's about logging
+    *   [[all] Breaking API changes for 7.0.0 #881](https://github.com/pmd/pmd/issues/881)
+    *   [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
+    *   [[[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
+    *   [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
+    *   [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
+    *   [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
+    *   [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
+    *   [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
+    *   [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
+    *   [[core] Support configurable tabsize for AST node position in reports #292](https://github.com/pmd/pmd/issues/292)
+    *   [[core] RFC: Analyzing embedded snippets from other languages #237](https://github.com/pmd/pmd/issues/237)
+    *   [[core] Render config errors #194](https://github.com/pmd/pmd/issues/194)
+    *   [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
+    *   [[core] DFA hits a hard limit of 6 iterations without results and logs #873](https://github.com/pmd/pmd/issues/873)
+    *   [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
+    *   [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
+    *   [[core] Allow numeric properties to be within an unbounded range #1204](https://github.com/pmd/pmd/issues/1204)
+    *   [[pom] Maven POM Rules don't check files named "pom.xml" #1540](https://github.com/pmd/pmd/issues/1540)
+    *   [[test] Rule tests don't handle Rule configuration errors #1473](https://github.com/pmd/pmd/issues/1473)
+    *   [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
+    *   [[cpd][core]Add displaying total number of tockens per file #1569](https://github.com/pmd/pmd/issues/1569)
+    *   [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
+    *   [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
+    *   [[core] PMD must display number of rules contravened or errors found #1995](https://github.com/pmd/pmd/issues/1995)
+*   Unsorted list of related issues (closed):
+    *   [[core] Add wildcards to node stream API #2405](https://github.com/pmd/pmd/pull/2405)
+    *   [[core] Generify GenericToken, cleanup Token managers & CPD #2371](https://github.com/pmd/pmd/pull/2371)
+    *   [[core] Simplify metrics framework (for PMD 7) #2292](https://github.com/pmd/pmd/pull/2292)
+    *   [[core] Cleanup language version handlers #2248](https://github.com/pmd/pmd/pull/2248)
+    *   [[core] Merge JavaCC build scripts #2211](https://github.com/pmd/pmd/pull/2211)
+    *   [[core] Things missing in the node stream API #2220](https://github.com/pmd/pmd/pull/2220)
+    *   [[core] Remove filters #2198](https://github.com/pmd/pmd/pull/2198)
+    *   [[core] NodeStream API #1622](https://github.com/pmd/pmd/pull/1622)
+    *   [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
+    *   [[core] Wire processing stages into SourceCodeProcessor #1796](https://github.com/pmd/pmd/pull/1796)
+    *   [[core] Remove dummy language modules #2035](https://github.com/pmd/pmd/pull/2035)
+    *   [[core] Remove statistical rule (final step) #2005](https://github.com/pmd/pmd/pull/2005)
+    *   [[core] Support NoAttribute for XPath #1825](https://github.com/pmd/pmd/pull/1825)
+    *   [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
+    *   [[core] Add checker-qual dependency #1827](https://github.com/pmd/pmd/pull/1827)
+    *   [[core] Remove default implementation of getXPathNodeName #1826](https://github.com/pmd/pmd/pull/1826)
+    *   [[core] Remove dump facade #1801](https://github.com/pmd/pmd/pull/1801)
+    *   [[core] Abstract away optional AST traversals (first step) #1426](https://github.com/pmd/pmd/pull/1426)
+
+-----
+
+# First details
+
+*   API "types"
+    *   Language modules ("adding a new language")
+        * Make it easy to implement a new language
+        * Remove duplication!
+        * Metrics framework:
+            * cache metric in the node, not in that global cache
+              * eases garbage collection, removes static state,
+              plays well with multifile (only data available is
+              in the nodes).
+        * Dataflow api
+        * Custom Violation Suppressors (see [#2055](https://github.com/pmd/pmd/pull/2055))
+        * Designer Bindings (see [#2118](https://github.com/pmd/pmd/pull/2118))
+    *   Rule ("adding custom rule")
+        *   Test framework (pmd-test, pmd-lang-test)
+            *   Kotlin DSL for node/AST tests
+            *   Rule tests
+        *   Properties framework
+            *   See [[Discussion: property framework|Property-framework-7-0-0]]
+            *   allow to use properties in rule messages, e.g. `$0 exceeds the configured minimumLength of $minimumLength`...
+        *   XPath, see [[XPath for 7.0.0|PMD-7.0.0-XPath]]
+        *   Reporting violations
+    *   Ruleset management (loading, schema, …)
+        *   Goals:
+          * better schema validation, e.g. clearly know which attributes are mandatory/optional. Currently 2 use cases are mixed: rule definition, rule reference.
+          * Also xpath rules could use some syntactic sugar (currently they are just normal rule definition).
+          * Less noisy warning/ error handling (eg hide multiple warnings behind a "your ruleset has warnings"), e.g. avoid issues like [#1794 [core] Ruleset Compatibility fails with excluding rules](https://github.com/pmd/pmd/issues/1794)
+          * See also [sf issue 1537 [core] Implement strict ruleset parsing](https://sourceforge.net/p/pmd/bugs/1537/)
+          * Maybe allow for multiple instances of the same rule in a ruleset. USe case could be:
+            *   Rule A with property X=Y and priority 1 (e.g. EmptyCatchBlock with allowCommentedBlocks=true)
+            *   Rule A with property X=Z and priority 3 (e.g. EmptyCatchBlock with allowCommentedBlocks=false)
+            *   In that case, both rules should be executed, but the reported violations have a different priority.
+                This allows for failing the build for "serious" problems and have a report with all problems at
+                the same time. One issue with that is of course, that the two rules overlap, so that for
+                catch blocks with comments, two violations will be reported. We might consolidate that and
+                just retain the violation with the highest priority.
+            *   See [comment #2006#issuecomment-547212238](https://github.com/pmd/pmd/issues/2006#issuecomment-547212238).
+        *   Better output of what's going on: e.g. active rules, ignored rules due to minimum priority, ...
+            *   See [comment at #2006#issuecomment-540242439](https://github.com/pmd/pmd/issues/2006#issuecomment-540242439)
+            *   Currently this is logged only in debug
+        *   Schema update: [[Schema Version for 7.0.0|Schema-version-7.0.0]]
+        *   Tooling:
+            *   Have a tool, that analysis your ruleset and tells you: Which rules are available but not used by your ruleset?
+                Which rules are used by your ruleset, but a deprecated? That would be a interesting info when
+                upgrading from one PMD version to the next.
+            *   Maybe part of a ruleset editor?
+            *   See [comment at #2059#issuecomment-547274683](https://github.com/pmd/pmd/pull/2059#issuecomment-547274683)
+    *   Logging/ error handling
+        *   Error handling: We should avoid flooding users with deprecation warnings.
+    *   Programmatic API
+        *   users: CLI, maven, eclipse-plugin, ant task (gradle)
+        *   think from "how" the API must be used (what would a "perfect" API look like),
+            *   then work out what needs to change
+        *   report, formatters
+            *   properties… on the command line
+            *   deprecate properties? renderer properties should be private, implementation detail.
+            *   Proper handling of charset/encoding
+            *   [#1962 [core] Simplify Report API](https://github.com/pmd/pmd/issues/1962)
+        *   CLI
+            *   I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
+            *   [#1445 Allow CLI to take globs as parameters](https://github.com/pmd/pmd/issues/1445)
+            *   Add `--version` option to display the version and capabilities (supported languages). See also discussion on [#1913 [core] "-help" CLI option ends with status code != 0](https://github.com/pmd/pmd/issues/1913).
+        *   [#461 Please externalize the mapping of file extensions to languages as preference file](https://github.com/pmd/pmd/issues/461)
+            *   [#1540 Maven POM Rules don't check files named "pom.xml"](https://github.com/pmd/pmd/issues/1540)
+        *   Core AST API - see below [Language Specific Improvements](#language-specific-improvements)
+        *   "Document Manipulation API" - `net.sourceforge.pmd.document`. API added when working on quick fixes/autofixes.
+*   API Tooling
+    *   We should really consider JApiCmp or similar, see [#494 [core] Adopt JApiCmp to enforce control over API changes](https://github.com/pmd/pmd/issues/494)
+*   Existing issues (to be integrated into this wiki)
+    *   [#881 Breaking API changes for 7.0.0](https://github.com/pmd/pmd/issues/881)
+    *   [#995 Define clearly private and public API ](https://github.com/pmd/pmd/issues/995)
+
+## Language Specific Improvements
+This includes changes to the AST.
+
+*   All Languages
+    *   setters for the AST nodes should be package private. These are called only during parsing.
+    *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning (e.g. variable name, method name, ...).
+    *   More useful AST navigation: e.g. a if statement has a condition, so there should be a `getCondition()` which returns the correct child.
+    *   Support for ANTLR based grammars with Swift as an example language
+        *   see project [Full Antlr Support](https://github.com/pmd/pmd/wiki/Taken-Ideas-Archive#full-antlr-support)
+        * [x]   [#1658 [core] Node support for Antlr-based languages](https://github.com/pmd/pmd/pull/1658)
+        * [x]   [#1698 [core] [swift] Antlr Base Parser adapter and Swift Implementation](https://github.com/pmd/pmd/pull/1698)
+        * [x]   [#1774 [core] Antlr visitor rules](https://github.com/pmd/pmd/pull/1774)
+        * [ ]   Create a sample rule for swift
+        * [ ]   XPath support for Antlr based grammars
+        * [ ]   Unit tests for Antlr support
+        * [ ]   Documentation
+    *   Support for language agnostic suppression mechanism (like `@SuppressWarning('abc')`). This applies
+        at least for Java and Apex.
+        * See [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927) (`AnnotationSuppressionUtil`)
+        * Could use rule tags/category information?
+        * See also [#1900 [java] Full @SuppressWarnings support](https://github.com/pmd/pmd/issues/1900)
+
+## Internal implementation of source processing
+
+Is this maybe part of language module api?
+
+*   [ ] Document plan around source processing stages
+    *   [x] [#1426 [core] Abstract away optional AST traversals (first step)](https://github.com/pmd/pmd/pull/1426)
+    *   [ ] [#1796 [core] Wire processing stages into SourceCodeProcessor](https://github.com/pmd/pmd/pull/1796)
+*   Analysis context? Might be helpful with [#1371 [RFC] [POC] - report missing classes](https://github.com/pmd/pmd/pull/1371)
+*   Rule chain -> performance
+
+
+-----
+
 # API General Design Goals
 
 *   Reduce published API as much as possible. Expose abstractions as interfaces, but don't publish the implementation.

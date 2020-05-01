@@ -1,3 +1,47 @@
+Main Issue: ??
+
+# Status
+
+*   unclear
+
+# What's left to do
+
+*   unclear
+
+# Related issues
+
+many
+
+-----
+
+# First details
+
+*   Grammar changes: see [[Java changes|PMD-7.0.0-Java]]
+*   Symbol table
+    *   [#1566 Symbol reference framework](https://github.com/pmd/pmd/pull/1566)
+*   Data flow
+*   Type resolution: report missing classes / incomplete auxclasspath #1371
+*   Drop parsing support for Java <= 1.5?
+
+    Should we stop supporting java versions <= 1.5 ? The fact that “assert” and
+    “enum” are not tokens in our grammar makes many parts of it wonky. Public
+    support for 1.5 ended in 2009, paying customer support in 2015.
+
+    ->Yes, let's remove support for it in PMD 7. If someone needs Java 1.5,
+    there is still PMD 6.x available.
+
+    enumLookahead() seems like a bit of overkill, can it use Modifiers somehow?
+*   Rule updates (deprecations, etc..)
+    *   [UseObjectForClearerApi](https://pmd.github.io/latest/pmd_rules_java_design.html#useobjectforclearerapi):
+        Deprecate in favor of [ExcessiveParameterList](https://pmd.github.io/latest/pmd_rules_java_design.html#excessiveparameterlist), which is even configurable.
+        See also discussion at [#1752](https://github.com/pmd/pmd/pull/1752).
+    *   [AvoidFinalLocalVariable](https://pmd.github.io/latest/pmd_rules_java_codestyle.html#avoidfinallocalvariable):
+        Deprecate because it does not make much sense. See discussion at [#1482](https://github.com/pmd/pmd/pull/1482) and [#811](https://github.com/pmd/pmd/issues/811).
+    *   [SimplifyStartsWith](https://pmd.github.io/latest/pmd_rules_java_performance.html#simplifystartswith): This might not be a performance benefit anymore. The suggested code is not only to so readable but also prone to IndexOutOfBounds - see [#1868](https://github.com/pmd/pmd/issues/1868).
+    *   [#2022 [java,apex] Remove deprecated and unused rules](https://github.com/pmd/pmd/pull/2022)
+    *   [#1609 [java] Drop AtLeastOneConstructor](https://github.com/pmd/pmd/issues/1609) - maybe. Need to understand the motivation behind the rule. Seems to be just style.
+    *   AvoidLiteralsInIfCondition: Change default value of property "ignoreExpressions" - see [#2150](https://github.com/pmd/pmd/pull/2150)
+    *   Unused rules (rules that have not been referenced by any ruleset) have been removed: [#2022](https://github.com/pmd/pmd/pull/2022). The list of rules is maintained here: https://github.com/pmd/pmd/wiki/Project-Ideas-%5BMature%5D#new-rules
 
 # Java AST Changes
 
