@@ -300,6 +300,9 @@ Other ideas:
 *   Enum rule: Rule to enforce trailing comma for enum constants. Possible with PMD 7.0.0.
 *   Cognitive Complexity rule, see also [#2162 [apex] Cognitive Complexity rule](https://github.com/pmd/pmd/issues/2162)
     and [#2329 [java] Cognitive Complexity Rule for java](https://github.com/pmd/pmd/issues/2329).
+*   Java 14 specific rules:
+    *   Use a switch expression instead of a switch statement
+    *   Use multiple case labels instead of fall-through
 
 
 #### Impact

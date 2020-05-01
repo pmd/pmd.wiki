@@ -109,23 +109,16 @@ TODO: merge with roadmap / future directions
 
 ## Other
 
-*   Jenkins integration tests/samples
+*   Jenkins integration tests/samples. Maybe part of pmd-examples repo.
 *   Groovy (or any other scripting language) rules (@rsoesemann). This means, that you can write a small visitor
     scriptlet inside the rule set XML file, that allows you to share custom rules more easily. This is more flexible
     than XPath rules, but less heavy than Java rules.
-*   Complete language support for cpd only languages (e.g. swift…)
+*   Complete language support for cpd only languages (e.g. go, kotlin, ...)
 *   autofixes (see also [#693 Autofixes feature development](https://github.com/pmd/pmd/issues/693))
 *   some kind of universal AST -> rules for more than one language
 *   Simple PMD GUI / Web GUI?
 *   Multifile analysis
     *   Generic ClassCounterRule? Counts the number of classes within the project being analyzed. Some kind of metric?
-*   Type of rules
-    *   Parsed
-        *   Java implementation
-        *   XPath
-        *   Groovy script
-    *   Tokens?
-    *   File based (no parsing, plain text - e.g. regex)
 *   Mixing languages [#237 RFC: Analyzing embedded snippets from other languages](https://github.com/pmd/pmd/issues/237)
     *   Java + javadoc
     *   Regex (in Pattern.compile(“..”), depends on host language)
@@ -142,3 +135,4 @@ TODO: merge with roadmap / future directions
     you get a online representation of the AST. You might even run XPath rules on that. Kind of a online version
     of the designer maybe. But first feature could be, to pretty print a code snippet - so, the online version
     of the tree dump API.
+*   Generate a PDF version of the documentation

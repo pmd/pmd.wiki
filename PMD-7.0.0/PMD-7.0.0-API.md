@@ -3,14 +3,100 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 # Status
 
 *   unclear
-* [[New Schema|Schema-version-7.0.0]]
-* [[Property framework|Property-framework-7-0-0]]
 
 # What's left to do
 
 *   unclear
 *   First step: clarify general principles (not null, logging, exceptions, assertions, internal vs. impl, ...)
 *   Second step: break this up into smaller pieces, that means, define separate API parts. Define package names, modules.
+
+# Topics
+
+## General principles
+
+### Nullable
+
+### Package Names
+
+### Glossary
+
+
+
+## CLI API
+
+## Programmatic API to call PMD
+
+*   Loading files -> file extensions, data sources
+*   Processing API
+*   Multifiles Analysis
+
+## RuleSet API
+
+*   [[New Schema|Schema-version-7.0.0]]
+
+## Rule API
+
+*   [[Property framework|Property-framework-7-0-0]]
+*   Reporting Violations
+*   i18n for (rule) violation messages
+*   Violation Suppressing
+*   Rules based on AST, Text, scripting language (groovy, future)
+    *   Rule != visitor, separating rules and visitors
+*   Logging of processing errors (cross-cutting!)
+*   Rule Execution Lifecycle (start, end, ...)
+*   Rule Development Lifecycle (incubating, stable, deprecated)
+*   Rule Chain
+
+
+## Reporting API
+
+*   Renderers
+*   Logging of processing errors (cross-cutting!)
+
+
+## Language Implementing API
+
+*   AST, Node, NodeStream, DataMap, @Text (textual representation of a node)
+    *   Designer Bindings / Tree Dumper
+    *   Autofix/Quickfix -> Document API
+*   Parser + Parser Options
+*   Metrics
+*   Language Module
+*   CPD vs. PMD
+*   Symbol Table
+*   Dataflow
+*   Mixing Languages
+*   Logging of processing errors (cross-cutting!)
+    *   Semantic Error vs. Parsing Error
+*   Grammar
+    *   javacc
+    *   antlr
+    *   decorater / treebuilder
+
+
+## XPath
+
+*   XML schema of AST
+*   @NoAttribute extension
+*   Logging of processing errors (cross-cutting!)
+
+
+
+## Debugging Support
+
+*   Designer Bindings
+*   Tree Dumper
+*   toString of Nodes...
+*   Testframework
+*   Benchmark
+
+## Miscellaneous
+
+Stuff the doesn't fit into the categories above.
+
+*   Source Code Minimizer (-> https://github.com/pmd/pmd-scm). Different use case.
+
+
 
 # Related issues
 
@@ -145,6 +231,14 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   [#881 Breaking API changes for 7.0.0](https://github.com/pmd/pmd/issues/881)
     *   [#995 Define clearly private and public API ](https://github.com/pmd/pmd/issues/995)
 
+*   Type of rules
+    *   Parsed
+        *   Java implementation
+        *   XPath
+        *   Groovy script (future)
+    *   Tokens?
+    *   File based (no parsing, plain text - e.g. regex)
+
 ## Language Specific Improvements
 This includes changes to the AST.
 
@@ -166,6 +260,8 @@ This includes changes to the AST.
         * See [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927) (`AnnotationSuppressionUtil`)
         * Could use rule tags/category information?
         * See also [#1900 [java] Full @SuppressWarnings support](https://github.com/pmd/pmd/issues/1900)
+
+
 
 ## Internal implementation of source processing
 

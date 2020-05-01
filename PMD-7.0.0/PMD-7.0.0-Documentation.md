@@ -61,3 +61,9 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
     available at runtime. So in additional of the rule doc that is generated, also generate a json doc.
     With that json, we can write a simple javascript app, where one can click-together a custom ruleset.
     That could be sort of a light-weight rule set editor.
+*   PMD Doc: in the header should always be the latest stable version and the release date of this version. Then
+    it's simple to see, when the last release was.
+*   PMD Doc: Useful would be a overview of supported java versions vs. PMD version. Maybe in combination with Maven plugin.
+    That should help to answer the questions like: minimum required version of PMD for supporting Java xyz.
+*   PMD Doc: FAQ section, based on questions from github / stackoverflow
+
