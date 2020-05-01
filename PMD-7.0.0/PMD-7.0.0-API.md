@@ -291,7 +291,7 @@ TODO
     to read the position... beginLine, beginColumn, endLine, endColumn). The position
     could also have convenience methods like "length", "offset".
 
-- [ ] [#1800 Unimplement org.w3c.dom.Node from the XmlNodeWrapper](https://github.com/pmd/pmd/pull/1800) - provide `getFirstChild()`, `getLastChild()` convienience methods
+- [x] [#1800 Unimplement org.w3c.dom.Node from the XmlNodeWrapper](https://github.com/pmd/pmd/pull/1800) - provide `getFirstChild()`, `getLastChild()` convienience methods
 
 - [ ] The designer uses javadoc from AST nodes. So all AST nodes should provide a small BNF snippet of the grammar marked with `<pre class="grammar">...</pre>`. It might also provide docs for XPath attributes of the current AST node.
 
@@ -299,7 +299,7 @@ TODO
     *   comments should be nodes?
     *   should we keep whitespace as special nodes as well?
 
-*   [ ] Default methods on generated visitor interfaces for all languages, similar to [#1446 [java] Use default method on generated visitor interfaces](https://github.com/pmd/pmd/pull/1446)
+*   [x] Default methods on generated visitor interfaces for all languages, similar to [#1446 [java] Use default method on generated visitor interfaces](https://github.com/pmd/pmd/pull/1446)
 
 *   Consider adding something like `T getData(DataKey<T> key)` to the node interface, where `DataKey` just ensures the visible API is strongly typed
     * In fact, the designer already has something like that: [DataHolder](https://github.com/pmd/pmd-designer/blob/master/src/main/java/net/sourceforge/pmd/util/fxdesigner/util/DataHolder.java). Nodes should most probably contain a DataHolder of the sort.
@@ -326,7 +326,7 @@ TODO
     `toString()`, but languages could return more info for specific nodes, like for VariableDeclarationId the
     variable name.
 
-*   [ ] [#2172 Deprecate Jjtree methods from the node interface](https://github.com/pmd/pmd/pull/2172)
+*   [x] [#2172 Deprecate Jjtree methods from the node interface](https://github.com/pmd/pmd/pull/2172)
     *   The methods "testingOnly..." must be removed.
     *   Which methods should we expose on the AST classes? Currently we have these **jjt\*** methods like
         `jjtAddChild()`, `jjtClose()`, `jjtGetParent()`, ... . While we definitely need to have methods to traverse
@@ -348,7 +348,7 @@ TODO
 
         With Java 8, we can use default methods and so AbstractNode is more and more useless.
 
-*   [ ] Cleanup work on 7.0.x:
+*   [x] Cleanup work on 7.0.x: [#2447](https://github.com/pmd/pmd/pull/2447) (cleanup abstract node), [#2239](https://github.com/pmd/pmd/pull/2239) (merging javacc build scripts) 
     * Share implementations for the Jjtree builder (eg JjtreeJavaParserState)
     * Stop using JavaCC to generate stuff like ParseException/TokenMgrError, those are part of our API and we should
     properly own them.

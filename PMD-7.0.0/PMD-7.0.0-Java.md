@@ -184,7 +184,7 @@ Plan:
 
   * [x] Merge different increment/decrement expressions [#1890](https://github.com/pmd/pmd/pull/1890)
 
-  * [ ] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
+  * [x] Close [#497 RFC: new layer of abstraction atop PrimaryExpressions](https://github.com/pmd/pmd/issues/497). Solution is implemented.
 
   * Operator nodes:
     *   [x] Implement [#1661 About operator nodes](https://github.com/pmd/pmd/issues/1661)
@@ -395,7 +395,8 @@ Plan:
 * [x] Verify that [#997 Java8 parsing corner case with annotated array types](https://github.com/pmd/pmd/issues/997) is fixed and documented (next major development, template in [[Java_clean_changes]])
   * Depends on "use ArrayTypeDims on VariableDeclaratorId, MethodDeclaration"
 
-* [ ] Remove wrapper nodes that only serve to group the annotations with their subject
+* [x] Remove wrapper nodes that only serve to group the annotations with their subject
+  * Fixed by [#2300](https://github.com/pmd/pmd/pull/2300)
 
   <details>
 
@@ -409,8 +410,9 @@ Plan:
   </details>
 
 
-* [ ] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)? :+1:
+* [x] Probably: unify all Annotation nodes (merge NormalAnnotation, MarkerAnnotation and SingleMemberAnnotation). Maybe not necessary, if we can select by ASTAnnotation (that's the interface)? :+1:
     * IMO it's better to unify them. That's because `@A` and `@A()` are semantically equivalent, yet are different nodes. The parsing is also not very natural and uses a lot of lookaheads, just to respect a syntax-only distinction.
+    * Fixed by [#2282](https://github.com/pmd/pmd/pull/2282)
     
 * [x] Annotated vargargs. See [comment on #1875](https://github.com/pmd/pmd/pull/1875#issuecomment-505928884)
   * [#2203 Leftovers about Dimensionable & type annotations](https://github.com/pmd/pmd/pull/2203)
@@ -780,13 +782,15 @@ Plan:
 * [ ] Add openjdk12 sources for use with pmd-regression-tester
 
 
-* [ ] Stop ClassScope building nodes itself to represent implicit declarations of enums
+* [x] Stop ClassScope building nodes itself to represent implicit declarations of enums
+    * Technically the problems it causes (internal API leak) are fixed by [#2447](https://github.com/pmd/pmd/pull/2447), can be removed later
+    * The newer symbol table already updated to create symbols for implicit enum & record members
 
     <details>
     Symbols should be used instead
     </details> 
 
-* [ ] Fix [#998 [java] AST inconsistencies around FormalParameter](https://github.com/pmd/pmd/issues/998)
+* [x] Fix [#998 [java] AST inconsistencies around FormalParameter](https://github.com/pmd/pmd/issues/998)
     * [x] Separate FormalParameter from catch clause formal parameters (see [JLS §14.20](https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-CatchFormalParameter)) and other improvements around FormalParameter
 
 * [x] Fix [#1128 [java] Improve ASTLocalVariableDeclaration](https://github.com/pmd/pmd/issues/1128)
@@ -810,7 +814,8 @@ Plan:
   * [#2055 [core] Violation Suppressors](https://github.com/pmd/pmd/issues/2055)
 
 
-* [ ] Split `AbstractNode` to not force the root class to have `beginLine`, `endLine`, etc fields 
+* [x] Split `AbstractNode` to not force the root class to have `beginLine`, `endLine`, etc fields
+  * Part of [#2447](https://github.com/pmd/pmd/pull/2447) 
 
   <details>
     `AbstractJavaNode`: beginLine, beginColumn, endLine, endColumn - setting from firstToken/lastToken? Or in AbstractNode? Since we store the first/last token, we could return the position from the tokens instead of maintaining fields beginColumn...
