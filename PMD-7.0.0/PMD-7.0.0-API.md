@@ -14,11 +14,60 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 ## General principles
 
-### Nullable
+*   Reduce published API as much as possible. The smaller the API, the more can be changed.
+*   Expose abstractions as interfaces, but don't publish the implementation. That allows us to
+    change the implementations as needed. As long as we keep the interfaces.
+*   PMD core should depend on a set of interfaces that language implementations can implement
+    however they want, provided they respect the contract of the interface.
+*   The published API should not depend on another library (like Jaxen, Antlr), otherwise
+    we won't be able to change/update that library. Because updating the library possibly
+    changes the API then.
+    *   The exception to this rule is the `@Nullable` annotation.
+
+### Default is NonNull unless Nullable
+
+*   API is considered NonNull unless otherwise noted.
+*   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
+    parameters or return types nullable.
+    *   [x] [[core] Add checker-qual dependency #1827](https://github.com/pmd/pmd/pull/1827)
+    *   Optional might be used, but it has e.g. the disadvantage, that it can't be overridden.
+    *   See [Optional vs. Nullable](https://github.com/pmd/pmd/pull/1759) for details.
 
 ### Package Names
 
+*   Base package is always `net.sourceforge.pmd`.
+*   Each API part must be in a separate sub package (e.g. `net.sourceforge.pmd.lang`).
+*   The `.internal` packages are used to hide the implementations, that are not part of the
+    public API. This is internal and can change any time.
+*   The annotation `@InternalApi` will be used for APIs that have to live in a public API
+    package. This is still internal and can change any time.
+*   There are also `.impl` packages. These contains base classes of the API (like abstract
+    classes) and default implementations that help to implement our API. The classes in
+    the `.impl` package are also published API.
+
 ### Compatibility
+
+*   Semantic Versioning:
+    *   major: incompatible changes require a major version change
+    *   minor: compatible changes, improvements are minor version change
+    *   patch: bugfixes only are patch version change
+*   Level of support for language modules: Maintained (= supported), Incubating (= experimental),
+    Deprecated (= will be removed, if no one steps up).
+    *   Removed language modules can be collected in a pmd-contrib repository, but that
+        will remain probably unmaintained
+    *   When would we remove a language version? According to semver, only with the next
+        major release.
+*   Lifecycle of API:
+    *   Maintained (= supported) - will be available throughout the major version
+    *   Incubating (= `@Experimental`). It can change and might also be removed from
+        one minor version to the next. Once the annotation is removed, it is promoted
+        to being maintained.
+    *   Deprecated - will be removed with the next major version.
+*   Beginning with PMD 7, we'll use a tool to verify compatibility from one (minor) release to
+    the next.
+    *   [ ] [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
+
+
 
 ### Glossary
 
@@ -41,7 +90,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   [ ] [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
 
 
-## Programmatic API to call PMD
+## Programmatic API to call PMD and CPD
 
 **Purpose:** (Tight) Integration of PMD into other tools
 
@@ -84,6 +133,10 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Better output of what's going on: e.g. active rules, ignored rules due to minimum priority, ...
     *   See [comment at #2006#issuecomment-540242439](https://github.com/pmd/pmd/issues/2006#issuecomment-540242439)
     *   Currently this is logged only in debug
+*   Reading and writing rulesets ("RuleSetWriter")
+*   Make a nice Java API to get the category rulesets for a language / list built-in rules
+*   `getCategories()`: could be a enum, we have a fixed set of categories.
+*   Maybe?? support different versions of the schema - would help in transition from PMD 6 to 7.
 
 **Documentation:**
 
@@ -172,7 +225,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Language Module
     * Make it easy to implement a new language
     * Remove duplication!
-*   CPD vs. PMD
+*   Support for both CPD and PMD
 *   Symbol Table
 *   Dataflow
 *   Mixing Languages
@@ -244,49 +297,13 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 Stuff the doesn't fit into the categories above.
 
 *   Source Code Minimizer (-> https://github.com/pmd/pmd-scm). Different use case.
+*   [ ] [[all] Breaking API changes for 7.0.0 #881](https://github.com/pmd/pmd/issues/881)
 
-
-
-# Related issues
-
-*   Unsorted list of related issues:
-    *   [x] [[core] Add checker-qual dependency #1827](https://github.com/pmd/pmd/pull/1827)
-    *   [ ] [[all] Breaking API changes for 7.0.0 #881](https://github.com/pmd/pmd/issues/881)
-    *   [ ] [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
 
 -----
 
 
 # API General Design Goals
-
-*   Reduce published API as much as possible. Expose abstractions as interfaces, but don't publish the implementation.
-*   PMD core should depend on a set of interfaces that language implementations can implement however they want, provided they respect the contract of the interface.
-*   API is considered NonNull unless otherwise noted.
-*   We use [The Checker Framework](https://checkerframework.org/) with the `@Nullable` annotation to mark
-    parameters or return types nullable.
-
-## Optional vs. `@Nullable`
-
-(From https://github.com/pmd/pmd/pull/1759)
-
-> One thing I decided which may be controversial is not to use `java.util.Optional` in the AST API. Instead I went with JSR
-> 305's `@Nullable` and `@Nonnull` annotations, for several reasons:
->   * The Optional type was initially added as a form of documentation, specifically for return types (eg not for fields or
-> method parameters). Nullable annotations achieve the same goal but may be used in all places where it's useful, without
-> having to explicitly wrap and unwrap optionals everywhere.
->   * Using annotations makes it possible to incrementally migrate the codebase to this better documented form, without
-> introducing API breaking changes. Many existing methods that have a nullable result won't need to be broken.
->   * Using annotations improves the Kotlin compatibility by a long range. The AST API can be deemed idiomatic in both Java
-> and Kotlin.
->   * The Optional API is very incomplete anyway, eg it lacks an `isEmpty` method, `ifPresentOrElse`, or
-> [`or`](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)  (added in Java
-> 11, 9 and 9 respectively), there's still no `ifEmpty`. Many times you just want to check whether a node is present, in
-> which case dealing with Optional instead of doing a simple null check is obnoxious. When you do want to use Optional
-> features like `map` or stuff then `Optional.ofNullable` is easy to add.
->   * The difference that made me switch is that it's possible to override a Nullable method with a Nonnull method, which is
-> of course not possible with Optional. This allows more things to be abstracted. E.g. you can have an interface
-> `QualifiableExpr { @Nullable getLhs(); }` and implement it in `ASTArrayAccess` with a `@Nonnull`, instead of having to
-> return a never-empty Optional.
 
 
 ## Language API
@@ -327,11 +344,6 @@ enum JavaVersion {
 # Description of the new APIs
 
 TODO
-
-## Rulesets
-
-* Make a nice Java API to get the category rulesets for a language / list built-in rules
-* `getCategories()`: could be a enum, we have a fixed set of categories.
 
 ## AST API
 
