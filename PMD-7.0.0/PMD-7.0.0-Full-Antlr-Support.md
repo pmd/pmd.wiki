@@ -1,21 +1,22 @@
-Main Issue: ??
+Main Issue: ?? Support for ANTLR based grammars with Swift as an example language
 
 # Status
 
 *   unclear
 
-# What's left to do
+# Tasks
 
-*   Clarify API: We should not expose antlr specific API into the PMD's node API
-*   [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
-*   [[doc] Add ANTLR documentation #1881](https://github.com/pmd/pmd/pull/1881)
+*   [x] [[core] Node support for Antlr-based languages #1658](https://github.com/pmd/pmd/pull/1658)
+*   [x] [[core] [swift] Antlr Base Parser adapter and Swift Implementation #1698](https://github.com/pmd/pmd/pull/1698)
+*   [x] [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
+*   [ ] Clarify API: We should not expose antlr specific API into the PMD's node API
+*   [ ] [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
+*   [ ] [[doc] Add ANTLR documentation #1881](https://github.com/pmd/pmd/pull/1881)
+*   [ ] Create a sample rule for swift
+*   [ ] XPath support for Antlr based grammars
+*   [ ] Unit tests for Antlr support
+*   [ ] Documentation
 
-# Related issues
-
-*   Closed
-    *   [[core] Node support for Antlr-based languages #1658](https://github.com/pmd/pmd/pull/1658)
-    *   [[core] [swift] Antlr Base Parser adapter and Swift Implementation #1698](https://github.com/pmd/pmd/pull/1698)
-    *   [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
 
 -----
 
