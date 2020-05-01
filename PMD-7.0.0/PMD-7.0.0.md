@@ -19,6 +19,15 @@ yet. So, on the branch, the grammar changes would be done in multiple chunks and
 after that the rules would be fixed. Only then, the extra branch might be merged
 back to pmd/7.0.x. During that, pmd/7.0.x is open for other unrelated changes.
 
+**Designer support:** The corresponding development branch for the designer is [compat-7.0](https://github.com/pmd/pmd-designer/tree/compat-7.0).
+The focus of this branch is just to keep up with breaking-API changes made on `pmd/7.0.x`,
+not yet to introduce new features.
+  * To try out PMD 7 features in the designer, you can eg do a local install of the PMD 7 modules 
+you want to work with (eg `mvn clean install -pl pmd-core,pmd-lang-test,pmd-test,pmd-java`),
+then run the designer from your IDE (in Intellij there are some pre-made run configurations).
+If you can't run the designer from your IDE, the slow path is to install `pmd-ui` locally,
+then `pmd-dist`, and use the `pmd-bin-7.0.0-SNAPSHOT.zip`.
+
 ---
 
 # Summary of PMD 7
