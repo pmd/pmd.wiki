@@ -98,6 +98,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 **Users:** CLI, maven, eclipse-plugin, ant task (gradle)
 
+**Core Concepts:** DataSource, Configuration, ProgressMonitor, ...
+
 *   Loading files -> file extensions, data sources
 *   Processing API
     *   progress report
@@ -173,8 +175,14 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         *   Could use rule tags/category information?
         *   See also [#1900 [java] Full @SuppressWarnings support](https://github.com/pmd/pmd/issues/1900)
 *   Logging of processing errors (cross-cutting!)
-*   Rule Execution Lifecycle (start, end, ...)
-*   Rule Development Lifecycle (incubating, stable, deprecated)
+*   Rule Execution Lifecycle (start, end, ...): Missing lifecycle methods in `Rule`:
+    *   Rule::beforeAllFiles
+    *   Rule::afterAllFiles
+    *   Rule::beforeFile (currently start())
+    *   Rule::afterFile (currently end())
+    *   TODO figure out parameters for these methods
+*   Rule Development Lifecycle (incubating, stable, deprecated) -> https://pmd.github.io/latest/pmd_devdocs_rule_deprecation_policy.html
+    *   we don't have incubating... maybe that is what in the old days "controversial" was for?
 *   Rule Chain -> performance
 *   Rule Implementation Types
     *   Parsed
@@ -214,12 +222,88 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 ## Language Implementing API
 
 *   AST API
+    *   **Users**: rule developers
     *   AST, Node, NodeStream, DataMap, @Text (textual representation of a node)
-        *   setters for the AST nodes should be package private. These are called only during parsing.
-        *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning (e.g. variable name, method name, ...).
-        *   More useful AST navigation: e.g. a if statement has a condition, so there should be a `getCondition()` which returns the correct child.
+        *   What methods do the super classes (`AbstractNode`, ...) provide? Maybe we don't
+            need a abstract node at all, see below.
+        *   TODO: Describe DataMap purpose and use cases
+            *   Consider adding something like `T getData(DataKey<T> key)` to the node interface, where
+                `DataKey` just ensures the visible API is strongly typed.
+            *   In fact, the designer already has something like that:
+                [DataHolder](https://github.com/pmd/pmd-designer/blob/master/src/main/java/net/sourceforge/pmd/util/fxdesigner/util/DataHolder.java).
+                Nodes should most probably contain a DataHolder of the sort.
+            *   That's a replacement for the current `getUserData`.
+            *   This makes the AST "extensible" externally by our internal subsystems,
+                by rules, and by external tools (eg designer)
+    *   Guidelines for AST nodes:
+        *   should hide what's not relevant to someone examining the AST.
+        *   constructors and setters for the AST nodes should be package private. These are called only
+            by the parser.
+        *   concrete node classes should be final
+        *   base classes should be hidden (and not public): no obscure public base classes, with which a
+            node can have 10 possible types.
+           *    Nodes should have as shallow a class hierarchy as possible. Class hierarchies like those
+                of `AbstractJavaAccessTypeNode` or `MethodLikeNode` and co are inflexible and too
+                specific. `LambdaExpression` has a method `isStrictFp` because of that. I don't mind
+                about interface hierarchies with default methods, but nodes shouldn't.
+        *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning
+            (e.g. variable name, method name, ...).
+            *   Note: Designer Bindings -> getMainAttribute
+        *   More useful AST navigation: e.g. a if statement has a condition, so there should be a
+            `getCondition()` which returns the correct child.
+            *   should be high-level. `n.getLastChild()` is more intuitive than
+            `n.jjtGetChild(n.jjtGetNumChildren() - 1)`,  `klass.getSimpleName()` is better
+            than `klass.getImage()`.
+            *   no implemementation specific methods like `jjt*...`.
+        *   When to implement Iterator?
+        *   Nodes should expose the accessors that are relevant to them and only those. Methods
+            like `ASTThrowStatement#getFirstClassOrInterfaceTypeImage` are way too specific, and
+            are perhaps used by one rule in the codebase.
+        *   See also `@NoAttribute` --> [XPath](#xpath)
+        *   Javadoc: BNF snippets should describe all the possible states a node can have when it ends up
+            in a rule. That's to avoid the rule developer finding out about an edge case in the wild.
+            That's also for us to consider all edge cases when making the API, without having to spend
+            our time in the grammar file. bnf snippets for abstract types enumerate the possible subtypes.
+            *   The designer uses javadoc from AST nodes. So all AST nodes should provide a small BNF
+                snippet of the grammar marked with `<pre class="grammar">...</pre>`. It might also
+                provide docs for XPath attributes of the current AST node.
+        *   should be well documented. You shouldn't have to look at the implementation to find out what
+            a method does.
+        *   The jjtree generated comment ("// generate by jjtree - do not change...") must be removed.
+        *   Naming: Similar nodes should have a common suffix, like "Expr", "Type", "Name", ...
+        *   Override `getChild()` to return the specific child type, if it can be only one
+            type. No need for casting then.
+        *   `AbstractJavaNode` overrides `getBeginLine()`/`getBeginColumn()`, taking the
+            position from the first token ... does this make sense for other languages too?
+            Should we have something like `getPosition()` on the nodes? (to not have 4 methods
+            to read the position... beginLine, beginColumn, endLine, endColumn). The position
+            could also have convenience methods like "length", "offset".
+            *   AbstractNode is becoming completely irrelevant, each language implementation is only
+                using a different subset of the fields.
+            *   Many methods can be provided by a default implementation in the Node interface
+            *   The "id" of a node is not needed (was only used to get the XPath node name from jjtree)
+            *   text positions (beginLine, beginColumn, etc.) might not be needed, if we can
+                always delegate to a token
+        *   Debugging support: toString() of nodes...
     *   Designer Bindings / Tree Dumper
     *   Autofix/Quickfix -> Document API
+*   Uniform handling of comments and whitespaces
+    *   comments should be nodes?
+    *   should we keep whitespace as special nodes as well?
+    *   Maybe Parser Options?
+*   Clarify root node: Consider introducing a real "RootNode" kind of node type. In Java we have now
+    (in PMD 7 java-grammar) both
+    a `ASTCompilationUnit` and a `getRootNode()` method. Apex has multiple root nodes
+    (see [#1937 [apex] Apex should only have a single RootNode](https://github.com/pmd/pmd/issues/1937). In PLSQL,
+    I've implemented a way
+    to get hold of the complete source code of the analyzed file. In that case, this root node
+    might be a file node "FileNode" (however, the analyzed source code does not need to originate from files only,
+    it could also be downloaded from the web or from a database).
+    *   Each language should have only one node type, that serves a a root node.
+    *   It might be a "virtual"/"artificial" node like "CompilationUnit". Maybe the name should be
+        something like "CodeUnit", "AnalyzedCodeUnit". It is the "thing" on which PMD operates,
+        the "DataSource".
+    *   Need a core concept for the thing, that PMD operates on - ASTRoot?
 *   Parser + Parser Options
 *   Metrics
 *   Language Module
@@ -238,9 +322,46 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Custom Violation Suppressors (see [#2055](https://github.com/pmd/pmd/pull/2055)) --> [Rule API](#rule-api)
 *   Designer Bindings (see [#2118](https://github.com/pmd/pmd/pull/2118)) --> [Debugging Support](#debugging-support)
 *   "Document Manipulation API" - `net.sourceforge.pmd.document`. API added when working on quick fixes/autofixes.
+    *   `getText()` - Bridge between AST and the underlying text - see #2166
+        *   [ ] Unicode escapes are not handled gracefully. This needs to be fixed - discovered in #2166
+    *   Text regions
 *   internal implementation of source processing / source processing stages
     *   AST traversals, processing stages
     *   Analysis Context? Might be helpful with [#1371 [RFC] [POC] - report missing classes](https://github.com/pmd/pmd/pull/1371)
+* Language instances should only be retrieved queried from `LanguageRegistry`. LanguageRegistry could be simplified, eg it's very error-prone to have to rely on strings, and finding the right type of "name" for a language. (findLanguageByTerseName, findLanguage, ...)
+  * I'd say we should publish an enum of standard language ids, and have a method `LanguageRegistry#findByKey`. E.g.
+```java
+// if java is not on the classpath, returns null.
+Language java = LanguageRegistry.findByKey(StandardLanguages.JAVA);
+```
+
+* Instances of interfaces like LanguageVersionHandler, Parser and stuff should only be retrieved from the corresponding Language instance. Eg.
+```java
+Parser javaParser = LanguageRegistry.findByKey(StandardLanguages.JAVA).getParser();
+// But NOT
+JavaParser j = new JavaParser();
+```
+  * That decouples client code from the implementation classes, which is the whole point of publishing interfaces. The implementation classes can be made internal and changed at our discretion.
+  * LanguageVersion should be turned an interface. The current ordering behaviour is broken (refs [#1603](https://github.com/pmd/pmd/issues/1603)) and language implementations should be able to implement it at their own discretion. Language versions could for example be implemented in some enums to get a consistent ordering.
+  * The problem of relying on strings is also true for language versions. We could eg publish enums in language modules that represent standard language versions. E.g. in the Java module:
+```java
+// usage if you have a compile dependency on pmd-java
+// clients of just pmd-core should still use the Language instance directly
+LanguageVersion java12 = JavaVersions.JAVA_12.get();
+// published Api of pmd-java
+// the class or enum implementing LanguageVersion is internal
+enum JavaVersion {
+   // ...
+   ;
+   private String myName; // found out by constructor
+
+   public LanguageVersion get() {
+      LanguageRegistry.findByKey(StandardLanguages.JAVA).getVersion(myName);
+   }
+}
+```
+
+
 
 *   Issues
     *   [x] [[core] Add wildcards to node stream API #2405](https://github.com/pmd/pmd/pull/2405)
@@ -253,6 +374,10 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   [x] [[core] Abstract away optional AST traversals (first step) #1426](https://github.com/pmd/pmd/pull/1426)
     *   [x] [[core] Wire processing stages into SourceCodeProcessor #1796](https://github.com/pmd/pmd/pull/1796)
     *   [x] [[core] Antlr visitor rules #1774](https://github.com/pmd/pmd/pull/1774)
+    *   [x] [[xml] Unimplement org.w3c.dom.Node from the XmlNodeWrapper #1800](https://github.com/pmd/pmd/pull/1800)
+    *   [x] [[java] Make nodes have access to their text #2166](https://github.com/pmd/pmd/pull/2166)
+    *   [x] [[core] Deprecate jjtree methods from the Node interface #2172](https://github.com/pmd/pmd/pull/2172)
+    *   [x] [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
@@ -262,6 +387,9 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   [ ] [[cpd][core] Add displaying total number of tokens per file #1569](https://github.com/pmd/pmd/issues/1569)
     *   [ ] [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
     *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
+    *   [ ] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
+    *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
+    *   [ ] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
 
 ## XPath
 
@@ -306,147 +434,11 @@ Stuff the doesn't fit into the categories above.
 # API General Design Goals
 
 
-## Language API
-
-* Language instances should only be retrieved queried from `LanguageRegistry`. LanguageRegistry could be simplified, eg it's very error-prone to have to rely on strings, and finding the right type of "name" for a language. (findLanguageByTerseName, findLanguage, ...)
-  * I'd say we should publish an enum of standard language ids, and have a method `LanguageRegistry#findByKey`. E.g.
-```java
-// if java is not on the classpath, returns null.
-Language java = LanguageRegistry.findByKey(StandardLanguages.JAVA);
-```
-
-* Instances of interfaces like LanguageVersionHandler, Parser and stuff should only be retrieved from the corresponding Language instance. Eg.
-```java
-Parser javaParser = LanguageRegistry.findByKey(StandardLanguages.JAVA).getParser();
-// But NOT
-JavaParser j = new JavaParser();
-```
-  * That decouples client code from the implementation classes, which is the whole point of publishing interfaces. The implementation classes can be made internal and changed at our discretion.
-  * LanguageVersion should be turned an interface. The current ordering behaviour is broken (refs [#1603](https://github.com/pmd/pmd/issues/1603)) and language implementations should be able to implement it at their own discretion. Language versions could for example be implemented in some enums to get a consistent ordering.
-  * The problem of relying on strings is also true for language versions. We could eg publish enums in language modules that represent standard language versions. E.g. in the Java module:
-```java
-// usage if you have a compile dependency on pmd-java
-// clients of just pmd-core should still use the Language instance directly
-LanguageVersion java12 = JavaVersions.JAVA_12.get();
-// published Api of pmd-java
-// the class or enum implementing LanguageVersion is internal
-enum JavaVersion {
-   // ...
-   ;
-   private String myName; // found out by constructor
-
-   public LanguageVersion get() {
-      LanguageRegistry.findByKey(StandardLanguages.JAVA).getVersion(myName);
-   }
-}
-```
-
 # Description of the new APIs
 
 TODO
 
 ## AST API
-
-*   New annotation `@NoAttribute` -> [#1825 Support NoAttribute for XPath](https://github.com/pmd/pmd/pull/1825)
-*   What methods do the super classes (`AbstractNode`, ...) provide?
-*   Can we come up with "rules", how a AST node should usually be implemented?
-    *   When to implement Iterator?
-    *   What data to expose?
-    *   constructor package private
-    *   Javadoc requirements (grammar relations)
-    *   concrete node classes should be final
-    *   any setters for fields should be package private as well (only used by the parser)
-* I think some preliminary guidelines should be:
-    * The API of an AST is published *for rule developers*. So the API
-         * should hide what's not relevant to someone examining the AST. No construction methods, no setter, no obscure public base classes, with which a node can have 10 possible types.
-         * should be high-level. `n.getLastChild()` is more intuitive than `n.jjtGetChild(n.jjtGetNumChildren() - 1)`,  `klass.getSimpleName()` is better than `klass.getImage()`.
-         * should be well documented. You shouldn't have to look at the implementation to find out what a method does.
-         * BNF snippets should describe all the possible states a node can have when it ends up in a rule. That's to avoid the rule developer finding out about an edge case in the wild. That's also for us to consider all edge cases when making the API, without having to spend our time in the grammar file.
-             * At least I'm doing so right now: bnf snippets for abstract types enumerate the possible subtypes.
-         * Nodes should expose the accessors that are relevant to them and only those. Methods like `ASTThrowStatement#getFirstClassOrInterfaceTypeImage` are way too specific, and are perhaps used by one rule in the codebase.
-
-* More petty things:
-   * [This jjtree generated comment](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTThrowStatement.java#L17-L19) should be removed everywhere. It prevents the nodes from inheriting a richer documentation.
-   * Nodes should have as shallow a class hierarchy as possible. Class hierarchies like those of `AbstractJavaAccessTypeNode` or `MethodLikeNode` and co are inflexible and too specific. `LambdaExpression` has a method `isStrictFp` because of that. I don't mind about interface hierarchies with default methods, but nodes shouldn't
-
-*  Naming: Similar nodes should have a common suffix, like "Expr", "Type", "Name", ...
-*  Override `jjtGetChild()` to return the specific child type, if it can be only one
-    type. No need for casting then.
-    In [#1622](https://github.com/pmd/pmd/pull/1622) there's this interface [`SingleChildNode`](https://github.com/pmd/pmd/pull/1622/files#diff-5e3c8b1639c485f84873a1f972fe4291) that's meant to enforce this pattern.
-
-*   `AbstractJavaNode` overrides `getBeginLine()`/`getBeginColumn()`, taking the
-    position from the first token ... does this make sense for other languages too?
-    Should we have something like `getPosition()` on the nodes? (to not have 4 methods
-    to read the position... beginLine, beginColumn, endLine, endColumn). The position
-    could also have convenience methods like "length", "offset".
-
-- [x] [#1800 Unimplement org.w3c.dom.Node from the XmlNodeWrapper](https://github.com/pmd/pmd/pull/1800) - provide `getFirstChild()`, `getLastChild()` convienience methods
-
-- [ ] The designer uses javadoc from AST nodes. So all AST nodes should provide a small BNF snippet of the grammar marked with `<pre class="grammar">...</pre>`. It might also provide docs for XPath attributes of the current AST node.
-
-*   Uniform handling of comments and whitespaces
-    *   comments should be nodes?
-    *   should we keep whitespace as special nodes as well?
-
-*   [x] Default methods on generated visitor interfaces for all languages, similar to [#1446 [java] Use default method on generated visitor interfaces](https://github.com/pmd/pmd/pull/1446)
-
-*   Consider adding something like `T getData(DataKey<T> key)` to the node interface, where `DataKey` just ensures the visible API is strongly typed
-    * In fact, the designer already has something like that: [DataHolder](https://github.com/pmd/pmd-designer/blob/master/src/main/java/net/sourceforge/pmd/util/fxdesigner/util/DataHolder.java). Nodes should most probably contain a DataHolder of the sort.
-    * The current `getUserData` would map naturally to this new system.
-    * This makes the AST "extensible" externally by our internal subsystems, and by external tools (eg designer)
-
-*   Consider introducing a real "RootNode" kind of node type. In Java we have now (in PMD 7 java-grammar) both
-    a `ASTCompilationUnit` and a `getRootNode()` method. Apex has multiple root nodes (see [#1937 [apex] Apex
-    should only have a single RootNode](https://github.com/pmd/pmd/issues/1937). In PLSQL, I've implemented a way
-    to get hold of the complete source code of the analyzed file. In that case, this root node
-    might be a file node "FileNode" (however, the analyzed source code does not need to originate from files only,
-    it could also be downloaded from the web or from a database).
-    *   Each language should have only one node type, that serves a a root node.
-    *   It might be a "virtual"/"artificial" node like "CompilationUnit". Maybe the name should be
-        something like "CodeUnit", "AnalyzedCodeUnit". It is the "thing" on which PMD operates,
-        the "DataSource".
-
-
-*   Deprecate `getImage()`, introduce getters with speaking names, like `getVariableName()`, `getMethodName()`,
-    `getLiteralAsString()`.
-
-    Note: The Designer will need some way to "pretty print" the nodes for the tree view. Maybe we need to provide
-    some kind of "NamingService", that each language can provide. The default implementation could just use
-    `toString()`, but languages could return more info for specific nodes, like for VariableDeclarationId the
-    variable name.
-
-*   [x] [#2172 Deprecate Jjtree methods from the node interface](https://github.com/pmd/pmd/pull/2172)
-    *   The methods "testingOnly..." must be removed.
-    *   Which methods should we expose on the AST classes? Currently we have these **jjt\*** methods like
-        `jjtAddChild()`, `jjtClose()`, `jjtGetParent()`, ... . While we definitely need to have methods to traverse
-        the tree (getParent(), getChild(int)), they probably shouldn't be called that way. It's PMD's AST API, not
-        javacc/jjtree.
-        If the methods are needed by jjtree, then maybe we can make them package-private. Probably needs adjustment
-        of the generator/ant script.
-    *   AbstractNode is becoming completely irrelevant, each language implementation is only using a different subset
-        of the fields.
-
-        Eg. the "id" of a node is widely misunderstood in all our codebase as something that must be unique for each
-        node (see the number of tests that create nodes manually with an ID of zero or one), but it's just something
-        that JJTree forces on us to select the xpath name of a node. Non-jjtree implementations don't need it,
-        and JJTree could just as well be passing the string directly. Meaning, that has nothing to do on the interface.
-
-        Wrapper implementations delegate most state to the underlying node and don't make use of the fields.
-        Even some JJTree ASTs delegate their text positions to their tokens (new Java grammar),
-        so that these four `int` fields are redundant.
-
-        With Java 8, we can use default methods and so AbstractNode is more and more useless.
-
-*   [x] Cleanup work on 7.0.x: [#2447](https://github.com/pmd/pmd/pull/2447) (cleanup abstract node), [#2239](https://github.com/pmd/pmd/pull/2239) (merging javacc build scripts) 
-    * Share implementations for the Jjtree builder (eg JjtreeJavaParserState)
-    * Stop using JavaCC to generate stuff like ParseException/TokenMgrError, those are part of our API and we should
-    properly own them.
-    * Factorize all those Ant generator scripts into a single one
-      * This is an enabler for all the points above. It helps us keep changes to shared Javacc logic in sync across PMD.
-      Sharing logic increases test coverage.
-
-*   [ ] [#2166](https://github.com/pmd/pmd/pull/2166) doesn't handle unicode escapes gracefully. Do something about it
-    when all JavaCC languages are on the same page.
 
 ### Description of the new NodeStream API
 
@@ -834,14 +826,6 @@ RuleSet::apply(RootNode n, RuleContext ctx) {
    }
 }  
 ```
-
-Missing lifecycle methods in `Rule`:
-* Rule::beforeAllFiles
-* Rule::afterAllFiles
-* Rule::beforeFile (currently start())
-* Rule::afterFile (currently end())
-
-TODO figure out parameters for these methods
 
 ## Open questions
 
