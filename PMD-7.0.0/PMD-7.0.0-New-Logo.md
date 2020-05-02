@@ -49,7 +49,7 @@ With #1663 we decided for a new logo, now we need to integrate it into the vario
 
 - [ ] Update PMD 7 Logo in the Designer
 
-  Create a branch for pmd 7 (https://github.com/pmd/pmd-designer)
+  Use the branch [compat-7.0](https://github.com/pmd/pmd-designer/tree/compat-7.0).
 
   Integrate the new logo ("branding").
 
@@ -60,9 +60,12 @@ With #1663 we decided for a new logo, now we need to integrate it into the vario
   Integrate the new logo ("branding").
 
 
-When launching:
+When releasing:
 
 - [ ] Merging the various branches (landing page, doc, designer, eclipse)
+
+After release:
+
 - [ ] Update PMD 7 Logo on https://github.com/organizations/pmd/settings/profile
 - [ ] Update PMD 7 Logo on https://sourceforge.net/p/pmd
 - [ ] Update PMD 7 Logo for https://github.com/pmd-bot

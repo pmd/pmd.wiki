@@ -44,6 +44,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   There are also `.impl` packages. These contains base classes of the API (like abstract
     classes) and default implementations that help to implement our API. The classes in
     the `.impl` package are also published API.
+    *   Example: AbstractNode
 
 ### Compatibility
 
@@ -223,6 +224,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 *   AST API
     *   **Users**: rule developers
+    *   Note: the changes here affect all languages...
     *   AST, Node, NodeStream, DataMap, @Text (textual representation of a node)
         *   What methods do the super classes (`AbstractNode`, ...) provide? Maybe we don't
             need a abstract node at all, see below.
@@ -249,6 +251,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         *   deprecate `Node.getImage()` - it is too generic. In each node, it has a different meaning
             (e.g. variable name, method name, ...).
             *   Note: Designer Bindings -> getMainAttribute
+            *   also deprecate `Node.hasImageEqualTo(...)`
+            *   PLSQL has e.g. getCanonicalImage etc.
         *   More useful AST navigation: e.g. a if statement has a condition, so there should be a
             `getCondition()` which returns the correct child.
             *   should be high-level. `n.getLastChild()` is more intuitive than
@@ -285,10 +289,20 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
             *   text positions (beginLine, beginColumn, etc.) might not be needed, if we can
                 always delegate to a token
         *   Debugging support: toString() of nodes...
+    *   --> These guidelines should end up in a custom PMD rule to enforce this.
     *   Designer Bindings / Tree Dumper
     *   Autofix/Quickfix -> Document API
+    *   AST Manipulation methods
+        *   Needed for languages, that??? maybe tree builder
+        *   AbstractNode::addChild, insertChild, setChildren
+    *   Concepts: TextAvailableNode, RootNode, ... GenericNode?, ... TextCoordinates/Position/..., 
 *   Uniform handling of comments and whitespaces
     *   comments should be nodes?
+        *   From #2447: In pmd-java, Comment now extends AbstractJjtreeNode, it's technically a separate
+            tree: the parent of a comment cannot be a JavaNode, the child of a JavaNode cannot be a
+            Comment. Thankfully this is now enforced at compile time. This needs some more thought,
+            I don't know if this should stay or go, or what relation this would have to a "javadoc
+            language module".
     *   should we keep whitespace as special nodes as well?
     *   Maybe Parser Options?
 *   Clarify root node: Consider introducing a real "RootNode" kind of node type. In Java we have now
@@ -304,6 +318,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         something like "CodeUnit", "AnalyzedCodeUnit". It is the "thing" on which PMD operates,
         the "DataSource".
     *   Need a core concept for the thing, that PMD operates on - ASTRoot?
+    *   The Parser returns always a RootNode rather than a Node: `net.sourceforge.pmd.lang.Parser::parse`
+        *   Done with #2447
 *   Parser + Parser Options
 *   Metrics
 *   Language Module
@@ -312,7 +328,11 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Support for both CPD and PMD
 *   Symbol Table
 *   Dataflow
-*   Mixing Languages
+    *   This seems to be java specific for now
+    *   There might be some usages in plsql... (but there are no rules, that use it)
+    *   I'd rather make this one a java specific API and only later a core api
+    *   That means deprecating the API on PMD6
+*   Mixing Languages (jsp + html + javascript, apex + visualforce, java + javadoc, ...)
 *   Logging of processing errors (cross-cutting!)
     *   Semantic Error vs. Parsing Error
 *   Grammar
@@ -378,6 +398,7 @@ enum JavaVersion {
     *   [x] [[java] Make nodes have access to their text #2166](https://github.com/pmd/pmd/pull/2166)
     *   [x] [[core] Deprecate jjtree methods from the Node interface #2172](https://github.com/pmd/pmd/pull/2172)
     *   [x] [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
+    *   [x] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
@@ -387,7 +408,6 @@ enum JavaVersion {
     *   [ ] [[cpd][core] Add displaying total number of tokens per file #1569](https://github.com/pmd/pmd/issues/1569)
     *   [ ] [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
     *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
-    *   [ ] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
     *   [ ] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
 
@@ -412,10 +432,11 @@ enum JavaVersion {
     *   Kotlin DSL for node/AST tests
     *   Rule tests
     *   Tree dumper based AST tests
+    *   rule test schema
 *   Benchmark
 
 *   Issues
-    *   [x] [[core] Remove dummy language modules #2035](https://github.com/pmd/pmd/pull/2035)
+    *   [x] [[core] Remove incomplete language modules #2035](https://github.com/pmd/pmd/pull/2035)
     *   [x] [[core] Remove dump facade #1801](https://github.com/pmd/pmd/pull/1801)
     *   [ ] [[test] Rule tests don't handle Rule configuration errors #1473](https://github.com/pmd/pmd/issues/1473)
 
