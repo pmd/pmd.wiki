@@ -36,7 +36,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 ### Package Names
 
 *   Base package is always `net.sourceforge.pmd`.
-*   Each API part must be in a separate sub package (e.g. `net.sourceforge.pmd.lang`).
+*   Each API part must be in a separate sub package (e.g. `net.sourceforge.pmd.lang` or 
+    `net.sourceforge.pmd.core.lang`?).
 *   The `.internal` packages are used to hide the implementations, that are not part of the
     public API. This is internal and can change any time.
 *   The annotation `@InternalApi` will be used for APIs that have to live in a public API
@@ -45,6 +46,14 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     classes) and default implementations that help to implement our API. The classes in
     the `.impl` package are also published API.
     *   Example: AbstractNode
+*   Package names for modules: each module (e.g. pmd-core, pmd-java, pmd-xml) should use
+    a different base package name, so that from the package name of a class one can conclude in which
+    module the source can be found. This also helps when javadoc is generated, as a package
+    should only be in one module.
+    *   Example: pmd-core -> net.sourceforge.pmd.core for "very general core APIs", but e.g.
+        ~net.sourceforge.pmd.lang~ net.sourceforge.pmd.core.lang for language api?
+    *   Example: pmd-xml -> net.sourceforge.pmd.xml ~or net.sourceforge.pmd.lang.xml??~ ...
+    *   General rule: `net.sourceforg.pmd.<module-name without pmd- prefix>.sub-packages`
 
 ### Compatibility
 

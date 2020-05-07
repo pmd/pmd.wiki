@@ -37,6 +37,8 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
 
 
 ## Documentation
+*   Remove references to the sourceforge forum ("... If you think this can be improved..."). Foster
+    the "Edit me on github" link.
 *   Document how to test SNAPSHOT versions of PMD
     *   use the correct maven repository... which one?
 *   More step by step guides
