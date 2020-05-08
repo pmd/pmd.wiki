@@ -135,4 +135,5 @@ TODO: merge with roadmap / future directions
     you get a online representation of the AST. You might even run XPath rules on that. Kind of a online version
     of the designer maybe. But first feature could be, to pretty print a code snippet - so, the online version
     of the tree dump API.
+    *   Basically something like https://astexplorer.net just for the PMD specific ASTs.
 *   Generate a PDF version of the documentation

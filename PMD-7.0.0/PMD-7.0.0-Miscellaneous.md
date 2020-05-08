@@ -11,6 +11,11 @@ Main Issue: ??
 # Related issues
 
 *   [ ] [[all] Use slf4j #896](https://github.com/pmd/pmd/issues/896)
+    *   Decide on the logging backend (log4j, logback, ...) and provide a default runtime + test
+        configuration
+    *   Integrate it into the CLI flags (`-debug`)
+    *   Create a custom PMD rule to avoid usage of java.util.logging - only slf4j should be allowed
+    *   Refactor logging statements (split into tasks for each pmd module)
 
 -----
 

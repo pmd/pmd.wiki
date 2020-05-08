@@ -41,7 +41,7 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
     the "Edit me on github" link.
 *   Document how to test SNAPSHOT versions of PMD
     *   use the correct maven repository... which one?
-*   More step by step guides
+*   More step by step guides ("walkthrough")
     *   TOOD: which ones are missing?
 *   Add gradle docu
     *   We have ant and maven examples, but gradle is missing
