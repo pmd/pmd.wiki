@@ -2,9 +2,11 @@ Main Issue: [[all] Integrate new PMD logo #1931](https://github.com/pmd/pmd/issu
 
 # Status
 
-*   New logo has been selected via a call for logo + vote (#1663). The result is this:
-
-![New PMD Logo](https://user-images.githubusercontent.com/1573684/58763687-836eaf80-855e-11e9-8506-9b6130a92628.png)
+*   2020-05-11: New logo has been selected via a call for logo + vote (#1663). The result is this:
+    
+    ![New PMD Logo](https://user-images.githubusercontent.com/1573684/58763687-836eaf80-855e-11e9-8506-9b6130a92628.png)
+    
+    Now it needs to be implemented at the various places.
 
 # Tasks
 

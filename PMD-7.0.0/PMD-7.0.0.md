@@ -41,7 +41,8 @@ This are the features considered in scope for the first PMD 7 release.
 
 **Rationale:** Modernize the logo, get rid of the gun.
 
-**Status:**
+**Status:** 2020-05-11: New logo has been selected via a call for logo + vote.
+Now it needs to be implemented at the various places.
 
 **Details:** [[PMD 7.0.0 New Logo|PMD-7.0.0-New-Logo]]
 
@@ -49,7 +50,7 @@ This are the features considered in scope for the first PMD 7 release.
 
 **Rationale:** Clear separation between API and Implementation. Should help future development.
 
-**Status:**
+**Status:** unclear
 
 **Details:** [[PMD 7.0.0 API|PMD-7.0.0-API]]
 
@@ -57,7 +58,8 @@ This are the features considered in scope for the first PMD 7 release.
 
 **Rationale:** Leverage existing grammars written in Antlr, easier support for new languages.
 
-**Status:**
+**Status:** 2020-05-11: basic support for antlr is done, but API clarification is needed. This will
+lead to additional refactoring and documentation update. Blocked by [[PMD 7.0.0 API|PMD-7.0.0-API]].
 
 **Details:** [[PMD 7.0.0 Full Antlr Support|PMD-7.0.0-Full-Antlr-Support]]
 
