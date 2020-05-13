@@ -158,59 +158,6 @@ are on the topic.**
 
 
 
-## Better documentation
-
-I guess, this will be really helpful to attract new users and developers. The tasks are to design a modern landing page and create content for both end-users and developers. See also the issues
-[#1523](https://sourceforge.net/p/pmd/bugs/1523/),
-[#1524](https://sourceforge.net/p/pmd/bugs/1524/),
-[#1525](https://sourceforge.net/p/pmd/bugs/1525/).
-
-There are a couple of open questions, such as:
-
-*   Where should the documentation live?
-*   In a separate repository or near the code? It gives us more freedom in
-changing/creating the documentation, but it's a bit a coordination issue
-when releasing a new version or adding a new rule (which might or might
-not be available in the latest release).
-*   Still using maven site?
-*   Should we support a downloadable offline documentation?
-
-I believe we need a more streamlined experience for new users to help them
-setup the tool on their chosen IDE / build tool, and setup a working
-RuleSet. Currently the process involves reading a bit about how the RuleSet
-xml formats is, then going through the huge list of rules available and
-their options, and choose which ones to add. I believe we can help a lot on
-this with 2 simple things:
-
-   1. Have a Quickstart page which covers all steps (tool integration,
-   ruleset configuration) in explicit order. There is no such thing on the
-   current web.
-   2. Provide one or more default RuleSets to be used out of the box
-   (similar to what Checkstyle does). We can be conservative on which rulesets
-   to have enabled, and let advanced users expand and improve them.
-
-Also of note, we are not even mentioning Gradle as an integration for PMD
-on either the current site nor the new proposal, but PMD is a first class
-citizen for Gradle
-<https://docs.gradle.org/current/userguide/pmd_plugin.html>;.
-
-I personally see no value in being able to download any extra
-documentation. I for one never felt the need for it.
-
-To get users started, the jEdit plugin lets the user choose to use a set of
-default rules. The selected rules are those suggested by PMD best practices
--- unused code, basic rules, some design rules, a few controversial rules,
-and imports rules. This seems to be a pretty good starting place.
-
-Are you referring to
-http://pmd.github.io/pmd-5.5.2/overview/bestpractices.html or do we have
-a more details "official" recommendation?
-Would be also interesting to compare, which tools have which rules by
-default enabled... (maven, gradle, ...)
-
-What about https://readthedocs.org/ ?
-
-
 ## Performance
 
 It would be great to have some performance tests, that

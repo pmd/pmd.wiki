@@ -98,6 +98,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     *   [ ] [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
     *   [ ] [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
     *   [ ] [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
+    *   [ ] [[core] Allow to specify command line options via properties file #2087](https://github.com/pmd/pmd/issues/2087)
 
 
 ## Programmatic API to call PMD and CPD
@@ -149,6 +150,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Make a nice Java API to get the category rulesets for a language / list built-in rules
 *   `getCategories()`: could be a enum, we have a fixed set of categories.
 *   Maybe?? support different versions of the schema - would help in transition from PMD 6 to 7.
+*   [sourceforge: #1466 [core] Support sharing properties across mutliple rules](https://sourceforge.net/p/pmd/bugs/1466/)
 
 **Documentation:**
 
@@ -221,6 +223,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Logging of processing errors (cross-cutting!)
 *   Properties (configurability of renderers)
 *   Proper handling of charset/encoding
+*   How to report violations?
+*   How to report metrics?
 
 
 *   Issues
@@ -331,6 +335,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         *   Done with #2447
 *   Parser + Parser Options
 *   Metrics
+    *   Would be useful to report metrics somehow.
+        Use case: https://github.com/jenkinsci/metrics-aggregation-plugin
 *   Language Module
     * Make it easy to implement a new language
     * Remove duplication!
@@ -448,6 +454,7 @@ enum JavaVersion {
     *   [x] [[core] Remove incomplete language modules #2035](https://github.com/pmd/pmd/pull/2035)
     *   [x] [[core] Remove dump facade #1801](https://github.com/pmd/pmd/pull/1801)
     *   [ ] [[test] Rule tests don't handle Rule configuration errors #1473](https://github.com/pmd/pmd/issues/1473)
+    *   [ ] [[lang-test] Support cpd tests based on text comparison #2483](https://github.com/pmd/pmd/issues/2483)
 
 
 ## Miscellaneous
