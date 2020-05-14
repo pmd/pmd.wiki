@@ -948,3 +948,13 @@ Plan:
 
 
 * Deprecate getOperator methods. We'll simply change the return type from String to BinaryOp. This breaks Java compat, but ensures a smooth transition for XPath users.
+
+# Rules for Java
+
+-   [ ] Finish UnnecessaryCastRule
+    
+    Fully implemented Rule, but not in any ruleset:
+    [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java).
+    
+    Will need test cases!
+    

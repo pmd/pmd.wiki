@@ -2,7 +2,7 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
 
 # Status
 
-*   2020-05-14: first proposal of tasks to be done. 4 done, 30 open.
+*   2020-05-14: first proposal of tasks to be done. 4 done, 31 open.
 
 # Tasks
 
@@ -211,6 +211,11 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
             * Where does the schema need to be published? And how?
             * What namespace identifiers to use
         *   Remove roadmap and future direction page from docs -> wiki
+    -   [ ] \[doc] Short project history
+        
+        Might be interesting in general. Where did PMD start, how was the journey, etc.
+        
+        Could reuse some content of the book by Tom Copeland and https://www.datarespons.com/code-quality-assurance-with-pmd/
     -   [ ] \[doc] Migration Guide for upgrading PMD 6 --> 7
         *   Differ between use cases, e.g.
             * I'm using only built-in rules -> check whether the ruleset/rules are still available,

@@ -98,8 +98,6 @@ CPD support, that is, leave out those that only have CPD support.
 
 *   testng rules: [#1447 Provide TestNG rules similar to the existing JUnit rules](https://sourceforge.net/p/pmd/bugs/1447/)
 
-*   Fully implemented Rule, but not in any ruleset: [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java). Will need test cases!
-
 *   I'm thinking about [VariableNamingConventions](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/codestyle/VariableNamingConventionsRule.java) rule, which could be improved by using regexes instead of the current prefix/suffix (and underdocumented) properties. We could maybe even split the rule into one rule for fields and one for local variables/parameters
 
 *   In general, the Code Style rules could use a brushing up. There are some rules that could be merged (eg If and IfElse braces), and redundancy, e.g. MIsLeadingVariableName (which has 2 typos btw), which is a special case of VariableNamingConventions. SuspiciousConstantFieldName too, even though it seems backwards.

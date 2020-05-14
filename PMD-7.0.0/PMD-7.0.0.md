@@ -74,7 +74,7 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 
 **Status:**
 
-2020-05-14: first proposal of tasks to be done. 4 done, 30 open.
+2020-05-14: first proposal of tasks to be done. 4 done, 31 open.
 
 **Details:** [[PMD 7.0.0 Documentation|PMD-7.0.0-Documentation]]
 
@@ -101,6 +101,8 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 **Rationale:** Small improvements, refactorings and internals.
 
 **Status:**
+
+2020-05-14: first proposal of tasks to be done. 1 done, 8 open.
 
 **Details:** [[PMD 7.0.0 Miscellaneous|PMD-7.0.0-Miscellaneous]]
 
