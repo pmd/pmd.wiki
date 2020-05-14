@@ -8,6 +8,8 @@ Main Issue: [[all] Integrate new PMD logo #1931](https://github.com/pmd/pmd/issu
     
     Now it needs to be implemented at the various places.
 
+*   2020-05-14: 9 open tasks.
+
 # Tasks
 
 ---

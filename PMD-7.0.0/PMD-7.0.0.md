@@ -41,8 +41,12 @@ This are the features considered in scope for the first PMD 7 release.
 
 **Rationale:** Modernize the logo, get rid of the gun.
 
-**Status:** 2020-05-11: New logo has been selected via a call for logo + vote.
+**Status:**
+
+2020-05-11: New logo has been selected via a call for logo + vote.
 Now it needs to be implemented at the various places.
+
+2020-05-14: 9 open tasks.
 
 **Details:** [[PMD 7.0.0 New Logo|PMD-7.0.0-New-Logo]]
 
@@ -70,6 +74,8 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 
 **Status:**
 
+2020-05-14: first proposal of tasks to be done. 4 done, 30 open.
+
 **Details:** [[PMD 7.0.0 Documentation|PMD-7.0.0-Documentation]]
 
 ### XPath
@@ -77,6 +83,8 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 **Rationale:** Modernize.
 
 **Status:**
+
+2020-05-14: First proposal of tasks done. 1 done, 11 open, 3 optional
 
 **Details:** [[PMD 7.0.0 XPath|PMD-7.0.0-XPath]]
 

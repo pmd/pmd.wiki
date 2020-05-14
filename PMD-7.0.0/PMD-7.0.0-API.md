@@ -425,12 +425,16 @@ enum JavaVersion {
     *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
     *   [ ] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
+    *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
 
 ## XPath
 
 *   XML schema of AST
 *   @NoAttribute extension
 *   Logging of processing errors (cross-cutting!)
+*   Ideally, hide all Saxon-specific stuff from our published API, publish a set of implementation-independent interfaces instead. 
+*   Turn XPathRule into an interface, make each LanguageVersionHandler return an XPathRuleBuilder so that the actual implementation can be language-specific
+    *   Made possible by the Schema change for XPath rule defs
 
 *   Issues
     *   [x] [[core] Support NoAttribute for XPath #1825](https://github.com/pmd/pmd/pull/1825)
