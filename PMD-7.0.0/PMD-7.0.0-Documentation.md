@@ -163,7 +163,8 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
     *   Developer Documentation
         -   [ ] [[doc] Combine two different documentation on Building from source into one #985](https://github.com/pmd/pmd/issues/985)
             
-            * Setting up IDE - currently in wiki
+            * Setting up IDE - currently in wiki. Move it into the documentation and link from
+              Contributing/Building.
             * Describe how to build and test (= verify) a single module without
               rebuild whole PMD repository
             * Document how to test SNAPSHOT version of PMD. Snapshots versions of PMD
