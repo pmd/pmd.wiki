@@ -104,6 +104,47 @@ CPD support, that is, leave out those that only have CPD support.
 
 *   ClassNamingConventions is not configurable, it could use regexes for different class types too.
 
+*   Android: ProtectLogD and ProtectLogV. Similar to GuardLogStatement, but for Android
+    
+    ```java
+    // good
+    public class MyActivity extends Activity {
+        protected void foo() {
+            if (Config.LOGD) {
+                Log.d("Tag", "msg 1");
+            }
+            bar();
+            if (Config.LOGD) Log.d("Tag", "msg 2");
+            bar();
+            if (Config.LOGD && OTHER_DEBUG_FLAG) {
+                Log.d("Tag", "msg 3");
+            }
+        }
+        protected void foo2() {
+            if (Config.LOGV) {
+                Log.v("Tag", "msg 1");
+            }
+            bar();
+            if (Config.LOGV) Log.v("Tag", "msg 2");
+            bar();
+            if (Config.LOGV && OTHER_DEBUG_FLAG) {
+                Log.v("Tag", "msg");
+            }
+        }
+    }
+    
+    // not good
+    public class MyActivity extends Activity {
+        protected void foo() {
+            Log.d("Tag", "msg");
+            bar();
+        }
+        protected void foo2() {
+            Log.v("Tag", "msg");
+            bar();
+        }
+    }
+    ```
 
 ## Further thoughts
 
