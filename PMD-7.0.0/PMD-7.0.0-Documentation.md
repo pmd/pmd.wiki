@@ -59,6 +59,10 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
             Create an archive section, maybe we can just provide a directory listing.
             The download should only offer the latest version.
             
+        * Fix Mobile Usability issues: Text too small to read, Content wider than screen,
+            Viewport not set, Clickable elements too close together (issues found by
+            google search console). See https://support.google.com/webmasters/answer/9063469#error-types
+            
     *   User Documentation
         -   [x] [[docs] Update docs about writing rules #2267](https://github.com/pmd/pmd/pull/2267) (done in 6.22.0, XPath: Functions and Versions)
         -   [x] [[doc] Provide documentation for gradle integration and
@@ -93,6 +97,9 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
         -   [ ] \[doc] Create a Getting started series to replace the getting-started panel
             
             * More concrete examples/use cases, e.g. `-min` cli parameter - "How to use PMD"
+            * "I want to use PMD. I use maven. How?" (or ant or maven)
+              Create specific PMD Example Projects - https://github.com/pmd/pmd-examples
+              Similar what JUnit does: https://junit.org/junit5/docs/current/user-guide/#overview-getting-started-example-projects
             * "I want to use different rulesets for the main code and for the test code"
             * "I have some generated source that I don't want to check"
             * "I want to have a nice html report and a xml report for further tooling"
@@ -161,10 +168,23 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
             What is the minimum required version of PMD for supporting Java 14.
             
     *   Developer Documentation
-        -   [ ] [[doc] Combine two different documentation on Building from source into one #985](https://github.com/pmd/pmd/issues/985)
+        -   [ ] [[core] Promote wiki pages to standard doc pages #2492](https://github.com/pmd/pmd/issues/2492)
             
-            * Setting up IDE - currently in wiki. Move it into the documentation and link from
-              Contributing/Building.
+            * Keep CONTRIBUTING.md and improve it:
+                * see https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors)
+                * explain about the regression tester: when you create a PR, this is what happens:
+                  ci will build it, regression tester comments on it, the maintainer will have a look
+                  and provide feedback like requesting changes
+                * define/refine guidelines for PR submission
+                * keep CONTRIBUTING.md concise, more details can be added to
+                  [Developer Resources](https://pmd.github.io/latest/pmd_devdocs_development.html).
+            * Move [Setup IDE](https://github.com/pmd/pmd/wiki/Setup-IDE) from wiki into the
+              documentation and link from Contributing.
+            * Move [Newcomers' Guide](https://github.com/pmd/pmd/wiki/Newcomers%27-Guide into
+              the documentation)
+            * Remove BUILDING.md - it overlaps with
+              [Building PMD from source](https://pmd.github.io/latest/pmd_devdocs_building.html).
+              However, CONTRIBUTING should link to it.
             * Describe how to build and test (= verify) a single module without
               rebuild whole PMD repository
             * Document how to test SNAPSHOT version of PMD. Snapshots versions of PMD
@@ -181,14 +201,6 @@ Main Issue: [[doc] Documentations improvements tracker #1139](https://github.com
             
             * There is one reference to this feature in rule guidelines.
             
-        -   [ ] \[doc] Improve contributors guidelines
-            
-            * see https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors)
-            * explain about the regression tester: when you create a PR, this is what happens:
-              ci will build it, regression tester comments on it, the maintainer will have a look
-              and provide feedback like requesting changes
-            * define/refine guidelines for PR submission
-        
         -   [ ] \[doc] Provide a high-level overview of PMD's building blocks
             
             *   that's a basic overview of internals with uml diagrams (based on plantuml)
