@@ -81,6 +81,9 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 ### Glossary
 
+TODO. Here we should describe the concepts (like what is a File, a DataSource, what is the thing, that
+PMD outputs, probably Violations, ...)
+
 
 ## CLI API
 
@@ -186,6 +189,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         *   See [#1927 [java] Refactor annotation suppression](https://github.com/pmd/pmd/pull/1927) (`AnnotationSuppressionUtil`)
         *   Could use rule tags/category information?
         *   See also [#1900 [java] Full @SuppressWarnings support](https://github.com/pmd/pmd/issues/1900)
+        *   See also [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
 *   Logging of processing errors (cross-cutting!)
 *   Rule Execution Lifecycle (start, end, ...): Missing lifecycle methods in `Rule`:
     *   Rule::beforeAllFiles
@@ -234,6 +238,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 
 
 ## Language Implementing API
+
+TODO: This needs to split up into smaller chunks "Language Implementing API" is too big.
 
 *   AST API
     *   **Users**: rule developers
@@ -357,7 +363,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 *   Custom Violation Suppressors (see [#2055](https://github.com/pmd/pmd/pull/2055)) --> [Rule API](#rule-api)
 *   Designer Bindings (see [#2118](https://github.com/pmd/pmd/pull/2118)) --> [Debugging Support](#debugging-support)
 *   "Document Manipulation API" - `net.sourceforge.pmd.document`. API added when working on quick fixes/autofixes.
-    *   `getText()` - Bridge between AST and the underlying text - see #2166
+    *   `getText()` - Bridge between AST and the underlying text - see [[java] Make nodes have access to their text #2166](https://github.com/pmd/pmd/pull/2166)
         *   [ ] Unicode escapes are not handled gracefully. This needs to be fixed - discovered in #2166
     *   Text regions
 *   internal implementation of source processing / source processing stages
@@ -414,6 +420,7 @@ enum JavaVersion {
     *   [x] [[core] Deprecate jjtree methods from the Node interface #2172](https://github.com/pmd/pmd/pull/2172)
     *   [x] [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
     *   [x] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
+    *   [x] [[core] Revamp the language version alias APIs #2486](https://github.com/pmd/pmd/pull/2486)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
