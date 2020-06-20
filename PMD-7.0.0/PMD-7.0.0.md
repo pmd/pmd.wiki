@@ -48,6 +48,8 @@ Now it needs to be implemented at the various places.
 
 2020-05-14: 9 open tasks.
 
+2020-06-20: 2 of 9 tasks done.
+
 **Details:** [[PMD 7.0.0 New Logo|PMD-7.0.0-New-Logo]]
 
 ### API
@@ -96,13 +98,15 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 
 **Details:** [[PMD 7.0.0 Java|PMD-7.0.0-Java]]
 
-### Miscellaneous 
+### Miscellaneous
 
 **Rationale:** Small improvements, refactorings and internals.
 
 **Status:**
 
 2020-05-14: first proposal of tasks to be done. 1 done, 8 open.
+
+2020-06-20: 2 of 9 tasks done.
 
 **Details:** [[PMD 7.0.0 Miscellaneous|PMD-7.0.0-Miscellaneous]]
 

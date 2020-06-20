@@ -100,7 +100,7 @@ PMD outputs, probably Violations, ...)
     *   [ ] [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
     *   [ ] [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
     *   [ ] [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
-    *   [ ] [[core]CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
+    *   [ ] [[core] CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
     *   [ ] [[core] Allow to specify command line options via properties file #2087](https://github.com/pmd/pmd/issues/2087)
 
 
@@ -421,6 +421,7 @@ enum JavaVersion {
     *   [x] [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
     *   [x] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
     *   [x] [[core] Revamp the language version alias APIs #2486](https://github.com/pmd/pmd/pull/2486)
+    *   [x] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
@@ -431,7 +432,6 @@ enum JavaVersion {
     *   [ ] [[core] Conflicting contracts of getChild between PMD & Antlr #2235](https://github.com/pmd/pmd/issues/2235)
     *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
-    *   [ ] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
 
 ## XPath

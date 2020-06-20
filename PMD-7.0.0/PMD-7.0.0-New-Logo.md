@@ -10,4 +10,4 @@ Main Issue: [[all] Integrate new PMD logo #1931](https://github.com/pmd/pmd/issu
 
 *   2020-05-14: 9 open tasks.
 
-
+*   2020-06-20: 2 of 9 tasks done.
