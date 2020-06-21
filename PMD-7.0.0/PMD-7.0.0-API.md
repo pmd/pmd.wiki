@@ -153,7 +153,7 @@ PMD outputs, probably Violations, ...)
 *   Make a nice Java API to get the category rulesets for a language / list built-in rules
 *   `getCategories()`: could be a enum, we have a fixed set of categories.
 *   Maybe?? support different versions of the schema - would help in transition from PMD 6 to 7.
-*   [sourceforge: #1466 [core] Support sharing properties across mutliple rules](https://sourceforge.net/p/pmd/bugs/1466/)
+*   [sourceforge: #1466 [core] Support sharing properties across multiple rules](https://sourceforge.net/p/pmd/bugs/1466/)
 
 **Documentation:**
 
@@ -213,6 +213,7 @@ PMD outputs, probably Violations, ...)
 *   Issues
     *   [x] [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
     *   [x] [[core] Remove statistical rule (final step) #2005](https://github.com/pmd/pmd/pull/2005)
+    *   [x] [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
     *   [ ] [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
     *   [ ] [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
     *   [ ] [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
