@@ -673,6 +673,16 @@ See also "Document API" (`net.sourceforge.pmd.document`) and RegionByLine/Region
 
 TODO...
 
+### AST Visitors
+
+See [[swift] Refactor antlr implementation #2463](https://github.com/pmd/pmd/pull/2463) and
+[[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589).
+
+*   `net.sourceforge.pmd.lang.ast.AstVisitor` and `net.sourceforge.pmd.lang.ast.AstVisitorBase`
+    Parser-generator-agnostic visitors to be used by both JavaCC and Antlr.
+*   The main Node interface `net.sourceforge.pmd.lang.ast.Node` has the appropriate `acceptVisitor` method.
+
+
 ## Symbol (Table) API
 
 `net.sourceforge.pmd.lang.java.symbols`
