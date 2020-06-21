@@ -730,6 +730,13 @@ TODO...
     * Many Parsers don't expose a tokenizer, and that's only relevant for CPD, so should be another extension point
 
 
+## CPD API
+
+*   Tokens, TokenEntry, ...
+*   ⚠: End Columns of Tokens are exclusive on PMD 7,
+    but inclusive on PMD 6.x. See https://github.com/pmd/pmd/commit/5b7ed588ea15961e5909f7c24fca1c4cbb914a52
+*   This change might be worth documenting on [[doc] Documentations improvements tracker #1139](https://github.com/pmd/pmd/issues/1139)
+
 ## Spitballing on the programmatic usage of PMD
 
 * General observations
