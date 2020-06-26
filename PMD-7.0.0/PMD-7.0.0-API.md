@@ -214,11 +214,12 @@ PMD outputs, probably Violations, ...)
     *   [x] [[core] Violation suppressors #2055](https://github.com/pmd/pmd/pull/2055)
     *   [x] [[core] Remove statistical rule (final step) #2005](https://github.com/pmd/pmd/pull/2005)
     *   [x] [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
+    *   [x] [[core] Simplify the rulechain #2490](https://github.com/pmd/pmd/pull/2490)
+    *   [x] [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
     *   [ ] [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
     *   [ ] [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
     *   [ ] [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
     *   [ ] [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
-    *   [ ] [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
     *   [ ] [[core] Allow numeric properties to be within an unbounded range #1204](https://github.com/pmd/pmd/issues/1204)
 
 
@@ -681,6 +682,17 @@ See [[swift] Refactor antlr implementation #2463](https://github.com/pmd/pmd/pul
 *   `net.sourceforge.pmd.lang.ast.AstVisitor` and `net.sourceforge.pmd.lang.ast.AstVisitorBase`
     Parser-generator-agnostic visitors to be used by both JavaCC and Antlr.
 *   The main Node interface `net.sourceforge.pmd.lang.ast.Node` has the appropriate `acceptVisitor` method.
+
+## Rule and RuleChain API
+
+*   `Rule::apply` is the only entry point for AST processing for rules, regardless of their type/impl (XPath, Java,
+    rulechain or not)
+*   How to use rulechain for your own rule?
+    *   The default behavior for `Rule::buildTargetSelector()` is `RuleTargetSelector.forRootOnly()`,
+        which means, that no rule chain is used, AST traversal starts at the root.
+    *   In order to use rulechain, rule impls need to provide `RuleTargetSelector` via 
+        `Rule::buildTargetSelector()`
+    *   PMD will use `Rule::getTargetSelector()`...
 
 
 ## Symbol (Table) API
