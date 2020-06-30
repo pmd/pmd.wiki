@@ -85,6 +85,8 @@ Downsides of current typeres
 
 many
 
+*   [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
+
 -----
 
 # First details

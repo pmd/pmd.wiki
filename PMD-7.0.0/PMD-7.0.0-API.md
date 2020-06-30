@@ -341,6 +341,11 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
     *   Need a core concept for the thing, that PMD operates on - ASTRoot?
     *   The Parser returns always a RootNode rather than a Node: `net.sourceforge.pmd.lang.Parser::parse`
         *   Done with #2447
+*   AST Visitors
+    *   Details #2589
+    *   `AstVisitor<P, R>`
+    *   In nodes: `<P, R> R acceptVisitor(AstVisitor,P)`
+    *   The node method `acceptVisitor` in the specific node classes should have visibility protected
 *   Parser + Parser Options
 *   Metrics
     *   Would be useful to report metrics somehow.
@@ -424,6 +429,8 @@ enum JavaVersion {
     *   [x] [[core] Cleanup Node and AbstractNode #2447](https://github.com/pmd/pmd/pull/2447)
     *   [x] [[core] Revamp the language version alias APIs #2486](https://github.com/pmd/pmd/pull/2486)
     *   [x] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
+    *   [ ] [[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589)
+    *   [ ] [[javacc] RFC: generic visitors #880](https://github.com/pmd/pmd/issues/880)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
