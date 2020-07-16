@@ -231,7 +231,7 @@ PMD outputs, probably Violations, ...)
 *   Proper handling of charset/encoding
 *   How to report violations?
 *   How to report metrics?
-
+*   Encoding for all renderers. Currently only XMLRenderer supports this... See also [[core] PMD/CPD produces invalid XML (insufficient escaping/wrong encoding)](https://github.com/pmd/pmd/issues/2615). Experimental API `Renderer::setReportFile`.
 
 *   Issues
     *   [ ] [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962)
