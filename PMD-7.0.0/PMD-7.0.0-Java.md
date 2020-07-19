@@ -953,7 +953,7 @@ Plan:
 
 # Rules for Java
 
--   [ ] Finish UnnecessaryCastRule
+-   [x] Finish UnnecessaryCastRule. This is done for PMD 6.x via [[java] Enable rule UnnecessaryCast (codestyle) #2519](https://github.com/pmd/pmd/pull/2519).
     
     Fully implemented Rule, but not in any ruleset:
     [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java).
