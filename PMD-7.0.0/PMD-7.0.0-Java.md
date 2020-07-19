@@ -68,6 +68,7 @@ Downsides of current typeres
 * error reporting of disambiguation is ok, but the logger implementation is a placeholder that needs to be moved to pmd-core (needs changes to the Parser API)
 * symbols have no access to type information
 * using Class is not a great solution, we could use ASM to read class files instead, so we can avoid loading the classes. We can also get more info this way, eg constant initializers, and we avoid reading and decoding the body of methods for nothing.
+* [x] [[java] Rewrite symbol table #2601](https://github.com/pmd/pmd/pull/2601)
 
 ## Type resolution
 
