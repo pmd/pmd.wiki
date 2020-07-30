@@ -430,6 +430,7 @@ enum JavaVersion {
     *   [x] [[core] Revamp the language version alias APIs #2486](https://github.com/pmd/pmd/pull/2486)
     *   [x] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
     *   [x] [[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589)
+    *   [x] [[core] Bug with node stream drop #2664](https://github.com/pmd/pmd/pull/2664)
     *   [ ] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
