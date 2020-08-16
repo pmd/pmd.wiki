@@ -362,7 +362,7 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
             I don't know if this should stay or go, or what relation this would have to a "javadoc
             language module".
     *   should we keep whitespace as special nodes as well?
-    *   Maybe Parser Options?
+    *   Maybe Parser Options? -> parser options will be removed ([#2675](https://github.com/pmd/pmd/pull/2675), [#2602](https://github.com/pmd/pmd/pull/2602))
 *   Clarify root node: Consider introducing a real "RootNode" kind of node type. In Java we have now
     (in PMD 7 java-grammar) both
     a `ASTCompilationUnit` and a `getRootNode()` method. Apex has multiple root nodes
@@ -384,6 +384,8 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
     *   In nodes: `<P, R> R acceptVisitor(AstVisitor,P)`
     *   The node method `acceptVisitor` in the specific node classes should have visibility protected
 *   Parser + Parser Options
+    *   parser options will be removed ([#2675](https://github.com/pmd/pmd/pull/2675), [#2602](https://github.com/pmd/pmd/pull/2602))
+    *   Possible alternative: [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
 *   Metrics
     *   Would be useful to report metrics somehow.
         Use case: https://github.com/jenkinsci/metrics-aggregation-plugin
@@ -471,6 +473,8 @@ enum JavaVersion {
     *   [x] [[apex] Apex should only have a single RootNode #1937](https://github.com/pmd/pmd/issues/1937)
     *   [x] [[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589)
     *   [x] [[core] Bug with node stream drop #2664](https://github.com/pmd/pmd/pull/2664)
+    *   [x] [[core] Deprecate parser options #2675](https://github.com/pmd/pmd/pull/2675)
+    *   [ ] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
     *   [ ] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
@@ -483,6 +487,7 @@ enum JavaVersion {
     *   [ ] [[core] Autofixes feature development #693](https://github.com/pmd/pmd/issues/693)
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
+    *   [ ] [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
 
 ## XPath
 
