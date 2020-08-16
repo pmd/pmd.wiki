@@ -1,5 +1,36 @@
 Main Issue: [[core] Define clearly private and public API #995](https://github.com/pmd/pmd/issues/995)
 
+# TOC
+
+* [Status](#status)
+* [What's left to do](#whats-left-to-do)
+* [Topics](#topics)
+    * [General principles](#genera-principles)
+    * [CLI API](#cli-api)
+    * [Programmatic API to call PMD and CPD](#programmatic-api-to-call-pmd-and-cpd)
+    * [RuleSet API](#ruleset-api)
+    * [Rule API](#rule-api)
+    * [Reporting API](#reporting-api)
+    * [Language Implementing API](#language-implementing-api)
+    * [XPath](#xpath)
+    * [Debugging Support](#debugging-support)
+    * [Miscellaneous](#miscellaneous)
+* [API General Design Goals](#api-general-design-goals)
+* [Description of the new APIs](#description-of-the-new-apis)
+    * [AST API](#ast-api)
+    * [Rule and RuleChain API](#rule-and-rulechain-api)
+    * [Symbol (Table) API](#symbol-table-api)
+    * [(Rule) Properties API](#rule-properties-api)
+    * [Metrics API](#metrics-api)
+    * [Report API](#report-api)
+    * [Dataflow API](#dataflow-api)
+    * [Properties for Renderer/Formatter API](#properties-for-rendererformatter-api)
+    * [Language implementations](#language-implementations)
+    * [CPD API](#cpd-api)
+    * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
+    * [Open questions](#open-questions)
+* [Deprecated APIs](#deprecated-apis)
+
 # Status
 
 *   unclear
@@ -232,9 +263,11 @@ PMD outputs, probably Violations, ...)
 *   How to report violations?
 *   How to report metrics?
 *   Encoding for all renderers. Currently only XMLRenderer supports this... See also [[core] PMD/CPD produces invalid XML (insufficient escaping/wrong encoding)](https://github.com/pmd/pmd/issues/2615). Experimental API `Renderer::setReportFile`.
+*   Report API - see below "description of new APIs"
 
 *   Issues
-    *   [ ] [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962)
+    *   [x] [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962) (note: done on PMD 6 already)
+    *   [x] [[core] Deprecate report methods #2680](https://github.com/pmd/pmd/pull/2680) (note: done on PMD 6 already)
     *   [ ] [[core] Render config errors #194](https://github.com/pmd/pmd/issues/194)
     *   [ ] [[core] PMD must display number of rules contravened or errors found #1995](https://github.com/pmd/pmd/issues/1995)
 
@@ -355,11 +388,14 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
     * Remove duplication!
 *   Support for both CPD and PMD
 *   Symbol Table
-*   Dataflow
+*   ❌ Dataflow (Deprecated on PMD 6, Remove with PMD 7)
     *   This seems to be java specific for now
     *   There might be some usages in plsql... (but there are no rules, that use it)
     *   I'd rather make this one a java specific API and only later a core api
     *   That means deprecating the API on PMD6
+    *   Note: The only rule for Java DataflowAnomalyAnalysis has been deprecated [#2647](https://github.com/pmd/pmd/issues/2647) and removed in PMD 7
+    *   [x] [[core] Deprecate DFA #2681](https://github.com/pmd/pmd/pull/2681)
+    *   [x] [[core] Remove DFA #2696](https://github.com/pmd/pmd/pull/2696)
 *   Mixing Languages (jsp + html + javascript, apex + visualforce, java + javadoc, ...)
 *   Logging of processing errors (cross-cutting!)
     *   Semantic Error vs. Parsing Error
@@ -720,9 +756,67 @@ TODO...
     * https://github.com/pmd/pmd/pull/2292
 *   It's possible that the framework will be further changed, for example to stop limiting each language to 2 node types for metrics, which is an artificial limitation. See https://github.com/pmd/pmd/pull/2292#discussion_r396693472
 
+## Report API
+
+Package: **net.sourceforge.pmd**
+
+Implementation: partly: [[core] Deprecate report methods #2680](https://github.com/pmd/pmd/pull/2680)
+
+![Report classes](https://www.plantuml.com/plantuml/png/TLFDReCm3Bxp53w2j4UOgadxaIQjR2hRxXbnQQGiGKxe3jFUVIP08O7s41Nd-xCnjHREmG5RInv-C-3VsIe9GifxQuwgUIIob0__En9UMHDAW4M47d1lP6jqJfbc4tJeD7ugguDC7Zq1dGTiE5wKyxThqnqqwDTbbnSpAuaGA4ajmaSf0lho5E6ghcs9HL36wAc-OisTVoCrc8z3jlw4b29uDhq96gJy_KGeP2MEE32c2z359i7b8TyrsWwqNhHn7SQzp995zfTbTLYEZNS_B4hbYISAohaEnvxxOGBniHH8bo9Yi-i3Ug7qgC3vx8_uOXc-6PQgIF1FIkEgk7VDqdFZROs-yTOnCrxALFV38UrPI3IJvmKxUN1BYpq8WJc7CXxfA6hS9AGpU9QJyqPmDzPUgUoqNdqtDt1NMjDVGMabWk4ZHFW7)
+
+
+<details>
+<summary>plantuml source</summary>
+<p>
+
+```
+class Report {
+    void addConfigError(ConfigurationError e)
+    void addError(ProcessingError e)
+    void addRuleViolation(RuleViolation rv)
+    
+    List<ConfigurationError> getConfigurationErrors()
+    List<ProcessingError> getProcessingErrors()
+    List<RuleViolation> getViolations()
+    List<SuppressedViolation> getSuppressViolations()
+    
+    void merge(Report other)
+    
+    void addListener(ThreadSafeReportListener l)
+    void addListeners(List<ThreadSafeReportListener> ll)
+    List<ThreadSafeReportListener> getListeners()
+}
+
+class ConfigurationError {
+    String issue()
+    Rule rule()
+}
+
+class ProcessingError {
+    String getDetail()
+    Throwable getError()
+    String getFile()
+    String getMsg()
+}
+
+class SuppressedViolation {
+    RuleViolation getRuleViolation()
+    String getUserMessage()
+    ViolationSuppressor getSuppressor()
+}
+
+interface ViolationSuppressor {
+    String getId()
+    SuppressedViolation suppressOrNull(RuleViolation rv, @NonNull Node node)
+}
+```
+
+</p>
+</details>
+
 ## Dataflow API
 
-*   TODO...
+*   ⚠ This has been removed with PMD 7, so there is no language agnostic dataflow support anymore for now.
 
 ## Properties for Renderer/Formatter API
 
