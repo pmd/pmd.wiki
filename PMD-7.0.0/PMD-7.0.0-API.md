@@ -206,13 +206,13 @@ PMD outputs, probably Violations, ...)
 
 ## Rule API
 
-**Purpose:** adding custom rule
+**Purpose:** adding custom rule, define how rules are executed (multi file analysis, multi threading concerns, etc.)
 
 **Documentation:**
 
 *   [[Property framework|Property-framework-7-0-0]]
     *   allow to use properties in rule messages, e.g. `$0 exceeds the configured minimumLength of $minimumLength`...
-*   Reporting Violations
+*   Reporting Violations (rule context?)
 *   i18n for (rule) violation messages
 *   Violation Suppressing --> [Language Implementing API](#language-implementing-api)
     *   Support for language agnostic suppression mechanism (like `@SuppressWarning('abc')`). This applies
@@ -228,6 +228,9 @@ PMD outputs, probably Violations, ...)
     *   Rule::beforeFile (currently start())
     *   Rule::afterFile (currently end())
     *   TODO figure out parameters for these methods
+*   Define state across rules / threads / files -> multi-file-analysis
+    *   Previously theoretically possible on PMD 6 with RuleContext::setAttribute
+    *   Could be part of a solution for multi file analysis?
 *   Rule Development Lifecycle (incubating, stable, deprecated) -> https://pmd.github.io/latest/pmd_devdocs_rule_deprecation_policy.html
     *   we don't have incubating... maybe that is what in the old days "controversial" was for?
 *   Rule Chain -> performance
@@ -247,6 +250,7 @@ PMD outputs, probably Violations, ...)
     *   [x] [[core] Update remaining properties to use PropertyFactory #2450](https://github.com/pmd/pmd/pull/2450)
     *   [x] [[core] Simplify the rulechain #2490](https://github.com/pmd/pmd/pull/2490)
     *   [x] [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
+    *   [x] [[core] Deprecate RuleContext attributes #2676](https://github.com/pmd/pmd/pull/2676) (note: done on PMD 6)
     *   [ ] [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
     *   [ ] [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
     *   [ ] [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
