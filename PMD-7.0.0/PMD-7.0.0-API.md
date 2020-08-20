@@ -123,6 +123,11 @@ PMD outputs, probably Violations, ...)
 **Goal:**
 *   I'd like to see more GNU-style command line options, e.g. `--long-options` an `-l` (short ones).
 *   Add `--version` option to display the version and capabilities (supported languages). See also discussion on [#1913 [core] "-help" CLI option ends with status code != 0](https://github.com/pmd/pmd/issues/1913).
+*   Same possibilities as with other ways to call PMD (via ant, maven, programmatically, ...).
+    E.g. `--failOnViolation` needs a corresponding option to set which rule priority should
+    fail the build (like maven's "failurePriority"). Note, this has not to be confused with
+    `-minimumpriority`... (motivation for this from [stackoverflow](https://stackoverflow.com/questions/63411985/cmd-exiting-with-code-4-in-azure-devops-command-line-task))
+
 
 **Users:**
 
