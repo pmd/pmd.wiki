@@ -456,6 +456,13 @@ enum JavaVersion {
 }
 ```
 
+  * Language Properties (see [[core] Language properties #2518](https://github.com/pmd/pmd/issues/2518)):
+    Use cases are:
+    * auxclasspath (only used by java, right now a "global" property)
+    * suppress marker (currently a global property)
+    * filename extensions / filename pattern
+    * tab size ([Configurable tab size #292](https://github.com/pmd/pmd/issues/292))
+
 
 
 *   Issues
