@@ -961,4 +961,6 @@ Plan:
     [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java).
     
     Will need test cases!
-    
+
+-   [ ] Change default properties of some rules, e.g. CloseResource
+    *   CloseResource: closeNotInFinally=true
