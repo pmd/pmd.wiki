@@ -383,8 +383,8 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
     *   Need a core concept for the thing, that PMD operates on - ASTRoot?
     *   The Parser returns always a RootNode rather than a Node: `net.sourceforge.pmd.lang.Parser::parse`
         *   Done with #2447
-*   AST Visitors
-    *   Details #2589
+*   AST Visitors - generic visitors
+    *   Details [[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589) and [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   `AstVisitor<P, R>`
     *   In nodes: `<P, R> R acceptVisitor(AstVisitor,P)`
     *   The node method `acceptVisitor` in the specific node classes should have visibility protected
@@ -500,6 +500,7 @@ enum JavaVersion {
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
     *   [ ] [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
+    *   [ ] [[apex] Make apex visitor generic #2661](https://github.com/pmd/pmd/pull/2661)
 
 ## XPath
 
