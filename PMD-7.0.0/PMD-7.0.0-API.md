@@ -501,6 +501,8 @@ enum JavaVersion {
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
     *   [ ] [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
     *   [ ] [[apex] Make apex visitor generic #2661](https://github.com/pmd/pmd/pull/2661)
+    *   [ ] [[java] Rename visitor methods to reduce overloading #2706](https://github.com/pmd/pmd/pull/2706)
+    *   [ ] [[javascript] Generic visitor for JS #2707](https://github.com/pmd/pmd/pull/2707)
 
 ## XPath
 
