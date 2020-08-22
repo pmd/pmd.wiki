@@ -642,7 +642,7 @@ Plan:
 * [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
 * [ ] Fix [#905 [java] Add new node for anonymous class declaration](https://github.com/pmd/pmd/issues/905)
     *   This is maybe already done? `AnonymousClassDeclaration`
-
+*   [ ] [[java] Add void type node to replace ResultType #2715](https://github.com/pmd/pmd/pull/2715)
 
 
 ### API-related

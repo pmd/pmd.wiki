@@ -19,6 +19,7 @@
 * [Formal parameters](#formal-parameters)
 * [Varargs](#varargs)
 * [Flattened body declarations](#flattened-body-declarations)
+* [Add void type node to replace ResultType](#add-void-type-node-to-replace-resulttype)
 
 ### Array changes
 
@@ -1731,3 +1732,68 @@ public @interface FlatAnnotation {
 
 </td></tr>
 </table>
+
+### Add void type node to replace ResultType
+
+* What: Add a VoidType node to replace ResultType.
+* Why: This means we don't need the ResultType wrapper when the method is not void, and the result type node is never null.
+* [[java] Add void type node to replace ResultType #2715](https://github.com/pmd/pmd/pull/2715)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+```java
+void foo();
+```
+
+</td><td>
+
+```
+└─ MethodDeclaration
+   └─ ResultType[@Void=true()]
+   └─ MethodDeclarator
+      └─ FormalParameters
+```
+
+</td><td>
+
+```
+└─ MethodDeclaration
+   └─ ModifierList
+   └─ VoidType
+   └─ FormalParameters
+
+```
+
+</td></tr>
+<tr><td>
+
+```java
+int foo();
+```
+
+</td><td>
+
+```
+└─ MethodDeclaration
+   └─ ResultType[@Void=false()]
+      └─ Type
+         └─ PrimitiveType
+   └─ MethodDeclarator
+      └─ FormalParameters
+```
+
+</td><td>
+
+```
+└─ MethodDeclaration
+   └─ ModifierList
+   └─ PrimitiveType
+   └─ FormalParameters
+
+```
+
+</td></tr>
+</table>
+
