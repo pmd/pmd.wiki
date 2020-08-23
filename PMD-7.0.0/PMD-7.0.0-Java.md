@@ -13,6 +13,8 @@ Some changes were ported back to be developed on pmd 7.0.x. This includes
 * #2055 (ViolationSuppressor)
 * Some changes to core utilities like CollectionUtil, NodeStream
 
+**Current Status**: [[java] Java-grammar progress document #2701](https://github.com/pmd/pmd/issues/2701)
+
 ## Symbol table
 
 <details>
@@ -37,7 +39,7 @@ Summary of what is already merged:
 * symbol tables are implemented
 * disambiguation is implemented
 
-#### Type resolution
+## Type resolution
 
 <details>
 
@@ -81,13 +83,11 @@ Downsides of current typeres
 * provide an alternative to ClassTypeResolver
 * implement a new type inference engine
 * lastly, remove the old implementation 
+*   [x] [[java] Deprecate old symbol table, add replacement for TypeHelper #2721](https://github.com/pmd/pmd/pull/2721)
+*   There is a new TypeHelper replacement `net.sourceforge.pmd.lang.java.types.TypeTestUtil` that has been
+    backported to pmd6 and will be part of the API for pmd7.
 
 
-# Related issues
-
-many
-
-*   [[java] Use default method on generated visitor interfaces #1446](https://github.com/pmd/pmd/pull/1446)
 
 -----
 

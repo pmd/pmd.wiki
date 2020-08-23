@@ -399,6 +399,8 @@ TODO: This needs to split up into smaller chunks "Language Implementing API" is 
     * Remove duplication!
 *   Support for both CPD and PMD
 *   Symbol Table
+    *   there are some helper classes/API in the core package `net.sourceforge.pmd.lang.symboltable`.
+    *   [x] [[java] Deprecate old symbol table, add replacement for TypeHelper #2721](https://github.com/pmd/pmd/pull/2721)
 *   ❌ Dataflow (Deprecated on PMD 6, Remove with PMD 7)
     *   This seems to be java specific for now
     *   There might be some usages in plsql... (but there are no rules, that use it)
