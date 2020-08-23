@@ -488,6 +488,9 @@ enum JavaVersion {
     *   [x] [[core] Add generic visitor interface in pmd-core #2589](https://github.com/pmd/pmd/pull/2589)
     *   [x] [[core] Bug with node stream drop #2664](https://github.com/pmd/pmd/pull/2664)
     *   [x] [[core] Deprecate parser options #2675](https://github.com/pmd/pmd/pull/2675)
+    *   [x] [[java] Rename visitor methods to reduce overloading #2706](https://github.com/pmd/pmd/pull/2706)
+    *   [x] [[javascript] Generic visitor for JS #2707](https://github.com/pmd/pmd/pull/2707)
+    *   [x] [[apex] Make apex visitor generic #2661](https://github.com/pmd/pmd/pull/2661)
     *   [ ] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
     *   [ ] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
@@ -502,9 +505,6 @@ enum JavaVersion {
     *   [ ] [[core] Merging Javacc build scripts #2239](https://github.com/pmd/pmd/issues/2239)
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
     *   [ ] [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
-    *   [ ] [[apex] Make apex visitor generic #2661](https://github.com/pmd/pmd/pull/2661)
-    *   [ ] [[java] Rename visitor methods to reduce overloading #2706](https://github.com/pmd/pmd/pull/2706)
-    *   [ ] [[javascript] Generic visitor for JS #2707](https://github.com/pmd/pmd/pull/2707)
 
 ## XPath
 
