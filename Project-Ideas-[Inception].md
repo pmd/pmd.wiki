@@ -8,7 +8,6 @@ Once mature, these ideas are promoted to [this document](https://github.com/pmd/
 *   [Dead Code Detection](#dead-code-detection)
 *   [Clean Code Ruleset](#clean-code-ruleset)
 *   [Multiple languages mixed](#multiple-languages-mixed)
-*   [Support Language Server Protocol](#support-language-server-protocol)
 *   [Multifile Analysis](#multifile-analysis)
 *   [Complete type resolution for Java](#complete-type-resolution-for-java)
 *   [Language Server Protocol](#language-server-protocol)
@@ -52,11 +51,6 @@ Other examples: PHP, VisualForce, Lightning.
 See discussion at: [[core] RFC: Analyzing embedded snippets from other languages (#237)](https://github.com/pmd/pmd/issues/237).
 
 
-# Support Language Server Protocol
-
-https://microsoft.github.io/language-server-protocol/
-
-Vision: PMD as a Service.
 
 # Multifile Analysis
 
@@ -109,6 +103,10 @@ Detailed knowledge of Java's type system and resolution rules. Dealing with the 
 *   [Andreas Dangel](https://github.com/adangel)
 
 # Language Server Protocol
+
+https://microsoft.github.io/language-server-protocol/
+
+Vision: PMD as a Service.
 
 Probably not usable by pmd, since the protocol's abstraction level is text positions & files
 (very IDE-oriented, goal is to hide everything about AST and semantics inside the server, away from IDE).
