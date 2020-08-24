@@ -10,15 +10,16 @@
 * [Modifier lists](#modifier-lists)
 * [Annotations](#annotations)
 * [Annotation nesting](#annotation-nesting)
-* [Import and Package declarations](#import-and-package-declarations)
+* [Import and package declarations](#import-and-package-declarations)
 * [Merge unary expressions](#merge-unary-expressions)
 * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
 * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
-* [Method and Constructor declarations](#method-and-constructor-declarations)
+* [Method and constructor declarations](#method-and-constructor-declarations)
 * [Formal parameters](#formal-parameters)
 * [Varargs](#varargs)
 * [Flattened body declarations](#flattened-body-declarations)
+* [Flattened statements](#flattened-statements) **TODO**
 * [Add void type node to replace ResultType](#add-void-type-node-to-replace-resulttype)
 
 ### Array changes
@@ -415,7 +416,7 @@ ClassOrInterfaceBodyDeclaration
 MethodDeclaration
   + ModifierList[@Modifiers=("public")]
     + MarkerAnnotation "A"
-  + ResultType[@Void=true]
+  + VoidType
   + FormalParameters
     + FormalParameter
       + ModifierList[@Modifiers=("final")]
@@ -655,6 +656,7 @@ ClassOrInterfaceBodyDeclaration
       + Name "A"
   + MethodDeclaration
     + ResultType[@Void=true]
+    + ...
 ```
 
 </td><td>
@@ -663,7 +665,8 @@ ClassOrInterfaceBodyDeclaration
 MethodDeclaration
   + ModifierList
     + MarkerAnnotation "A"
-  + ResultType[@Void=true]
+  + VoidType
+  + ...
 ```
 
 </td></tr>
@@ -1315,7 +1318,7 @@ ConstructorDeclaration "Sample"
   + BlockStatement
     + Statement ...
 MethodDeclaration
-  + ReturnType
+  + ResultType
   + MethodDeclarator "greet"
     + FormatParameters
       + FormalParameter ...
@@ -1339,18 +1342,16 @@ ConstructorDeclaration "Sample"
   + Block
     + ExplicitConstructorInvocation
       + ArgumentList
-    + BlockStatement
-      + Statement ...
+    + ExpressionStatement
 MethodDeclaration "greet"
   + ModifierList
-  + ResultType
+  + VoidType
   + FormalParameters
     + FormalParameter ...
   + ThrowsList
     + ClassOrInterfaceType ...
   + Block
-    + BlockStatement
-      + Statement ...
+    + ExpressionStatement
 ```
 
 </td></tr>
@@ -1380,8 +1381,9 @@ AnnotationTypeDeclaration "MyAnnotation"
   + AnnotationTypeBody
     + AnnotationTypeMemberDeclaration
       + MethodDeclaration
-        + ResultType ...
-        + FormalParameters
+        + ModifierList
+        + PrimitiveType
+        + FormalParameters ...
         + DefaultValue ...
 ```
 
@@ -1723,8 +1725,7 @@ public @interface FlatAnnotation {
       └─ AnnotationTypeBody
          └─ MethodDeclaration
             ├─ ModifierList
-            ├─ ResultType
-            │  └─ ClassOrInterfaceType
+            ├─ ClassOrInterfaceType
             ├─ FormalParameters
             └─ DefaultValue
                └─ StringLiteral
