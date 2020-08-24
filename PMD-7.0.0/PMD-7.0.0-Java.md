@@ -2,6 +2,8 @@ Main Issue: ??
 
 # Status
 
+TODO move what's done out to make this document clearer
+
 ## AST
 
 Grammar is mostly done, these are most of these PRs in the past year: https://github.com/pmd/pmd/pulls?page=2&q=label%3Ain%3Aast+is%3Aclosed+is%3Apr
@@ -958,12 +960,221 @@ Plan:
 
 # Rules for Java
 
--   [x] Finish UnnecessaryCastRule. This is done for PMD 6.x via [[java] Enable rule UnnecessaryCast (codestyle) #2519](https://github.com/pmd/pmd/pull/2519).
-    
-    Fully implemented Rule, but not in any ruleset:
-    [UnnecessaryCastRule](https://github.com/pmd/pmd/blob/master/pmd-java/src/main/java/net/sourceforge/pmd/lang/java/rule/migrating/UnnecessaryCastRule.java).
-    
-    Will need test cases!
+#### Codestyle
+
+
+- [ ] UnnecessaryCast: currently only cares about a few very specific cases about collections, could be generalized to any cast, including
+   - casts that provoke boxing/unboxing of the operand, where autoboxing would apply
+   - casts that widen a primitive type `(double) i`
+   - but not: casts that disambiguate between several overloads (`super.visit((JavaNode) node, data);`)
+   - difficulty: very easy, except the last item
+   - should react to `@SuppressWarnings("cast")`
+
+- [ ] UseDiamondOperator: could be generalised to UnnecessaryTypeArguments, that eg also reports
+   - `List<T> a = Collections.<T>emptyList();`
+   - `List<T> a = bool ? Collections.<T>emptyList() : otherList;` Note that this type argument is necessary in java 7 but not in java 8. This means, it could be a useful rule for people migrating, including us.
+   - `List<T> a;  a = new ArrayList<T>()` (not in the same statement)
+   - `Arrays.<Integer>asList(1, 2)` (even without context)
+   - etc
+   - difficulty: hard, as it needs to play with type inference
+
+- [ ] ExtendsObject: rule could also check for
+   - wildcard bounds: `? extends Object`
+   - type parameter bounds `<T extends Object>`
+   - difficulty: trivial
+
+- [ ] UselessParentheses: rule should be aware of
+   - parentheses that differentiate addition from string concatenation: `1 + (2 + "") == "12"`, `1 + 2 + "" == "3"`
+   - parentheses that clarify precedence (optionally) (#1918)
+   - I already refactored the rule, which anyway needed a complete rewrite because of the changes to ASTInfixExpression
+   - It would be nice to rename it to "*Unnecessary*Parentheses", for consistency with all the other "unnecessary" rules
+   - Also fix FP #1673
+   - difficulty: done
+
+
+- [ ] UnnecessaryFullyQualifiedName: rule should be scoped down or scoped up, and probably renamed. For now it detects fully qualified names (`java.io.IOException`), and also qualifiers for static methods & fields (`Collections.emptyList()`). It misses cases of either, as it only considers imports, not inherited members.
+   - With the new symbol table it's really easy to write a general rule for the first case, that in principle handles all cases: there's `ASTClassOrInterfaceType::isFqcn` and you can basically write `node.getSymbolTable().types().resolve(node.getSimpleName()) == node.getSymbol()` to check if the qualification can be removed without changing the meaning of the type.
+   - For the case of method qualifiers, in the general case, the qualifier could be differentiating two methods with the same signature that are both in scope, and we might have to perform overload resolution to check whether removing the qualifier is really a noop, semantically. This logic is anyway entirely separate from checking for qualified names for types.
+   - My point about scope is:
+     - either the rule should only care about fully qualified names, and not method qualifiers (and a separate rule should be split off)
+     - or the rule should be renamed to `UnnecessaryQualifier`/`UnnecessaryQualification`, and handle both cases, plus possibly, the following things which are also qualifiers:
+       - `this.foo`/`this.foo()`: could be optionally flagged
+       - `Outer.this.foo()`: this is `UnnecessaryQualifiedThis`, but that rule only handles a single case and not eg a qualification that doesn't actually lift an ambiguity. It would be merged into the new more general rule
+  - difficulty: the part about types is easy, the part about methods is less easy in the general case (but the simple cases are common enough for a first version)
+  
+  
+- [ ] UnnecessaryAnnotationValueElement: could be generalized to UseAnnotationShorthand, because there are other shorthands for annotations:
+  - `@A()`: empty member list can be removed
+  - `@A(value=..)`: already caught
+  - `@A(a={""})` : arrays with single elements can be flattened -> `@A(a="")`
+  - `@A({"a"})` -> `@A("a")`
+  - difficulty: easy
+
+- [ ] DefaultAnnotationValue: reports setting attributes of an annotation to their default value
+  - Difficulty: easy, with proper symbol support (we need to expose the default value on the method symbol)
+
+
+#### Best practices
+
+
+- [ ] UnusedAssignment has a couple of known limitations that can be fixed thanks to precise overload resolution:
+    - thrown exceptions in try blocks
+    - explicit `this` constructor calls
+    - difficulty: medium
+
+
+- [ ] MissingOverride:
+   - There are a few known corner cases, because it uses bridge methods. These are documented in the class. With #1673 we can fix them.
+   - The rule will have to be rewritten to not use `Class`, instead using symbols/types. I believe most of the tooling is already in #1673, as it also has to handle overriding for overload resolution
+   - difficulty: medium
+
+#### Error-prone
+
+- [ ] MissingBreakInSwitch: could probably be improved to detect whether a case is fallthrough on any code path. Currently if you add a break anywhere, the case may still fall through.
+   - The flow analysis done by UnusedAssignment already detects abrupt completion, and can detect whether a switch case is fallthrough. It's just a matter of exposing that information in the right place, and moving the analysis visitor out from UnusedAssignment to be shared by some other rules
+   - would be nice to ignore `//fallthrough` comments, also fix #1899
+   - difficulty: medium
+
+#### Performance
+
+- [ ] StringToString: could be generalized to UnnecessaryStringConversion, and `UselessStringValueOf` could be merged into it. There are many places where an explicit `toString` is not needed:
+    - in a string concatenation: `"foo: " + foo.toString()`
+    - as the message of an assert statement `assert true : foo.toString()`
+    - as the argument of a StringBuilder.append call `sb.append(foo.toString())`
+    - as the argument of a PrintStream.println/print call `System.out.println(foo.toString())`
+    - the rule could also consider `String.valueOf` like `toString` in those contexts
+    - difficulty: not hard, i guess
+
+This should be removed from the performance category. `"".toString()` will just return `this`, as per the trivial implementation in class `String`. Any JIT would optimize this away by inlining the instant it would make a performance impact, and if it isn't inlined, then it doesn't make a performance impact. This is mostly for code readability I think.
+
+- [ ] UnnecessaryWrapperObjectCreation: could be generalized to UnnecessaryBoxing, and handle both boxing and unboxing. Currently the rule only cares about primitive wrappers that are created and unboxed explicitly in the same expression, like `Integer.valueOf(0).intValue()`, which is absurd and no one does. The rule could care about
+   - Explicit boxing in contexts where the primitive would be autoboxed: `Object i = Integer.valueOf(2)`
+   - Explicit unboxing in a context where it would be auto-unboxed: `int i = integer.intValue()`
+   - Explicit unboxing in contexts where the value is immediately reboxed: `Object i = integer.intValue()` (would rebox the `int`)
+   - Explicit boxing  in contexts where the value is immediately unboxed: `int i = Integer.valueOf(0)` (would unbox the integer)
+   - Boxing of an already boxed value: `Integer.valueOf(integer)` (unboxes `integer`, then boxes it)
+   - Uses of `Integer.valueOf(someString)` where an `int` is expected: `Integer.parseInt` is more appropriate. 
+   - This applies to all primitives  
+   - Casts that box/unbox their operand could either fall in this rule or `UnnecessaryCast`
+   - Should react to `@SuppressWarnings("boxing")`
+   - difficulty: easy with #2689
+
+Tbh UnnecessaryBoxing should be part of `codestyle.xml`, like UnnecessaryCast, and not performance. Apart from Integer.valueOf, the JIT probably optimizes these out and I'd be amazed if this is still relevant for performance outside of a hot loop. This rule is more about code style, like UnnecessaryCast.
+
+
+## Possible new rules
+
+- [ ] UseOfRawTypes: basically the compiler warning.
+   - Should support `@SuppressWarnings("rawtypes")`
+   - Category: codestyle? bestpractices?
+   - Difficulty: trivial (`if (node.getTypeMirror().isRaw()) addViolation(..)`)
+
+- [ ] UncheckedWarning: basically the compiler warning.
+   - Should support `@SuppressWarnings("unchecked")`
+   - Category: codestyle? bestpractices?
+   - Difficulty: easy to write, hard to test. There's already an API in #1673 to check whether unchecked conversion occurs. But that is under-tested right now.
+
+- [ ] UnusedSuppressWarnings: flag `@SuppressWarnings` annotations that don't suppress anything
+   - This is enabled by the improvements to MissingBreakInSwitch/FallthroughSwitchCase, and the previous two rules: we have to detect whether there is a warning, to check whether the annotation is really unused
+   - This has another interesting application, to detect PMD suppressions that don't suppress anything. This appears hard to do without special-casing it, but looks like a useful feature. Maybe not part of this rule, if it is a special check.
+   - Difficulty: ?
+
+- [ ] StaticMemberAccessQualifier:
+   - flag static members accessed through an instance (yes, `new Double(0).MAX_VALUE` is legal, even `((Double) null).MAX_VALUE`, which doesn't NPE).
+   - flag static member accessed through a subtype. Eg given `interface Itf { static int I = 0; }  class Sub extends Itf { }`, you can say `Sub.I`, but it would be better to write `Itf.I`.
+   - Should support `@SuppressWarnings("static-access")`
+   - Category: codestyle
+   - Difficulty: easy
+
+- [ ] UnusedTypeParameter + UnusedLabel
+   - For type params + labeled statements
+   - Should support `@SuppressWarnings("unused")`
+   - Category: codestyle
+   - Difficulty: easy
+
+- [ ] UnusedThrowsDeclaration: flags exceptions declared in method signature that aren't thrown in the body
+   - So we need overload resolution of all methods in the block
+   - We also need to make sure the method cannot be overridden
+
+- [ ] DuplicateThrowsDeclaration: flags throws clauses with duplicate exceptions/ exceptions that are subtypes of one another
+   -  eg `throws Exception, Exception`
+   -  eg `throws IOException, Exception`
+
+- [ ] CharLiteralUsedAsInt: flags char literals which are implicitly widened to an int, which may not be expected.
+   - Eg one day I wanted to create a `new StringBuilder("{")` and though I could replace the single-char string literal by a char literal, like you can do with `append`. Except `new StringBuilder('{')` actually widens the char to an int and selects the constructor you use when you want to set the initial capacity.
+   - another example is just string concat `1 + ':' + foo.toString()` adds `1` and `:` together.
+   - Category: errorprone.xml
+   - Difficulty: easy, a priori. Like for UnnecessaryBoxing, #1673 introduces some utilities to get the context type of an expression, which lets us determine which conversions take place.
+
+
+- [ ] LambdaCanBeMethodReference: flags lambdas like `(a1, .., an) -> m(a1, .., an)`, which can be replaced with eg `this::m`
+   - Category: codestyle?
+   - difficulty: easy
+
+- [ ] OptionalApiUsage: #1034, #2719
+   - Best to have a single rule as 10 new rules IMO
+   - Category: bestpractices
+   - difficulty: ok, I guess, but there's a lot of cases
+
+- [ ] StreamExpressionCanBeSimplified: lots of cases, the intellij inspection does the following:
+
+   - Best to have a single rule as 100 new rules IMO
+   - Category: bestpractices
+   - difficulty: ok, I guess, but there's a lot of cases
+
+    <details>
+
+    <summary>Examples</summary>
+
+    - `collection.stream().forEach() → collection.forEach()`
+    - `collection.stream().collect(toList/toSet/toCollection()) → new CollectionType<>(collection)`
+    - `collection.stream().toArray() → collection.toArray()`
+    - `Arrays.asList().stream() → Arrays.stream() or Stream.of()`
+    - `IntStream.range(0, array.length).mapToObj(idx -> array[idx]) → Arrays.stream(array)`
+    - `IntStream.range(0, list.size()).mapToObj(idx -> list.get(idx)) → list.stream()`
+    - `Collections.singleton().stream() → Stream.of()`
+    - `Collections.emptyList().stream() → Stream.empty()`
+    - `stream.filter().findFirst().isPresent() → stream.anyMatch()`
+    - `stream.collect(counting()) → stream.count()`
+    - `stream.collect(maxBy()) → stream.max()`
+    - `stream.collect(mapping()) → stream.map().collect()`
+    - `stream.collect(reducing()) → stream.reduce()`
+    - `stream.collect(summingInt()) → stream.mapToInt().sum()`
+    - `stream.mapToObj(x -> x) → stream.boxed()`
+    - `stream.map(x -> {...; return x;}) → stream.peek(x -> ...)`
+    - `!stream.anyMatch() → stream.noneMatch()`
+    - `!stream.anyMatch(x -> !(...)) → stream.allMatch()`
+    - `stream.map().anyMatch(Boolean::booleanValue) -> stream.anyMatch()`
+    - `IntStream.range(expr1, expr2).mapToObj(x -> array[x]) -> Arrays.stream(array, expr1, expr2)`
+    - `Collection.nCopies(count, ...) -> Stream.generate().limit(count)`
+    - `stream.sorted(comparator).findFirst() -> Stream.min(comparator)`
+
+    </details>
+
+
+- [ ] InnerClassCanBeStatic: local or nested class is non-static, but uses no members of the enclosing class
+   - Category: bestpractices?
+   - difficulty: ?
+
+- [ ] ArrayDeclarationStyle: avoid declaring eg
+   - `int i[]`
+   - `for (int i[] : ..);`
+   - never seen, but exists: `int foo()[]`
+
+- [ ] UseInstanceofToCompareClasses: this is in our dogfood ruleset, could be a standard rule.
+   - also consider #1755, consider other cases where it's ok to use getClass (equals method?)
+
+- [ ] PatternCanBeConstant: reports usages of `Pattern.compile` with constant arguments, which could be put into a static final constant
+
+### Other quirks about current rules
+
+* DefaultPackage and CommentDefaultAccessModifier overlap: choose one
+* Could BooleanGetMethodName be merged into LinguisticNaming?
+* SignatureDeclareThrowsException looks useless. Sometimes it isn't up to you.
+* design/UseObjectForClearerAPI <-> codestyle/ExcessiveParameterList
+ * the former is just a sub case of the latter, only considers strings
+* AvoidInstantiatingObjectsInLoops
+ * super old case, only relevant to hot spots, irrelevant if object does not escape
 
 -   [ ] Change default properties of some rules, e.g. CloseResource
     *   CloseResource: closeNotInFinally=true
