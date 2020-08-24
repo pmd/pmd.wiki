@@ -3,24 +3,45 @@
 
 # TOC
 
-* [Array changes](#array-changes)
-* [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
-* [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
-* [Type and ReferenceType](#type-and-referencetype)
-* [Modifier lists](#modifier-lists)
-* [Annotations](#annotations)
-* [Annotation nesting](#annotation-nesting)
-* [Import and package declarations](#import-and-package-declarations)
-* [Merge unary expressions](#merge-unary-expressions)
-* [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
-* [Binary operators are left-recursive](#binary-operators-are-left-recursive)
-* [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
-* [Method and constructor declarations](#method-and-constructor-declarations)
-* [Formal parameters](#formal-parameters)
-* [Varargs](#varargs)
-* [Flattened body declarations](#flattened-body-declarations)
-* [Flattened statements](#flattened-statements) **TODO**
-* [Add void type node to replace ResultType](#add-void-type-node-to-replace-resulttype)
+* [Annotations](#annotations) (todo: we added a ClassOrInterfaceType in there)
+  * [Annotation nesting](#annotation-nesting)
+
+* Types
+  * [Array changes](#array-changes)
+  * [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
+  * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
+  * [Type and ReferenceType](#type-and-referencetype)
+
+* Declarations
+  * [Import and package declarations](#import-and-package-declarations)
+  * [Modifier lists](#modifier-lists)
+  * [Flattened body declarations](#flattened-body-declarations)
+  * todo: new node for anonymous class
+
+* Method/constructor declarations
+  * [Method and constructor declarations](#method-and-constructor-declarations)
+  * [Formal parameters](#formal-parameters)
+  * [Varargs](#varargs)
+  * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
+  * [Add void type node to replace ResultType](#add-void-type-node-to-replace-resulttype)
+
+* Statements
+  * TODO:
+    * statements are flattened (no BlockStatement, Statement nodes)
+    * new node for ForeachStatement
+    * New nodes for ExpressionStatement, LocalClassStatement
+  * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
+
+* Expressions
+  * TODO:
+    * Literals
+    * Method calls, constructor call, array allocation
+    * Field access, array access, variable access
+    * this/super expression
+    * TypeExpression
+    * ...
+  * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
+  * [Merge unary expressions](#merge-unary-expressions)
 
 ### Array changes
 

@@ -15,6 +15,9 @@ Some changes were ported back to be developed on pmd 7.0.x. This includes
 
 **Current Status**: [[java] Java-grammar progress document #2701](https://github.com/pmd/pmd/issues/2701)
 
+
+
+
 ## Symbol table
 
 <details>
@@ -639,17 +642,17 @@ Plan:
   * [ ] CompilationUnit
   * [x] ImportDeclaration (refs [#1888](https://github.com/pmd/pmd/pull/1888))
   * [ ] FieldDeclaration (refs [#910](https://github.com/pmd/pmd/issues/910))
-* [ ] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
-* [ ] Fix [#905 [java] Add new node for anonymous class declaration](https://github.com/pmd/pmd/issues/905)
+* [x] Fix [#910 AST inconsistency between primitive and reference type arrays](https://github.com/pmd/pmd/issues/910)
+* [x] Fix [#905 [java] Add new node for anonymous class declaration](https://github.com/pmd/pmd/issues/905)
     *   This is maybe already done? `AnonymousClassDeclaration`
 *   [x] [[java] Add void type node to replace ResultType #2715](https://github.com/pmd/pmd/pull/2715)
 
 
 ### API-related
 
-* [ ] Remove `ASTExtendsList::extendsMoreThanOne` -> too specific
+* [x] Remove `ASTExtendsList::extendsMoreThanOne` -> too specific
 
-* [ ] Remove `ASTThrowStatement::getFirstClassOrInterfaceTypeImage` -> too specific
+* [x] Remove `ASTThrowStatement::getFirstClassOrInterfaceTypeImage` -> too specific
 
 * [ ] Verify AST nodes comply to our "standard"
 
@@ -682,7 +685,7 @@ Plan:
 * [ ] Document example of how method calls are parsed now. How the AST looks like. E.g. `new Foo().bar.foo(1)` is now parsed as `MethodCall[foo]/FieldAccess[bar]/ConstructorCall[Foo]`.
     *    document left recursiveness when we're done discussing the semantic rewrite phase
     *    write a summary of changes in the javadoc of the package, will be more accessible.
-* [ ] In Javadoc: Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
+* [x] In Javadoc: Add additional example with expressions: `1 + 2 / 3` is parsed as `1 + (2 / 3)` resulting in the following AST:
   
   ```java
       AdditiveExpression[@Operator="+"]
