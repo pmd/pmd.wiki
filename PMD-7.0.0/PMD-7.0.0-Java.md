@@ -46,6 +46,8 @@ Summary of what is already merged:
 
 ## Type resolution
 
+[[java] New type resolution #2689](https://github.com/pmd/pmd/pull/2689)
+
 <details>
 
 <summary>Background info</summary>
