@@ -277,6 +277,7 @@ PMD outputs, probably Violations, ...)
 *   Issues
     *   [x] [[core] Simplify Report API #1962](https://github.com/pmd/pmd/issues/1962) (note: done on PMD 6 already)
     *   [x] [[core] Deprecate report methods #2680](https://github.com/pmd/pmd/pull/2680) (note: done on PMD 6 already)
+    *   [x] [[core] Deprecate ruleviolation comparator #2741](https://github.com/pmd/pmd/pull/2741)
     *   [ ] [[core] Render config errors #194](https://github.com/pmd/pmd/issues/194)
     *   [ ] [[core] PMD must display number of rules contravened or errors found #1995](https://github.com/pmd/pmd/issues/1995)
 
