@@ -256,6 +256,7 @@ PMD outputs, probably Violations, ...)
     *   [x] [[core] Simplify the rulechain #2490](https://github.com/pmd/pmd/pull/2490)
     *   [x] [[core] Allow abstract node types to be valid rulechain visits #1785](https://github.com/pmd/pmd/issues/1785)
     *   [x] [[core] Deprecate RuleContext attributes #2676](https://github.com/pmd/pmd/pull/2676) (note: done on PMD 6)
+    *   [x] [[core] Remove deprecated things about rules #2742](https://github.com/pmd/pmd/pull/2742)
     *   [ ] [[core] Discussion & implementation plan for property framework changes #1432](https://github.com/pmd/pmd/issues/1432)
     *   [ ] [[core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027](https://github.com/pmd/pmd/issues/1027)
     *   [ ] [[core] Report unused violation suppression comments/annotations #2074](https://github.com/pmd/pmd/issues/2074) - because we need to support it in the APIs
