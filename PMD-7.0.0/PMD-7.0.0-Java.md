@@ -248,7 +248,8 @@ Plan:
   * [x] [#1872 [java] Remove ParenthesizedExpr](https://github.com/pmd/pmd/pull/1872)
   * [x] Fix text bounds of parenthesized expressions. For now, a parenthesized expression's text span is only the span of the innermost expr, but the first and last token should be the parentheses -> fixed via [cf43a6f18e3](https://github.com/pmd/pmd/commit/cf43a6f18e38ed3e81e839d5fa6fbaf3881d007d)
   * [x] [#1981 [java] Simplify array allocation expressions](https://github.com/pmd/pmd/pull/1981)
-  * [ ] Make constant expressions have access to their value
+  * [x] [[java] Implement constant values #2777](https://github.com/pmd/pmd/pull/2777)
+    * Make constant expressions have access to their value
     * In particular, implement the string formatting routines relevant to text blocks 
   * [ ] Remove MethodLikeNode. LambdaExpression should extend the same base class as other expressions
 
@@ -639,6 +640,7 @@ Plan:
 
     </details>
 
+* [x] [[java] Allow @SuppressWarnings with constants instead of literals #520](https://github.com/pmd/pmd/issues/520)
 
 ### TypeNode related
 
