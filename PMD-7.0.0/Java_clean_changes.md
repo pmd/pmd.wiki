@@ -18,21 +18,21 @@
   * [Flattened body declarations](#flattened-body-declarations)
   * todo: new node for anonymous class
 
-* Method/constructor declarations
-  * [Method and constructor declarations](#method-and-constructor-declarations)
+* [Method and constructor declarations](#method-and-constructor-declarations)
+  * [Method and constructor declarations](#method-grammar-simplification)
   * [Formal parameters](#formal-parameters)
-  * [Varargs](#varargs)
   * [New node for explicit receiver parameter](#new-node-for-explicit-receiver-parameter)
+  * [Varargs](#varargs)
   * [Add void type node to replace ResultType](#add-void-type-node-to-replace-resulttype)
 
-* Statements
+* [Statements](#statements)
   * TODO:
     * statements are flattened (no BlockStatement, Statement nodes)
     * new node for ForeachStatement
     * New nodes for ExpressionStatement, LocalClassStatement
   * [Improve try-with-resources grammar](#improve-try-with-resources-grammar)
 
-* Expressions
+* [Expressions](#expressions)
   * TODO:
     * Literals
     * Method calls, constructor call, array allocation
@@ -1118,306 +1118,10 @@ public @interface FlatAnnotation {
 </table>
 
 
-## Method/constructor declarations
+## Method and Constructor declarations
 
-## Statements
+### Method grammar simplification
 
-## Expressions
-
-
-
-### Merge unary expressions
-* What: Merge AST nodes for postfix and prefix expressions into the single UnaryExpression node. The merged nodes are:
-  * PreIncrementExpression
-  * PreDecrementExpression
-  * UnaryExpression
-  * UnaryExpressionNotPlusMinus
-* Why: Those nodes were asymmetric, and inconsistently nested within UnaryExpression. By definition they're all unary, so that using a single node is appropriate. 
-* [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
-* [#2155 [java] Merge prefix/postfix expressions into one node](https://github.com/pmd/pmd/pull/2155)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-``` java
-++a;
---b;
-c++;
-d--;
-```
-
-</td><td>
-
-```
-StatementExpression
-  + PreIncrementExpression
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Name "a"
-StatementExpression
-  + PreDecrementExpression
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Name "b"
-StatementExpression
-  + PostfixExpression "++"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Name "c"
-StatementExpression
-  + PostfixExpression "--"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Name "d"
-```
-
-</td><td>
-
-```
-StatementExpression
-  + UnaryExpression[@Prefix=true()][@Operator="++"]
-    + VariableAccess "a"
-StatementExpression
-  + UnaryExpression[@Prefix=true()][@Operator="--"]
-    + VariableAccess "b"
-StatementExpression
-  + UnaryExpression[@Prefix=false()][@Operator="++"]
-    + VariableAccess "c"
-StatementExpression
-  + UnaryExpression[@Prefix=false()][@Operator="--"]
-    + VariableAccess "d"
-```
-
-</td></tr>
-<tr><td>
-
-``` java
-~a
-+a
-```
-
-</td><td>
-
-```
-UnaryExpression[@Image=null]
-  + UnaryExpressionNotPlusMinus[@Image="~"]
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Name "a"
-
-UnaryExpression[@Image="+"]
-  + PrimaryExpression
-    + PrimaryPrefix
-      + Name "a"
-```
-
-</td><td>
-
-```
-+ UnaryExpression[@Operator="~"]
-  + VariableAccess "a"
-
-+ UnaryExpression[@Operator="+"]
-  + VariableAccess "a"
-```
-
-</td></tr>
-</table>
-
-### Improve try-with-resources grammar
-* What: The AST representation of a try-with-resources statement has been simplified.
-  It uses now LocalVariableDeclaration unless it is a concise try-with-resources grammar.
-* Why: Simpler integration try-with-resources into symboltable and type resolution.
-* [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-``` java
-try (InputStream in = new FileInputStream(); OutputStream out = new FileOutputStream();) { }
-```
-
-</td><td>
-
-```
-TryStatement
-  + ResourceSpecification
-    + Resources
-      + Resource
-        + Type
-          + ReferenceType
-            + ClassOrInterfaceType "InputStream"
-        + VariableDeclaratorId "in"
-        + Expression
-          + ...
-      + Resource
-        + Type
-          + ReferenceType
-            + ClassOrInterfaceType "OutputStream"
-        + VariableDeclaratorId "in"
-        + Expression
-          + ...
-```
-
-</td><td>
-
-```
-TryStatement
-  + ResourceList[@TrailingSemiColon=true()]
-    + Resource[@ConciseResource=false()]
-      + LocalVariableDeclaration
-        + ModifierList
-        + Type
-        + VariableDeclarator
-          + VariableDeclaratorId "in"
-          + ConstructorCall
-            + ClassOrInterfaceType
-            + ArgumentList
-    + Resource[@ConciseResource=false()]
-      + LocalVariableDeclaration
-        + ModifierList
-        + Type
-        + VariableDeclarator
-          + VariableDeclaratorId "in"
-          + ConstructorCall
-            + ClassOrInterfaceType
-            + ArgumentList
-
-```
-
-</td></tr>
-<tr><td>
-
-``` java
-InputStream in = new FileInputStream();
-try (in) {}
-```
-
-</td><td>
-
-```
-TryStatement
-  + ResourceSpecification
-    + Resources
-      + Resource
-        + Name "in"
-```
-
-</td><td>
-
-```
-TryStatement
-  + ResourceList[@TrailingSemiColon=false()]
-    + Resource[@ConciseResource=true()]
-      + VariableAccess[@VariableName='in']
-```
-
-</td></tr>
-</table>
-
-### Binary operators are left-recursive
-* What: For each operator, there were separate AST nodes (like AdditiveExpression, AndExpression, ...).
-These are now unified into a `InfixExpression`, which gives access to the operator via `getOperator()`
-and to the operands (`getLhs()`, `getRhs()`). Additionally, the resulting AST is not flat anymore,
-but a more structured tree.
-* Why: Having different AST node types doesn't add information, that the operator doesn't already provide.
-The new structure as a result, that the expressions are now parsed left recursive, makes the AST more JLS-like.
-This makes it easier for the type mapping algorithms. It also provides the information, which operands are
-used with which operator. This information was lost if more than 2 operands where used and the tree was
-flattened with PMD 6.
-* [#1979 [java] Make binary operators left-recursive](https://github.com/pmd/pmd/pull/1979)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-``` java
-int i = 1 * 2 * 3 % 4;
-```
-
-</td><td>
-
-```
-Expression
-  + MultiplicativeExpression "%"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Literal "1"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Literal "2"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Literal "3"
-    + PrimaryExpression
-      + PrimaryPrefix
-        + Literal "4"
-```
-
-</td><td>
-
-```
-InfixExpression[@Operator='%']
- + InfixExpression[@Operator='*']
-   + InfixExpression[@Operator='*']
-     + NumericLiteral[@ValueAsInt=1]
-     + NumericLiteral[@ValueAsInt=2]
-   + NumericLiteral[@ValueAsInt=3]
- + NumericLiteral[@ValueAsInt=4]
-```
-
-</td></tr>
-</table>
-
-### New node for explicit receiver parameter
-* What: A separate node type `ReceiverParameter` is introduced to differentiate it from formal parameters.
-* Why: A receiver parameter is not a formal parameter, even though it looks like one: it doesn't declare a variable,
-and doesn't affect the arity of the method or constructor. It's so rarely used that giving it its own node avoids
-matching it by mistake and simplifies the API and grammar of the ubiquitous FormalParameter and VariableDeclaratorId.
-* [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-``` java
-(@A Foo this, Foo other)
-```
-
-</td><td>
-
-```
-FormalParameters[@ParameterCount = 1]
-  + FormalParameter[@ReceiverParameter=true()]
-    + ClassOrInterfaceType
-       + Annotation "A"
-    + VariableDeclaratorId[@Image="this", @ReceiverParameter=true()]
-  + FormalParameter
-    + ClassOrInterfaceType
-    + VariableDeclaratorId "other"
-```
-
-</td><td>
-
-```
-FormalParameters[@ParameterCount = 1]
-  + ReceiverParameter
-    + ClassOrInterfaceType
-       + Annotation "A"
-  + FormalParameter
-    + ModifierList
-    + ClassOrInterfaceType
-    + VariableDeclaratorId "other"
-```
-
-
-</td></tr>
-</table>
-
-
-### Method and Constructor declarations
 * What: Simplify and align the grammar used for method and constructor declarations. The methods in an annotation
 type are now also method declarations.
 * Why: The method declaration had an nested node "MethodDeclarator", which was not available for constructor
@@ -1525,6 +1229,7 @@ AnnotationTypeDeclaration "MyAnnotation"
 
 </td></tr>
 </table>
+
 
 
 ### Formal parameters
@@ -1679,6 +1384,54 @@ LambdaExpression
 
 </td></tr>
 </table>
+
+
+
+### New node for explicit receiver parameter
+* What: A separate node type `ReceiverParameter` is introduced to differentiate it from formal parameters.
+* Why: A receiver parameter is not a formal parameter, even though it looks like one: it doesn't declare a variable,
+and doesn't affect the arity of the method or constructor. It's so rarely used that giving it its own node avoids
+matching it by mistake and simplifies the API and grammar of the ubiquitous FormalParameter and VariableDeclaratorId.
+* [#1980 [java] Separate receiver parameter from formal parameter](https://github.com/pmd/pmd/pull/1980)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+(@A Foo this, Foo other)
+```
+
+</td><td>
+
+```
+FormalParameters[@ParameterCount = 1]
+  + FormalParameter[@ReceiverParameter=true()]
+    + ClassOrInterfaceType
+       + Annotation "A"
+    + VariableDeclaratorId[@Image="this", @ReceiverParameter=true()]
+  + FormalParameter
+    + ClassOrInterfaceType
+    + VariableDeclaratorId "other"
+```
+
+</td><td>
+
+```
+FormalParameters[@ParameterCount = 1]
+  + ReceiverParameter
+    + ClassOrInterfaceType
+       + Annotation "A"
+  + FormalParameter
+    + ModifierList
+    + ClassOrInterfaceType
+    + VariableDeclaratorId "other"
+```
+
+
+</td></tr>
+</table>
+
 
 
 ### Varargs
@@ -1843,3 +1596,257 @@ int foo();
 </td></tr>
 </table>
 
+
+
+## Statements
+
+
+### Improve try-with-resources grammar
+* What: The AST representation of a try-with-resources statement has been simplified.
+  It uses now LocalVariableDeclaration unless it is a concise try-with-resources grammar.
+* Why: Simpler integration try-with-resources into symboltable and type resolution.
+* [#1897 [java] Improve try-with-resources grammar](https://github.com/pmd/pmd/pull/1897)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+try (InputStream in = new FileInputStream(); OutputStream out = new FileOutputStream();) { }
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceSpecification
+    + Resources
+      + Resource
+        + Type
+          + ReferenceType
+            + ClassOrInterfaceType "InputStream"
+        + VariableDeclaratorId "in"
+        + Expression
+          + ...
+      + Resource
+        + Type
+          + ReferenceType
+            + ClassOrInterfaceType "OutputStream"
+        + VariableDeclaratorId "in"
+        + Expression
+          + ...
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceList[@TrailingSemiColon=true()]
+    + Resource[@ConciseResource=false()]
+      + LocalVariableDeclaration
+        + ModifierList
+        + Type
+        + VariableDeclarator
+          + VariableDeclaratorId "in"
+          + ConstructorCall
+            + ClassOrInterfaceType
+            + ArgumentList
+    + Resource[@ConciseResource=false()]
+      + LocalVariableDeclaration
+        + ModifierList
+        + Type
+        + VariableDeclarator
+          + VariableDeclaratorId "in"
+          + ConstructorCall
+            + ClassOrInterfaceType
+            + ArgumentList
+
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+InputStream in = new FileInputStream();
+try (in) {}
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceSpecification
+    + Resources
+      + Resource
+        + Name "in"
+```
+
+</td><td>
+
+```
+TryStatement
+  + ResourceList[@TrailingSemiColon=false()]
+    + Resource[@ConciseResource=true()]
+      + VariableAccess[@VariableName='in']
+```
+
+</td></tr>
+</table>
+
+## Expressions
+
+
+### Merge unary expressions
+
+* What: Merge AST nodes for postfix and prefix expressions into the single UnaryExpression node. The merged nodes are:
+  * PreIncrementExpression
+  * PreDecrementExpression
+  * UnaryExpression
+  * UnaryExpressionNotPlusMinus
+* Why: Those nodes were asymmetric, and inconsistently nested within UnaryExpression. By definition they're all unary, so that using a single node is appropriate. 
+* [#1890 [java] Merge different increment/decrement expressions](https://github.com/pmd/pmd/pull/1890)
+* [#2155 [java] Merge prefix/postfix expressions into one node](https://github.com/pmd/pmd/pull/2155)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+++a;
+--b;
+c++;
+d--;
+```
+
+</td><td>
+
+```
+StatementExpression
+  + PreIncrementExpression
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "a"
+StatementExpression
+  + PreDecrementExpression
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "b"
+StatementExpression
+  + PostfixExpression "++"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "c"
+StatementExpression
+  + PostfixExpression "--"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "d"
+```
+
+</td><td>
+
+```
+StatementExpression
+  + UnaryExpression[@Prefix=true()][@Operator="++"]
+    + VariableAccess "a"
+StatementExpression
+  + UnaryExpression[@Prefix=true()][@Operator="--"]
+    + VariableAccess "b"
+StatementExpression
+  + UnaryExpression[@Prefix=false()][@Operator="++"]
+    + VariableAccess "c"
+StatementExpression
+  + UnaryExpression[@Prefix=false()][@Operator="--"]
+    + VariableAccess "d"
+```
+
+</td></tr>
+<tr><td>
+
+``` java
+~a
++a
+```
+
+</td><td>
+
+```
+UnaryExpression[@Image=null]
+  + UnaryExpressionNotPlusMinus[@Image="~"]
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Name "a"
+
+UnaryExpression[@Image="+"]
+  + PrimaryExpression
+    + PrimaryPrefix
+      + Name "a"
+```
+
+</td><td>
+
+```
++ UnaryExpression[@Operator="~"]
+  + VariableAccess "a"
+
++ UnaryExpression[@Operator="+"]
+  + VariableAccess "a"
+```
+
+</td></tr>
+</table>
+
+
+### Binary operators are left-recursive
+* What: For each operator, there were separate AST nodes (like AdditiveExpression, AndExpression, ...).
+These are now unified into a `InfixExpression`, which gives access to the operator via `getOperator()`
+and to the operands (`getLhs()`, `getRhs()`). Additionally, the resulting AST is not flat anymore,
+but a more structured tree.
+* Why: Having different AST node types doesn't add information, that the operator doesn't already provide.
+The new structure as a result, that the expressions are now parsed left recursive, makes the AST more JLS-like.
+This makes it easier for the type mapping algorithms. It also provides the information, which operands are
+used with which operator. This information was lost if more than 2 operands where used and the tree was
+flattened with PMD 6.
+* [#1979 [java] Make binary operators left-recursive](https://github.com/pmd/pmd/pull/1979)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+int i = 1 * 2 * 3 % 4;
+```
+
+</td><td>
+
+```
+Expression
+  + MultiplicativeExpression "%"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "1"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "2"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "3"
+    + PrimaryExpression
+      + PrimaryPrefix
+        + Literal "4"
+```
+
+</td><td>
+
+```
+InfixExpression[@Operator='%']
+ + InfixExpression[@Operator='*']
+   + InfixExpression[@Operator='*']
+     + NumericLiteral[@ValueAsInt=1]
+     + NumericLiteral[@ValueAsInt=2]
+   + NumericLiteral[@ValueAsInt=3]
+ + NumericLiteral[@ValueAsInt=4]
+```
+
+</td></tr>
+</table>
