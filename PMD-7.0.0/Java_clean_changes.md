@@ -12,7 +12,7 @@
   * [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
   * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
 
-* Declarations
+* [Declarations](#declarations)
   * [Import and package declarations](#import-and-package-declarations)
   * [Modifier lists](#modifier-lists)
   * [Flattened body declarations](#flattened-body-declarations)
@@ -872,110 +872,10 @@ ClassOrInterfaceType "List"
 
 ## Declarations
 
-## Method/constructor declarations
-
-## Statements
-
-## Expressions
-
-
-
-### Modifier lists
-
-* What: AccessNode is now based on a node: ModifierList. That node represents modifiers occurring before
-a declaration. It provides a flexible API to query modifiers, both explicit and implicit. All declaration
-nodes now have such a modifier list, even if it's implicit (no explicit modifiers).
-* Why: AccessNode gave a lot of irrelevant methods to its subtypes. E.g. `ASTFieldDeclaration::isSynchronized`
-makes no sense. Now, these irrelevant methods don't clutter the API. The API of ModifierList is both more
-general and flexible
-* See [#2259 [java] Rework AccessNode](https://github.com/pmd/pmd/pull/2259)
-
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-Method
-
-``` java
-@A
-public void set(final int x, int y) { }
-```
-
-</td><td>
-
-```
-ClassOrInterfaceBodyDeclaration
-  + Annotation
-    + MarkerAnnotation
-      + Name "A"
-  + MethodDeclaration[@Public = true()]
-    + ResultType[@Void=true]
-    + MethodDeclarator
-      + FormalParameters
-        + FormalParameter[@Final = true()]
-          + VariableDeclaratorId "x"
-        + FormalParameter[@Final = false()]
-          + VariableDeclaratorId "y"
-```
-
-</td><td>
-
-```
-MethodDeclaration
-  + ModifierList[@Modifiers=("public")]
-    + MarkerAnnotation "A"
-  + VoidType
-  + FormalParameters
-    + FormalParameter
-      + ModifierList[@Modifiers=("final")]
-      + VariableDeclaratorId "x"
-    + FormalParameter
-      + ModifierList[@Modifiers=()]
-      + VariableDeclaratorId "y"
-```
-
-</td></tr>
-<tr><td>
-
-Top-level type declaration
-
-```java
-public @A class C {}
-```
-
-</td>
-<td>
-
-```
-TypeDeclaration
-  + Annotation
-    + MarkerAnnotation
-      + Name "A"
-  + ClassOrInterfaceDeclaration[@Public=true()]
-    + ClassOrInterfaceBody
-```
-
-</td>
-<td>
-
-```
-TypeDeclaration
-  + ClassOrInterfaceDeclaration
-     + ModifierList[@Modifiers=("public")]
-       + MarkerAnnotation "A"
-     + ClassOrInterfaceBody
-```
-
-</td>
-</tr>
-
-</table>
-
-
 ### Import and Package declarations
+
 * What: Remove the Name node in imports and package declaration nodes.
-* Why: Name is a TypeNode, but it's equivalent to AmbiguousName in that it describes *nothing* about what it represents. The name in an import may represent a method name, a type name, a field name... It's too ambiguous to treat in the parser and could just be the image of the import, or package, or module.
+* Why: Name is a TypeNode, but it's equivalent to AmbiguousName in that it describes nothing about what it represents. The name in an import may represent a method name, a type name, a field name... It's too ambiguous to treat in the parser and could just be the image of the import, or package, or module.
 * [#1888 [java] Remove Name nodes in Import- and PackageDeclaration](https://github.com/pmd/pmd/pull/1888)
 
 <table>
@@ -1032,6 +932,199 @@ PackageDeclaration "com.example.tool"
 
 </td></tr>
 </table>
+
+### Modifier lists
+
+* What: AccessNode is now based on a node: ModifierList. That node represents modifiers occurring before
+a declaration. It provides a flexible API to query modifiers, both explicit and implicit. All declaration
+nodes now have such a modifier list, even if it's implicit (no explicit modifiers).
+* Why: AccessNode gave a lot of irrelevant methods to its subtypes. E.g. `ASTFieldDeclaration::isSynchronized`
+makes no sense. Now, these irrelevant methods don't clutter the API. The API of ModifierList is both more
+general and flexible
+* See [#2259 [java] Rework AccessNode](https://github.com/pmd/pmd/pull/2259)
+
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+Method
+
+``` java
+@A
+public void set(final int x, int y) { }
+```
+
+</td><td>
+
+```
+ClassOrInterfaceBodyDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + MethodDeclaration[@Public = true()]
+    + ResultType[@Void=true]
+    + MethodDeclarator
+      + FormalParameters
+        + FormalParameter[@Final = true()]
+          + VariableDeclaratorId "x"
+        + FormalParameter[@Final = false()]
+          + VariableDeclaratorId "y"
+```
+
+</td><td>
+
+```
+MethodDeclaration
+  + ModifierList[@Modifiers=("public")]
+    + Annotation "A"
+  + VoidType
+  + FormalParameters
+    + FormalParameter
+      + ModifierList[@Modifiers=("final")]
+      + VariableDeclaratorId "x"
+    + FormalParameter
+      + ModifierList[@Modifiers=()]
+      + VariableDeclaratorId "y"
+```
+
+</td></tr>
+<tr><td>
+
+Top-level type declaration
+
+```java
+public @A class C {}
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + ClassOrInterfaceDeclaration[@Public=true()]
+    + ClassOrInterfaceBody
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + ClassOrInterfaceDeclaration
+     + ModifierList[@Modifiers=("public")]
+       + MarkerAnnotation "A"
+     + ClassOrInterfaceBody
+```
+
+</td>
+</tr>
+
+</table>
+
+### Flattened body declarations
+
+* What: Removes ClassOrInterfaceBodyDeclaration, TypeDeclaration, and AnnotationTypeMemberDeclaration.
+  These were unnecessary since annotations are nested (see above [Annotation nesting](#annotation-nesting)).
+* Why: This flattens the tree, makes it less verbose and simpler.
+* [#2300 [java] Flatten body declarations](https://github.com/pmd/pmd/pull/2300)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+```java
+public class Flat {
+    private int f;
+}
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ TypeDeclaration
+      └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
+         └─ ClassOrInterfaceBody
+            └─ ClassOrInterfaceBodyDeclaration
+               └─ FieldDeclaration
+                  ├─ Type
+                  │  └─ PrimitiveType
+                  └─ VariableDeclarator
+                     └─ VariableDeclaratorId[ @VariableName = 'f' ]
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
+      ├─ ModifierList
+      └─ ClassOrInterfaceBody
+         └─ FieldDeclaration
+            ├─ ModifierList
+            ├─ PrimitiveType
+            └─ VariableDeclarator
+               └─ VariableDeclaratorId[ @VariableName = 'f' ]
+```
+
+</td></tr>
+<tr><td>
+
+```java
+public @interface FlatAnnotation {
+    String value() default "";
+}
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ TypeDeclaration
+      └─ AnnotationTypeDeclaration
+         └─ AnnotationTypeBody
+            └─ AnnotationTypeMemberDeclaration
+               └─ AnnotationMethodDeclaration
+                  ├─ Type
+                  │  └─ ReferenceType
+                  │     └─ ClassOrInterfaceType
+                  └─ DefaultValue
+                     └─ MemberValue
+                        └─ PrimaryExpression
+                           └─ PrimaryPrefix
+                              └─ Literal
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ AnnotationTypeDeclaration
+      ├─ ModifierList
+      └─ AnnotationTypeBody
+         └─ MethodDeclaration
+            ├─ ModifierList
+            ├─ ClassOrInterfaceType
+            ├─ FormalParameters
+            └─ DefaultValue
+               └─ StringLiteral
+```
+
+</td></tr>
+</table>
+
+
+## Method/constructor declarations
+
+## Statements
+
+## Expressions
+
+
 
 ### Merge unary expressions
 * What: Merge AST nodes for postfix and prefix expressions into the single UnaryExpression node. The merged nodes are:
@@ -1685,97 +1778,6 @@ n/a (parse error)
 </td></tr>
 </table>
 
-### Flattened body declarations
-
-* What: Removes ClassOrInterfaceBodyDeclaration, TypeDeclaration, and AnnotationTypeMemberDeclaration.
-  These were unnecessary since annotations are nested (see above [Annotation nesting](#annotation-nesting)).
-* Why: This flattens the tree, makes it less verbose and simpler.
-* [#2300 [java] Flatten body declarations](https://github.com/pmd/pmd/pull/2300)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-```java
-public class Flat {
-    private int f;
-}
-```
-
-</td><td>
-
-```
-└─ CompilationUnit
-   └─ TypeDeclaration
-      └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
-         └─ ClassOrInterfaceBody
-            └─ ClassOrInterfaceBodyDeclaration
-               └─ FieldDeclaration
-                  ├─ Type
-                  │  └─ PrimitiveType
-                  └─ VariableDeclarator
-                     └─ VariableDeclaratorId[ @VariableName = 'f' ]
-```
-
-</td><td>
-
-```
-└─ CompilationUnit
-   └─ ClassOrInterfaceDeclaration[ @SimpleName = 'Flat' ]
-      ├─ ModifierList
-      └─ ClassOrInterfaceBody
-         └─ FieldDeclaration
-            ├─ ModifierList
-            ├─ PrimitiveType
-            └─ VariableDeclarator
-               └─ VariableDeclaratorId[ @VariableName = 'f' ]
-```
-
-</td></tr>
-<tr><td>
-
-```java
-public @interface FlatAnnotation {
-    String value() default "";
-}
-```
-
-</td><td>
-
-```
-└─ CompilationUnit
-   └─ TypeDeclaration
-      └─ AnnotationTypeDeclaration
-         └─ AnnotationTypeBody
-            └─ AnnotationTypeMemberDeclaration
-               └─ AnnotationMethodDeclaration
-                  ├─ Type
-                  │  └─ ReferenceType
-                  │     └─ ClassOrInterfaceType
-                  └─ DefaultValue
-                     └─ MemberValue
-                        └─ PrimaryExpression
-                           └─ PrimaryPrefix
-                              └─ Literal
-```
-
-</td><td>
-
-```
-└─ CompilationUnit
-   └─ AnnotationTypeDeclaration
-      ├─ ModifierList
-      └─ AnnotationTypeBody
-         └─ MethodDeclaration
-            ├─ ModifierList
-            ├─ ClassOrInterfaceType
-            ├─ FormalParameters
-            └─ DefaultValue
-               └─ StringLiteral
-```
-
-</td></tr>
-</table>
 
 ### Add void type node to replace ResultType
 
