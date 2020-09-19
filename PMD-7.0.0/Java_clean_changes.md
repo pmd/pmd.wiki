@@ -3,14 +3,14 @@
 
 # TOC
 
-* [Annotations](#annotations) (todo: we added a ClassOrInterfaceType in there)
+* [Annotations](#annotations)
   * [Annotation nesting](#annotation-nesting)
 
-* Types
+* [Types](#types)
+  * [Type and ReferenceType](#type-and-referencetype)
   * [Array changes](#array-changes)
   * [ClassOrInterfaceType nesting](#classorinterfacetype-nesting)
   * [TypeArgument and WildcardType](#typeargument-and-wildcardtype)
-  * [Type and ReferenceType](#type-and-referencetype)
 
 * Declarations
   * [Import and package declarations](#import-and-package-declarations)
@@ -518,15 +518,60 @@ EnumBody
 
 ## Types
 
-## Declarations
 
-## Method/constructor declarations
+### Type and ReferenceType
 
-## Statements
+* What: those two nodes are turned into interfaces, implemented by concrete syntax nodes. See their javadoc for exactly what nodes implement them.
+* Why: 
+  * some syntactic contexts only allow reference types, other allow any kind of type. If you want to match all types of a program, then matching Type would be the intuitive solution. But in 6.0.x, it wouldn't have sufficed, since in some contexts, no Type node was pushed, only a ReferenceType
+  * Regardless of the original syntactic context, any reference type *is* a type, and searching for ASTType should yield all the types in the tree.
+  * Using interfaces allows to abstract behaviour and make a nicer and safer API.
 
-## Expressions
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+```java
+// in the context of a variable declaration
+List<String> strs;
+```
+
+</td>
+<td>
+
+```
+└─ Type (1)
+   └─ ReferenceType
+      └─ ClassOrInterfaceType "List"
+         └─ TypeArguments
+            └─ TypeArgument
+               └─ ReferenceType (2) 
+                  └─ ClassOrInterfaceType "String"
+```
+<ol>
+<li><small>Notice that there is a Type node here, since a local var can have a primitive type</small></li>
+<li><small>In contrast, notice that there is no Type here, since only reference types are allowed as type arguments</small></li>
+</ol>
 
 
+
+</td>
+<td>
+
+
+```
+└─ ClassOrInterfaceType "List"
+   └─ TypeArguments
+      └─ ClassOrInterfaceType "String"
+
+```
+
+<small>ClassOrInterfaceType implements ASTReferenceType, which implements ASTType.</small>
+
+</td>
+</tr>
+</table>
 
 
 ### Array changes
@@ -824,59 +869,16 @@ ClassOrInterfaceType "List"
 </tr>
 </table>
 
-### Type and ReferenceType
 
-* What: those two nodes are turned into interfaces, implemented by concrete syntax nodes. See their javadoc for exactly what nodes implement them.
-* Why: 
-  * some syntactic contexts only allow reference types, other allow any kind of type. If you want to match all types of a program, then matching Type would be the intuitive solution. But in 6.0.x, it wouldn't have sufficed, since in some contexts, no Type node was pushed, only a ReferenceType
-  * Regardless of the original syntactic context, any reference type *is* a type, and searching for ASTType should yield all the types in the tree.
-  * Using interfaces allows to abstract behaviour and make a nicer and safer API.
+## Declarations
 
+## Method/constructor declarations
 
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
+## Statements
 
-```java
-// in the context of a variable declaration
-List<String> strs;
-```
-
-</td>
-<td>
-
-```
-Type (1)
-  + ReferenceType
-    + ClassOrInterfaceType "List"
-      + TypeArguments
-        + TypeArgument
-         + ReferenceType (2) 
-           + ClassOrInterfaceType "String"
-```
-<ol>
-<li><small>Notice that there is a Type node here, since a local var can have a primitive type</small></li>
-<li><small>In contrast, notice that there is no Type here, since only reference types are allowed as type arguments</small></li>
-</ol>
+## Expressions
 
 
-
-</td>
-<td>
-
-
-```
-ClassOrInterfaceType "List"
-  + TypeArguments
-    + ClassOrInterfaceType "String"
-
-```
-
-<small>ClassOrInterfaceType implements ASTReferenceType, which implements ASTType.</small>
-
-</td>
-</tr>
-</table>
 
 ### Modifier lists
 
