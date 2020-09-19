@@ -43,6 +43,492 @@
   * [Binary operators are left-recursive](#binary-operators-are-left-recursive)
   * [Merge unary expressions](#merge-unary-expressions)
 
+## Annotations
+
+
+* What: Annotations are consolidated into a single node. SingleMemberAnnotation, NormalAnnotation and MarkerAnnotation are removed in favour of Annotation. The Name node is removed, replaced by a ClassOrInterfaceType.
+* Why: Those different node types implement a syntax-only distinction, that only makes semantically equivalent annotations have different possible representations. For example, `@A` and `@A()` are semantically equivalent, yet they were parsed as MarkerAnnotation resp. NormalAnnotation. Similarly, `@A("")` and `@A(value="")` were parsed as SingleMemberAnnotation resp. NormalAnnotation. This also makes parsing much simpler. The nested ClassOrInterface type is used to share the disambiguation logic.
+* [#2282 [java] Use single node for annotations](https://github.com/pmd/pmd/pull/2282)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+@A
+```
+
+</td><td>
+
+```js
++ Annotation
+  + MarkerAnnotation
+    + Name "A"
+```
+
+</td><td>
+
+```js
++ Annotation
+  + ClassOrInterfaceType "A"
+```
+
+</td></tr>
+<tr><td>
+
+
+```java
+@A()
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + ClassOrInterfaceType "A"
+  + AnnotationMemberList
+```
+
+</td>
+</tr>
+<tr><td>
+
+
+```java
+@A(value="v")
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+    + MemberValuePairs
+      + MemberValuePair "value"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal '"v"'
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + ClassOrInterfaceType "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=false()]
+      + StringLiteral '"v"'
+```
+
+</td>
+</tr>
+<tr><td>
+
+
+```java
+@A("v")
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + SingleMemberAnnotation
+    + Name "A"
+    + MemberValue
+      + PrimaryExpression
+        + PrimaryPrefix
+          + Literal '"v"'
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + ClassOrInterfaceType "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=true()]
+      + StringLiteral '"v"'
+```
+
+</td>
+</tr>
+
+<tr><td>
+
+
+```java
+@A(value="v", on=true)
+```
+
+</td>
+<td>
+
+```js
++ Annotation
+  + NormalAnnotation
+    + Name "A"
+    + MemberValuePairs
+      + MemberValuePair "value"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal '"v"'
+      + MemberValuePair "on"
+        + MemberValue
+          + PrimaryExpression
+            + PrimaryPrefix
+              + Literal
+                + BooleanLiteral [@True=true()]
+```
+
+</td>
+<td>
+
+```js
++ Annotation "A"
+  + ClassOrInterfaceType "A"
+  + AnnotationMemberList
+    + MemberValuePair "value" [@Shorthand=false()]
+      + StringLiteral '"v"'
+    + MemberValuePair "on"
+      + BooleanLiteral [@True=true()]
+```
+
+</td>
+</tr>
+</table>
+
+
+### Annotation nesting
+
+* What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is now a child of a ModifierList, inside the MethodDeclaration.
+* Why: Fixes a lot of inconsistencies, where sometimes the annotations were inside the node, and sometimes just somewhere in the parent, with no real structure.
+* [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+Method
+
+``` java
+@A
+public void set(int x) { }
+```
+
+</td><td>
+
+```
+ClassOrInterfaceBodyDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + MethodDeclaration
+    + ResultType[@Void=true]
+    + ...
+```
+
+</td><td>
+
+```
+MethodDeclaration
+  + ModifierList
+    + Annotation "A"
+  + VoidType
+  + ...
+```
+
+</td></tr>
+<tr><td>
+
+Top-level type declaration
+
+```java
+@A class C {}
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + Annotation
+    + MarkerAnnotation
+      + Name "A"
+  + ClassOrInterfaceDeclaration
+    + ClassOrInterfaceBody
+```
+
+</td>
+<td>
+
+```
+TypeDeclaration
+  + ClassOrInterfaceDeclaration
+     + ModifierList
+       + Annotation "A"
+     + ClassOrInterfaceBody
+```
+
+</td>
+</tr>
+<tr><td>
+
+Cast expression
+
+```java
+(@A T.@B S) expr
+```
+
+</td><td>
+
+N/A (Parse error)
+
+</td>
+<td>
+
+```
+CastExpression
+  + ClassOrInterfaceType "S"
+    + Annotation "B"
+    + ClassOrInterfaceType "T"
+      + Annotation "A"
+  + (Expression `expr`)
+```
+
+</td></tr>
+<tr><td>
+
+Cast expression with intersection
+
+```java
+(@A T & S) expr
+```
+
+</td><td>
+
+```
+CastExpression
+  + MarkerAnnotation "A"
+  + ClassOrInterfaceType "T"
+  + ClassOrInterfaceType "S"
+  + (Expression `expr`)
+```
+</td>
+<td>
+
+```
+CastExpression
+  + IntersectionType
+    + ClassOrInterfaceType "T"
+      + Annotation "A"
+    + ClassOrInterfaceType "S"
+  + (Expression `expr`)
+```
+
+Notice `@A` binds to `T`, not `T & S`
+
+</td></tr>
+<tr><td>
+
+Constructor call
+
+```java
+new @A T()
+```
+
+</td><td>
+
+```
+AllocationExpression
+  + MarkerAnnotation "A"
+  + Type
+    + ReferenceType
+      + ClassOrInterfaceType "T"
+  + Arguments
+```
+</td>
+<td>
+
+```
+ConstructorCall
+  + ClassOrInterfaceType "T"
+    + Annotation "A"
+  + ArgumentsList
+```
+</td></tr>
+
+<tr><td>
+
+Array allocation
+
+```java
+new @A int[0]
+```
+
+</td><td>
+
+```
+AllocationExpression
+  + MarkerAnnotation "A"
+  + Type
+    + PrimitiveType "int"
+  + ArrayDimsAndInits
+    + Expression
+      + PrimaryExpression
+        + Literal "0"
+```
+</td>
+<td>
+
+```
+ArrayAllocation
+  + PrimitiveType "int"
+    + Annotation "A"
+  + ArrayAllocationDims
+    + ArrayDimExpr
+      + NumericLiteral "0"
+```
+
+</td></tr>
+<tr><td>
+
+Array type
+
+```java
+@A int @B[]
+```
+
+</td><td>
+
+N/A (parse error)
+</td>
+<td>
+
+```
+ArrayType
+  + PrimitiveType "int"
+    + Annotation "A"
+  + ArrayTypeDims
+    + ArrayTypeDim
+      + Annotation "B"
+```
+
+Notice `@A` binds to `int`, not `int[]`
+
+</td></tr>
+<tr><td>
+
+Type parameters
+
+```java
+<@A T, @B S extends @C Object>
+```
+
+</td><td>
+
+```
+TypeParameters
+  + MarkerAnnotation "A"
+  + TypeParameter "T"
+  + MarkerAnnotation "B"
+  + TypeParameter "S"
+    + MarkerAnnotation "C"
+    + TypeBound
+      + ReferenceType
+        + ClassOrInterfaceType "Object"
+```
+</td>
+<td>
+
+```
+TypeParameters
+  + TypeParameter "T"
+    + Annotation "A"
+  + TypeParameter "S"
+    + Annotation "B"
+    + ClassOrInterfaceType "Object"
+      + Annotation "C"
+  
+```
+
+* TypeParameter*s* now only can have TypeParameter as a child
+* Annotations that apply to the param are *in* the param
+* Annotations that apply to the bound are *in* the type
+* This removes the need for TypeBound, because annotations are cleanly placed.
+
+</td></tr>
+
+<tr><td>
+
+Enum constants
+
+```java
+enum {
+ @A E1, @B E2   
+}
+```
+
+</td><td>
+
+```
+EnumBody
+  + MarkerAnnotation "A"
+  + EnumConstant "E1"
+  + MarkerAnnotation "B"
+  + EnumConstant "E2"
+```
+</td>
+<td>
+
+```
+EnumBody
+  + EnumConstant "E1"
+    + ModifierList
+      + Annotation "A"
+    + VariableDeclaratorId "E1"
+  + EnumConstant "E2"
+    + ModifierList
+      + Annotation "B"
+    + VariableDeclaratorId "E1"
+```
+
+* Annotations are not just randomly in the enum body anymore
+</td></tr>
+
+
+</table>
+
+## Types
+
+## Declarations
+
+## Method/constructor declarations
+
+## Statements
+
+## Expressions
+
+
+
+
 ### Array changes
 
 What: Additional nodes `ArrayType`, `ArrayTypeDim`, `ArrayTypeDims`, `ArrayAllocation`.
@@ -484,472 +970,6 @@ TypeDeclaration
 
 </table>
 
-### Annotations
-
-* What: Annotations are consolidated into a single node. SingleMemberAnnotation, NormalAnnotation and MarkerAnnotation are removed in favour of Annotation. The Name node is removed.
-* Why: Those different node types implement a syntax-only distinction, that only makes semantically equivalent annotations have different possible representations. For example, `@A` and `@A()` are semantically equivalent, yet they were parsed as MarkerAnnotation resp. NormalAnnotation. Similarly, `@A("")` and `@A(value="")` were parsed as SingleMemberAnnotation resp. NormalAnnotation. This also makes parsing much simpler.
-* [#2282 [java] Use single node for annotations](https://github.com/pmd/pmd/pull/2282)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-``` java
-@A
-```
-
-</td><td>
-
-```js
-+ Annotation
-  + MarkerAnnotation
-    + Name "A"
-```
-
-</td><td>
-
-```js
-+ Annotation "A"
-```
-
-</td></tr>
-<tr><td>
-
-
-```java
-@A()
-```
-
-</td>
-<td>
-
-```js
-+ Annotation
-  + NormalAnnotation
-    + Name "A"
-```
-
-</td>
-<td>
-
-```js
-+ Annotation "A"
-  + AnnotationMemberList
-```
-
-</td>
-</tr>
-<tr><td>
-
-
-```java
-@A(value="v")
-```
-
-</td>
-<td>
-
-```js
-+ Annotation
-  + NormalAnnotation
-    + Name "A"
-    + MemberValuePairs
-      + MemberValuePair "value"
-        + MemberValue
-          + PrimaryExpression
-            + PrimaryPrefix
-              + Literal '"v"'
-```
-
-</td>
-<td>
-
-```js
-+ Annotation "A"
-  + AnnotationMemberList
-    + MemberValuePair "value" [@Shorthand=false()]
-      + StringLiteral '"v"'
-```
-
-</td>
-</tr>
-<tr><td>
-
-
-```java
-@A("v")
-```
-
-</td>
-<td>
-
-```js
-+ Annotation
-  + SingleMemberAnnotation
-    + Name "A"
-    + MemberValue
-      + PrimaryExpression
-        + PrimaryPrefix
-          + Literal '"v"'
-```
-
-</td>
-<td>
-
-```js
-+ Annotation "A"
-  + AnnotationMemberList
-    + MemberValuePair "value" [@Shorthand=true()]
-      + StringLiteral '"v"'
-```
-
-</td>
-</tr>
-
-<tr><td>
-
-
-```java
-@A(value="v", on=true)
-```
-
-</td>
-<td>
-
-```js
-+ Annotation
-  + NormalAnnotation
-    + Name "A"
-    + MemberValuePairs
-      + MemberValuePair "value"
-        + MemberValue
-          + PrimaryExpression
-            + PrimaryPrefix
-              + Literal '"v"'
-      + MemberValuePair "on"
-        + MemberValue
-          + PrimaryExpression
-            + PrimaryPrefix
-              + Literal
-                + BooleanLiteral [@True=true()]
-```
-
-</td>
-<td>
-
-```js
-+ Annotation "A"
-  + AnnotationMemberList
-    + MemberValuePair "value" [@Shorthand=false()]
-      + StringLiteral '"v"'
-    + MemberValuePair "on"
-      + BooleanLiteral [@True=true()]
-```
-
-</td>
-</tr>
-</table>
-
-
-### Annotation nesting
-
-* What: Annotations are now nested within the node, to which they are applied to. E.g. if a method is annotated, the Annotation node is now a child of a ModifierList, inside the MethodDeclaration.
-* Why: Fixes a lot of inconsistencies, where sometimes the annotations were inside the node, and sometimes just somewhere in the parent, with no real structure.
-* [#1875 [java] Move annotations inside the node they apply to](https://github.com/pmd/pmd/pull/1875)
-
-<table>
-<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
-<tr><td>
-
-Method
-
-``` java
-@A
-public void set(int x) { }
-```
-
-</td><td>
-
-```
-ClassOrInterfaceBodyDeclaration
-  + Annotation
-    + MarkerAnnotation
-      + Name "A"
-  + MethodDeclaration
-    + ResultType[@Void=true]
-    + ...
-```
-
-</td><td>
-
-```
-MethodDeclaration
-  + ModifierList
-    + MarkerAnnotation "A"
-  + VoidType
-  + ...
-```
-
-</td></tr>
-<tr><td>
-
-Top-level type declaration
-
-```java
-@A class C {}
-```
-
-</td>
-<td>
-
-```
-TypeDeclaration
-  + Annotation
-    + MarkerAnnotation
-      + Name "A"
-  + ClassOrInterfaceDeclaration
-    + ClassOrInterfaceBody
-```
-
-</td>
-<td>
-
-```
-TypeDeclaration
-  + ClassOrInterfaceDeclaration
-     + ModifierList
-       + MarkerAnnotation "A"
-     + ClassOrInterfaceBody
-```
-
-</td>
-</tr>
-<tr><td>
-
-Cast expression
-
-```java
-(@A T.@B S) expr
-```
-
-</td><td>
-
-N/A (Parse error)
-
-</td>
-<td>
-
-```
-CastExpression
-  + ClassOrInterfaceType "S"
-    + MarkerAnnotation "B"
-    + ClassOrInterfaceType "T"
-    + MarkerAnnotation "A"
-  + (Expression `expr`)
-```
-
-</td></tr>
-<tr><td>
-
-Cast expression with intersection
-
-```java
-(@A T & S) expr
-```
-
-</td><td>
-
-```
-CastExpression
-  + MarkerAnnotation "A"
-  + ClassOrInterfaceType "T"
-  + ClassOrInterfaceType "S"
-  + (Expression `expr`)
-```
-</td>
-<td>
-
-```
-CastExpression
-  + IntersectionType
-    + ClassOrInterfaceType "T"
-      + MarkerAnnotation "A"
-    + ClassOrInterfaceType "S"
-  + (Expression `expr`)
-```
-
-Notice `@A` binds to `T`, not `T & S`
-
-</td></tr>
-<tr><td>
-
-Constructor call
-
-```java
-new @A T()
-```
-
-</td><td>
-
-```
-AllocationExpression
-  + MarkerAnnotation "A"
-  + Type
-    + ReferenceType
-      + ClassOrInterfaceType "T"
-  + Arguments
-```
-</td>
-<td>
-
-```
-ConstructorCall
-  + ClassOrInterfaceType "T"
-    + MarkerAnnotation "A"
-  + ArgumentsList
-```
-</td></tr>
-
-<tr><td>
-
-Array allocation
-
-```java
-new @A int[0]
-```
-
-</td><td>
-
-```
-AllocationExpression
-  + MarkerAnnotation "A"
-  + Type
-    + PrimitiveType "int"
-  + ArrayDimsAndInits
-    + Expression
-      + PrimaryExpression
-        + Literal "0"
-```
-</td>
-<td>
-
-```
-ArrayAllocation
-  + PrimitiveType "int"
-  + MarkerAnnotation "A"
-  + ArrayAllocationDims
-    + ArrayDimExpr
-      + NumericLiteral "0"
-```
-
-</td></tr>
-<tr><td>
-
-Array type
-
-```java
-@A int @B[]
-```
-
-</td><td>
-
-N/A (parse error)
-</td>
-<td>
-
-```
-ArrayType
-  + PrimitiveType "int"
-    + MarkerAnnotation "A"
-  + ArrayTypeDims
-    + ArrayTypeDim
-      + MarkerAnnotation "B"
-```
-
-Notice `@A` binds to `int`, not `int[]`
-
-</td></tr>
-<tr><td>
-
-Type parameters
-
-```java
-<@A T, @B S extends @C Object>
-```
-
-</td><td>
-
-```
-TypeParameters
-  + MarkerAnnotation "A"
-  + TypeParameter "T"
-  + MarkerAnnotation "B"
-  + TypeParameter "S"
-    + MarkerAnnotation "C"
-    + TypeBound
-      + ReferenceType
-        + ClassOrInterfaceType "Object"
-```
-</td>
-<td>
-
-```
-TypeParameters
-  + TypeParameter "T"
-    + MarkerAnnotation "A"
-  + TypeParameter "S"
-    + MarkerAnnotation "B"
-    + ClassOrInterfaceType "Object"
-      + MarkerAnnotation "C"
-  
-```
-
-* TypeParameter*s* now only can have TypeParameter as a child
-* Annotations that apply to the param are *in* the param
-* Annotations that apply to the bound are *in* the type
-* This removes the need for TypeBound, because annotations are cleanly placed.
-
-</td></tr>
-
-<tr><td>
-
-Enum constants
-
-```java
-enum {
- @A E1, @B E2   
-}
-```
-
-</td><td>
-
-```
-EnumBody
-  + MarkerAnnotation "A"
-  + EnumConstant "E1"
-  + MarkerAnnotation "B"
-  + EnumConstant "E2"
-```
-</td>
-<td>
-
-```
-EnumBody
-  + EnumConstant "E1"
-    + ModifierList
-      + Annotation "A"
-    + VariableDeclaratorId "E1"
-  + EnumConstant "E2"
-    + ModifierList
-      + Annotation "B"
-    + VariableDeclaratorId "E1"
-```
-
-* Annotations are not just randomly in the enum body anymore
-</td></tr>
-
-
-</table>
 
 ### Import and Package declarations
 * What: Remove the Name node in imports and package declaration nodes.
