@@ -157,11 +157,13 @@ PMD outputs, probably Violations, ...)
 *   Error handling: We should avoid flooding users with deprecation warnings. (cross-cutting!)
 
 *   Issues
-    *   [x] [[core] Remove filters #2198](https://github.com/pmd/pmd/pull/2198)
+    *   [x] [[core] Replace Ruleset file filters with predicates #2198](https://github.com/pmd/pmd/pull/2198)
+    *   [ ] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
     *   [ ] [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
     *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
     *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
     *   [ ] [[pom] Maven POM Rules don't check files named "pom.xml" #1540](https://github.com/pmd/pmd/issues/1540)
+    
 
 
 ## RuleSet API
@@ -204,6 +206,7 @@ PMD outputs, probably Violations, ...)
     *   See [comment at #2059#issuecomment-547274683](https://github.com/pmd/pmd/pull/2059#issuecomment-547274683)
 
 *   Issues
+    *   [ ] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
     *   [ ] [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
     *   [ ] [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
     *   [ ] [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
