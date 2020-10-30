@@ -90,6 +90,8 @@ complete... e.g. ruleset presentation (tagging, quickstart, ...)
 
 2020-07-19: 2 done, 10 open, 3 optional
 
+2020-10-30: 8 done, 7 open, 3 optional
+
 **Details:** [[PMD 7.0.0 XPath|PMD-7.0.0-XPath]]
 
 ### Java
