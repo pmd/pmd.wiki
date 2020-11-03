@@ -163,6 +163,7 @@ PMD outputs, probably Violations, ...)
     *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
     *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
     *   [ ] [[pom] Maven POM Rules don't check files named "pom.xml" #1540](https://github.com/pmd/pmd/issues/1540)
+    *   [ ] [[java] Classloader not being closed after PMD run #2163](https://github.com/pmd/pmd/issues/2163)
     
 
 
