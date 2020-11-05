@@ -133,11 +133,15 @@ PMD outputs, probably Violations, ...)
 
 
 *   Issues
+    *   [ ] [[core] Error recovery mode #2885](https://github.com/pmd/pmd/issues/2885)
     *   [ ] [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
     *   [ ] [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
     *   [ ] [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
     *   [ ] [[core] CPD: supporting regular expression for "--exclude" option #1763](https://github.com/pmd/pmd/issues/1763)
     *   [ ] [[core] Allow to specify command line options via properties file #2087](https://github.com/pmd/pmd/issues/2087)
+    *   [ ] \[doc] Document all system properties / environment variables, that are understood by PMD.
+        E.g. net.sourceforge.pmd.cli.noExit, net.sourceforge.pmd.cli.status, pmd.color.
+        Partly, this forms the interface for calling PMD programmatically.
 
 
 ## Programmatic API to call PMD and CPD
