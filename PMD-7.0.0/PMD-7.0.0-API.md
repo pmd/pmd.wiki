@@ -503,6 +503,7 @@ enum JavaVersion {
     *   [x] [[apex] Make apex visitor generic #2661](https://github.com/pmd/pmd/pull/2661)
     *   [x] [[core, ...] Finish generic visitors #2746](https://github.com/pmd/pmd/pull/2746)
     *   [x] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
+    *   [x] [[javascript] Remove JS parser options #2837](https://github.com/pmd/pmd/pull/2837)
     *   [ ] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
