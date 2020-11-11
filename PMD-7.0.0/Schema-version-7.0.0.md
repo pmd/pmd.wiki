@@ -21,7 +21,7 @@ TOC:
   * Converts the old ruleset format to the newer one easily
   * [This class](https://github.com/oowekyala/pmd/blob/new-schema/pmd-core/src/main/java/net/sourceforge/pmd/internal/MigrationTool.java#L28-L34) implements a small CLI to use it (give a file name, get the transform output on stdout)
 
-This is updated very infrequently as implementing these changes are not a priority right now (Nov 2020).
+This is updated very infrequently as implementing these changes is not a priority right now (Nov 2020).
 
 ## Rule element
 
