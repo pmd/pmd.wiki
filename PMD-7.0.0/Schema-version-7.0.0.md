@@ -10,6 +10,19 @@ TOC:
 * [Complete Example](#complete-example)
 * [Open Points](#open-points)
 
+## Prototype
+
+[Branch](https://github.com/oowekyala/pmd/tree/new-schema/pmd-core/src/main/resources)
+* [Schema](https://github.com/oowekyala/pmd/blob/new-schema/pmd-core/src/main/resources/ruleset_7_0_0.xsd)
+  * only implemented rule definitions IIRC, and not rule references
+  * many design decisions deviate from this document, eg, the use of attributes vs nested elements. This is of course up for discussion. The point is, we can really start fresh because the XSLT can transform everything automatically anyway
+  * split into several files for clarity, and eg to be able to reuse the property schema from the test XML schema. Maybe, this will cause problems, I know my IDE does not like it.
+* [XSLT](https://github.com/oowekyala/pmd/blob/new-schema/pmd-core/src/main/resources/ruleset_200_to_700_transform.xslt)
+  * Converts the old ruleset format to the newer one easily
+  * [This class](https://github.com/oowekyala/pmd/blob/new-schema/pmd-core/src/main/java/net/sourceforge/pmd/internal/MigrationTool.java#L28-L34) implements a small CLI to use it (give a file name, get the transform output on stdout)
+
+This is updated very infrequently as implementing these changes are not a priority right now (Nov 2020).
+
 ## Rule element
 
 Current schema excerpt:
