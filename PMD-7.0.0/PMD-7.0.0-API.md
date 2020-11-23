@@ -547,6 +547,11 @@ enum JavaVersion {
     *   The old code has been reworked with PMD 6.4.0 ([[core] Rework benchmarking code #1075](https://github.com/pmd/pmd/pull/1075))
     *   Has been removed with [[core] Remove deprecated things #2672](https://github.com/pmd/pmd/pull/2672)
     *   Still need docs on how to use it for rule benchmarking of custom rules.
+*   Exceptions and error handling
+    *   PMDException yes/no
+    *   Checked or Unchecked
+    *   ContextedRuntimeException -> unchecked...
+    *   PmdXPathException -> [[java] New Java XPath functions #2917](https://github.com/pmd/pmd/pull/2917)
 
 *   Issues
     *   [x] [[core] Remove incomplete language modules #2035](https://github.com/pmd/pmd/pull/2035)
