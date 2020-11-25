@@ -133,7 +133,8 @@ PMD outputs, probably Violations, ...)
 
 
 *   Issues
-    *   [ ] [[core] Error recovery mode #2885](https://github.com/pmd/pmd/issues/2885)
+    *   [x] [[core] Error recovery mode #2885](https://github.com/pmd/pmd/issues/2885)
+    *   [x] [[core] Add error recovery mode #2901](https://github.com/pmd/pmd/pull/2901)
     *   [ ] [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
     *   [ ] [[core] Allow CLI to take globs as parameters #1445](https://github.com/pmd/pmd/issues/1445)
     *   [ ] [[core] Allow to set additional java runtime options on CLI #898](https://github.com/pmd/pmd/issues/898)
@@ -142,6 +143,7 @@ PMD outputs, probably Violations, ...)
     *   [ ] \[doc] Document all system properties / environment variables, that are understood by PMD.
         E.g. net.sourceforge.pmd.cli.noExit, net.sourceforge.pmd.cli.status, pmd.color.
         Partly, this forms the interface for calling PMD programmatically.
+        Document `pmd.error_recovery` (see [#2885](https://github.com/pmd/pmd/issues/2885))
 
 
 ## Programmatic API to call PMD and CPD
