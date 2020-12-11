@@ -5,7 +5,12 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
 * [Status](#status)
 * [What's left to do](#whats-left-to-do)
 * [Topics](#topics)
-    * [General principles](#genera-principles)
+    * [General principles](#general-principles)
+        * [Default is NonNull unless Nullable](#default-is-nonnull-unless-nullable)
+        * [Package Names](#package-names)
+        * [Compatibility](#compatibility)
+        * [Error handling / exception handling](#error-handling-exception-handling)
+        * [Glossary](#glossary)
     * [CLI API](#cli-api)
     * [Programmatic API to call PMD and CPD](#programmatic-api-to-call-pmd-and-cpd)
     * [RuleSet API](#ruleset-api)
@@ -20,6 +25,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     * [AST API](#ast-api)
     * [Rule and RuleChain API](#rule-and-rulechain-api)
     * [Symbol (Table) API](#symbol-table-api)
+    * [RuleSet API](#ruleset-api)
     * [(Rule) Properties API](#rule-properties-api)
     * [Metrics API](#metrics-api)
     * [Report API](#report-api)
@@ -27,6 +33,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     * [Properties for Renderer/Formatter API](#properties-for-rendererformatter-api)
     * [Language implementations](#language-implementations)
     * [CPD API](#cpd-api)
+    * [Programmatic API to call PMD and CPD](#programmatic-api-to-call-pmd-and-cpd)
     * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
     * [Open questions](#open-questions)
 * [Deprecated APIs](#deprecated-apis)
@@ -108,7 +115,10 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     the next.
     *   [ ] [[core] Adopt JApiCmp to enforce control over API changes #494](https://github.com/pmd/pmd/issues/494)
 
+### Error handling / exception handling
 
+*   Make use of `org.apache.commons.lang3.exception.ContextedRuntimeException`
+*   Exception type hierarchy?
 
 ### Glossary
 
@@ -164,7 +174,7 @@ PMD outputs, probably Violations, ...)
 
 *   Issues
     *   [x] [[core] Replace Ruleset file filters with predicates #2198](https://github.com/pmd/pmd/pull/2198)
-    *   [ ] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
+    *   [x] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
     *   [ ] [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
     *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
     *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
@@ -213,7 +223,7 @@ PMD outputs, probably Violations, ...)
     *   See [comment at #2059#issuecomment-547274683](https://github.com/pmd/pmd/pull/2059#issuecomment-547274683)
 
 *   Issues
-    *   [ ] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
+    *   [x] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
     *   [ ] [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
     *   [ ] [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
     *   [ ] [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
@@ -786,6 +796,16 @@ See [[swift] Refactor antlr implementation #2463](https://github.com/pmd/pmd/pul
         `Rule::buildTargetSelector()`
     *   PMD will use `Rule::getTargetSelector()`...
 
+## RuleSet API
+
+Package: **net.sourceforge.pmd.core**
+
+Purpose: Loading and parsing ruleset files, creating rulesets from rules.
+
+Replaces: RuleSetFactory
+
+Important classes: `RuleSetLoader`, `RuleSetLoadException`
+
 
 ## Symbol (Table) API
 
@@ -898,6 +918,11 @@ TODO...
 *   ⚠: End Columns of Tokens are exclusive on PMD 7,
     but inclusive on PMD 6.x. See https://github.com/pmd/pmd/commit/5b7ed588ea15961e5909f7c24fca1c4cbb914a52
 *   This change might be worth documenting on [[doc] Documentations improvements tracker #1139](https://github.com/pmd/pmd/issues/1139)
+
+## Programmatic API to call PMD and CPD
+
+*   Main entry point: `net.sourceforg.pmd.PMD.processFiles()`. Returns a `Report`, takes
+    `PMDConfiguration`, `List<RuleSet>`, `Collection<DataSource>`, `List<Renderer>`.
 
 ## Spitballing on the programmatic usage of PMD
 
