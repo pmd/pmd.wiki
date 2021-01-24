@@ -137,6 +137,7 @@ PMD outputs, probably Violations, ...)
     E.g. `--failOnViolation` needs a corresponding option to set which rule priority should
     fail the build (like maven's "failurePriority"). Note, this has not to be confused with
     `-minimumpriority`... (motivation for this from [stackoverflow](https://stackoverflow.com/questions/63411985/cmd-exiting-with-code-4-in-azure-devops-command-line-task))
+*   Take guidance from [JEP 293: Guidelines for JDK Command-Line Tool Options](https://openjdk.java.net/jeps/293).
 
 
 **Users:**
