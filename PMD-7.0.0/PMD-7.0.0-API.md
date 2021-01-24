@@ -224,6 +224,8 @@ PMD outputs, probably Violations, ...)
 
 *   Issues
     *   [x] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
+    *   [x] [[core] Use ruleset loader in pmd 7 #2969](https://github.com/pmd/pmd/pull/2969)
+    *   [x] [[core] RulesetFactoryCompatibility stores the whole ruleset file in memory as a string #1451](https://github.com/pmd/pmd/issues/1451)
     *   [ ] [[core] Deprecate <lang>-<ruleset> hyphen notation for ruleset references #2352](https://github.com/pmd/pmd/issues/2352)
     *   [ ] [[java] Add references to CWE issues on applicable rules #1765](https://github.com/pmd/pmd/issues/1765) - because that affects rule set API
     *   [ ] [[core] questions for getting all ruleset #1335](https://github.com/pmd/pmd/issues/1335)
@@ -516,6 +518,7 @@ enum JavaVersion {
     *   [x] [[core, ...] Finish generic visitors #2746](https://github.com/pmd/pmd/pull/2746)
     *   [x] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   [x] [[javascript] Remove JS parser options #2837](https://github.com/pmd/pmd/pull/2837)
+    *   [x] [[xml] Remove xml dom rule and parser options #2971](https://github.com/pmd/pmd/pull/2971)
     *   [ ] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
