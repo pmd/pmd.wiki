@@ -520,7 +520,8 @@ enum JavaVersion {
     *   [x] [[core] Make visitors generic #880](https://github.com/pmd/pmd/issues/880)
     *   [x] [[javascript] Remove JS parser options #2837](https://github.com/pmd/pmd/pull/2837)
     *   [x] [[xml] Remove xml dom rule and parser options #2971](https://github.com/pmd/pmd/pull/2971)
-    *   [ ] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
+    *   [x] [[core] Remove ParserOptions #2602](https://github.com/pmd/pmd/issues/2602)
+    *   [x] [[core] Improve Parser interface #3085](https://github.com/pmd/pmd/pull/3085)
     *   [ ] [[RFC] [POC] - report missing classes #1371](https://github.com/pmd/pmd/pull/1371)
     *   [ ] [[core] Language version comparison #1603](https://github.com/pmd/pmd/issues/1603)
     *   [ ] [[core] `isFindBoundary` should not be an attribute #2218](https://github.com/pmd/pmd/issues/2218)
@@ -914,6 +915,16 @@ TODO...
 * The *only* service that is truly required for a PMD language implementation is a Parser
   * The Parser interface should be simplified to just `RootNode parse(DataSource source, LanguageVersion version);`
     * Many Parsers don't expose a tokenizer, and that's only relevant for CPD, so should be another extension point
+
+* No ParserOptions anymore, instead LanguageProperties ([#2518](https://github.com/pmd/pmd/issues/2518)).
+    * Language Properties can be set via CLI ([#2947](https://github.com/pmd/pmd/issues/2947))
+    * Language Properties can be set via Environment Variables. These override the previous ones ([#3085](https://github.com/pmd/pmd/pull/3085))
+
+* A `RootNode` has a `AstInfo` object, which provides access to
+    * the current parser task, and through that access to the file that is being parsed/has been parsed.
+    * the ast itself
+    * suppressions
+    * see [#3085](https://github.com/pmd/pmd/pull/3085)
 
 
 ## CPD API
