@@ -611,7 +611,7 @@ level.
 
 Therefore, the **NodeStream API** provides easy to use methods that follow the Java Stream API (`java.util.stream`).
 
-![Node and Node Stream](https://www.plantuml.com/plantuml/png/nLNRRjim37tFL-ZH0O9yGU1sA3gWmveEZeizApAT2955GvAtTaF_VPJjn4uYPywkVh1byl285v6Ise79kG2sn0pOzmcZnozNpW0l5duPCswRtsWQrekjL9a1FQJFm0hG6TVEZe0ycHMeV0Z8jG3hqDYV0WuyfxYav_6TujPwYQbNqm2sx_q8UEVW6VXjCf572M-ishIt5BTBrCjAAPR6pE5GuearLzmzyZ9wNsdX9Eh53RDL2OQbCtR3uCMHqvRTUYw-LlqD5vqwYMDMy9BCGbiKLz0dWqGKI2uLnHrzCf19mHqSoFhHbdjjYA44s4Ltg6rLW0cQyzhDOARGx3wWr5qiyxdtoLWtOqSo2m9rTYASp-VCK4r3Rlc8THO5Sqjg8pVRe1t5-ck6WeijP558vVWE8ZfWL8UNbVmMJ6DciAmnUeZXCxK612frNg0_rg11MCcfFuS7nh-SEJagXL-btgpaMj5da94I92X5bu3_RVWCDUKItU_qPKFoo1r5fJVdqw8Z2e-DvzWB3JKlcXbxPW8BgZpNMR2HwyqUhelkh_bMlxwWpFo0kQU-73-VV0SAhBHh3yWQKG7NJAE-BqhtUYAMDYJb-dLKd_R8uIe3hjGeVCesuFfJ9Ms6Q-llK-a3vwgf2ib941q3n-oIjDXWxLD6wprhqlm4WGdbNIaGf6w-QFetsxkPlyZ4NjNOV9JMrUCH_Ihg2PE3yF8rUN8v1euhvb5ty5AgLHPkDuF50vrh3ulsYqNFCcQobKw3k-oB4VMhWgLR3cn8VgN-0lGE1VkiqaGpT8zvIrkBBzWUmkWi1-ZYIsJGjiZR3m00 "Node and NodeStream")
+![Node and Node Stream](http://www.plantuml.com/plantuml/png/pLN1Rjim3BtdAtHqWI1VKBWTYWxeqAP3uc9dLc8IeJ9fIChMRkY_ptBjsWde9HasRASev7kFf6XIbYBw5MXKSpQeVaoKKirn6Jr2UPwEkOBmzZSxa_rwOvtnI6D-Wq4Z6Q0OZe3S-oMwrHWGI6E8xCCXGA-pZriCChvo44Ao-EPq9c27sH-4z_45yEjaqbzupsgllPMud3FDjywf8bUHHou-gQuSn3keiezRqj4odL-eiAtGgsAgBXG-HoGJr6NIWaU7GtRlNkIvAg6gQLA8yWJvnQXGKUTgNKIVVVPeh8Q8xsB3QglEAobKY4_P5LFObkX5EZHfYZV5_kaJM-fhcSrIJZx4gTgn1THCPiyucysKnn2bj5B5P3BnRcktj-kDoAiy_XvHWzwWoIHNX2VCB4LLmlFIVaS9OpnN3OR6lBSGeeJeOtpPM8T2BtTR-AV6LuPLu95Y-1ysqegTus-MralxwEgVKSNAeqOZ0__rQXeRsJd7KwPM5hc3M5T5w_Vv4uJafVAG9wC77TbFrOFIN5RWWOnGNXlivhJg_afkJS2lR4rQFTUWDyTlhZHvchSKsu_ZaTaXa2AcwxAABtjc6oGhqCkX-TmNnvC8uDnH-4AjSMUR5CtQxOgxhrBXu5976djjo7Q1nqHPj5YnxuLoKFiwf0CPc7oQdKDTkzz-sG_Vl0zJbQQpSxrnRcs8AVd8wPGDZ8lEUE017JoRmcVAgwp_u0f5REGnyrpUHFG9bdM7ym4pLxQrdebHkaPamuvm5HDEPcH5UXPJGa42RCaoZRrkYHaQypYtBwDdZiZblnB3TZnU9py1 "Node and NodeStream")
 
 <details>
 <summary>plantuml source</summary>
@@ -643,6 +643,7 @@ interface NodeStream {
     NodeStream<T> cached()
     NodeStream<T> take(int maxSize)
     NodeStream<T> drop(int n)
+    NodeStream<T> dropLast(int n)
     NodeStream<T> takeWhile(Predicate<? super T> predicate)
 
     NodeStream<Node> ancestors()
