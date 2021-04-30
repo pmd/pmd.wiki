@@ -155,6 +155,7 @@ PMD outputs, probably Violations, ...)
         E.g. net.sourceforge.pmd.cli.noExit, net.sourceforge.pmd.cli.status, pmd.color.
         Partly, this forms the interface for calling PMD programmatically.
         Document `pmd.error_recovery` (see [#2885](https://github.com/pmd/pmd/issues/2885))
+    *   [ ] [How to add multiple path in PMD #2571](https://github.com/pmd/pmd/discussions/2571)
 
 
 ## Programmatic API to call PMD and CPD
