@@ -981,6 +981,7 @@ Plan:
    - `Arrays.<Integer>asList(1, 2)` (even without context)
    - etc
    - difficulty: hard, as it needs to play with type inference
+   - TODO: maybe this is done by [[java] Update rule UseDiamondOperator #3253](https://github.com/pmd/pmd/pull/3253)
 
 - [ ] ExtendsObject: rule could also check for
    - wildcard bounds: `? extends Object`
