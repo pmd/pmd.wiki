@@ -55,15 +55,15 @@ install package, like a Debian .deb-archive, a Windows install executable
 
 Alternatively or additionally, we could distribute PMD via [SDKman](https://sdkman.io/). Using SDKman has these
 advantages/disadvantages:
-* + convenient
-* + cross-platform
-* + some developers may already be using it
-* + no long review to get into approved repos (eg ubuntu)
-* + open source
-* + supports keeping several parallel versions
-* - not OS-native (eg .deb)
-* - less easy for true newbies
-* - no incremental updates
+* (+) convenient
+* (+) cross-platform
+* (+) some developers may already be using it
+* (+) no long review to get into approved repos (eg ubuntu)
+* (+) open source
+* (+) supports keeping several parallel versions
+* (-) not OS-native (eg .deb)
+* (-) less easy for true newbies
+* (-) no incremental updates
 
 **pmd packager tool**
 
