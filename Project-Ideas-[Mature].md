@@ -116,60 +116,6 @@ Package management, build automation.
 *   [Andreas Dangel](https://github.com/adangel)
 
 
-# Enhanced PMD Regression Tester
-
-#### Rationale
-
-With the GSoC project from 2018 we got a new great tool, that we have integrated
-in our development process: Each pull request runs the PMD with the changes applied
-against a few other open source projects. The results are then compared with a baseline
-created from the master branch to identify new rule violations and potential processing
-errors. The result is then added as a comment to the pull request.
-This tool is the [PMD Regression Tester](https://github.com/pmd/pmd-regression-tester)
-and is a great help in improving detection quality of PMD avoiding false positives and
-false negatives.
-
-The tool currently lacks two important features:
-
-* In order to improve accuracy of the report for Java, type resolution needs to be
-integrated. This means that the analyzed open source project needs to be compiled first
-(or pre-compiled binaries need to be fetched additionally to the source code) to that
-PMD can be executed with the correct auxclasspath. See [Issue #48: Support auxclasspath / typeresolution](https://github.com/pmd/pmd-regression-tester/issues/48).
-
-* Other languages like Apex or PLSQL are not supported.
-
-
-#### Impact
-
-More stable releases, higher confidence, improved insight in how much better the
-analysis results are by looking at report diffs.
-
-#### Expected outcome
-
-The PMD regression tester has been enhanced in a generic way to be able to
-execute PMD with the correct auxclasspath. The configuration for at least one
-of the projects we analyze has been adjusted to use this new way.
-
-At least one additional open source project in a language other than Java has
-been added to the configuration to be analyzed.
-
-We have automated tests, that make us aware, if the regression tool doesn't work
-anymore as expected.
-
-#### Desirable skills
-
-Basic Ruby, Basic Shell Scripting
-
-#### What the student will learn
-
-Build automation, programming skills.
-
-#### Proposed mentors
-
-*   [Juan Martin Sotuyo Dodero](https://github.com/jsotuyod)
-*   [Andreas Dangel](https://github.com/adangel)
-
-
 # Ruleset Builder / Configuration Editor
 
 #### Rationale
