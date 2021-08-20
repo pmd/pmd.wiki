@@ -42,11 +42,45 @@ _Please note, that we expect to have only limited seats available for GSoC. We h
 
 #### Rationale
 
-There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD including all dependencies.
+There are various ways of packaging possible. PMD currently distributes a zip archive file, which contains PMD
+including all dependencies and all languages.
 
-For many different operating systems, there are many packages. The goal would be, to produce an easier to install package, like a Debian .deb-archive, a Windows install executable (e.g. via [nullsoft scriptable install system](http://nsis.sourceforge.net)), or provide recipes for [Chocolatey](https://chocolatey.org/), [Homebrew](http://brew.sh/), [Fink](http://finkproject.org), [Snappy](https://snapcraft.io/).
+For many different operating systems, there are many packages. The goal would be, to produce an easier to
+install package, like a Debian .deb-archive, a Windows install executable
+(e.g. via [nullsoft scriptable install system](http://nsis.sourceforge.net)), or provide recipes for
+[Chocolatey](https://chocolatey.org/), [Homebrew](http://brew.sh/), [Fink](http://finkproject.org),
+[Snappy](https://snapcraft.io/).
 
-Additionally, not every user needs all languages. So, there could be tailored packages, that only include a few languages. One arrangement could be to have a package that only includes languages, that have full PMD support (all languages, that have rules and can analyze source code) additionally to a package, that includes all languages (CPD + PMD).
+**SDKman**
+
+Alternatively or additionally, we could distribute PMD via [SDKman](https://sdkman.io/). Using SDKman has these
+advantages/disadvantages:
+* + convenient
+* + cross-platform
+* + some developers may already be using it
+* + no long review to get into approved repos (eg ubuntu)
+* + open source
+* + supports keeping several parallel versions
+* - not OS-native (eg .deb)
+* - less easy for true newbies
+* - no incremental updates
+
+**pmd packager tool**
+
+Another way to approach this, is to provide a own "pmd packager tool". Not every user needs all languages.
+So, there could be tailored packages, that only include a few languages. One arrangement could be to
+have a package that only includes languages, that have full PMD support (all languages, that have rules
+and can analyze source code) additionally to a package, that includes all languages (CPD + PMD).
+
+* Biggest modules: Apex, Scala
+* Example CLI:
+
+```
+pmdp add-module apex
+pmdp add-module "https://pmd-contributions.org/languages/php"
+pmdp update
+```
+
 
 Related (old) feature requests:
 *   <strike>[#1195 Homebrew formula for `pmd` command line script](https://sourceforge.net/p/pmd/bugs/1195/)</strike> see existing packages
