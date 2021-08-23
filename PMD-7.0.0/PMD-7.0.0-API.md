@@ -612,7 +612,7 @@ level.
 
 Therefore, the **NodeStream API** provides easy to use methods that follow the Java Stream API (`java.util.stream`).
 
-![Node and Node Stream](http://www.plantuml.com/plantuml/png/pLN1Rjim3BtdAtHqWI1VKBWTYWxeqAP3uc9dLc8IeJ9fIChMRkY_ptBjsWde9HasRASev7kFf6XIbYBw5MXKSpQeVaoKKirn6Jr2UPwEkOBmzZSxa_rwOvtnI6D-Wq4Z6Q0OZe3S-oMwrHWGI6E8xCCXGA-pZriCChvo44Ao-EPq9c27sH-4z_45yEjaqbzupsgllPMud3FDjywf8bUHHou-gQuSn3keiezRqj4odL-eiAtGgsAgBXG-HoGJr6NIWaU7GtRlNkIvAg6gQLA8yWJvnQXGKUTgNKIVVVPeh8Q8xsB3QglEAobKY4_P5LFObkX5EZHfYZV5_kaJM-fhcSrIJZx4gTgn1THCPiyucysKnn2bj5B5P3BnRcktj-kDoAiy_XvHWzwWoIHNX2VCB4LLmlFIVaS9OpnN3OR6lBSGeeJeOtpPM8T2BtTR-AV6LuPLu95Y-1ysqegTus-MralxwEgVKSNAeqOZ0__rQXeRsJd7KwPM5hc3M5T5w_Vv4uJafVAG9wC77TbFrOFIN5RWWOnGNXlivhJg_afkJS2lR4rQFTUWDyTlhZHvchSKsu_ZaTaXa2AcwxAABtjc6oGhqCkX-TmNnvC8uDnH-4AjSMUR5CtQxOgxhrBXu5976djjo7Q1nqHPj5YnxuLoKFiwf0CPc7oQdKDTkzz-sG_Vl0zJbQQpSxrnRcs8AVd8wPGDZ8lEUE017JoRmcVAgwp_u0f5REGnyrpUHFG9bdM7ym4pLxQrdebHkaPamuvm5HDEPcH5UXPJGa42RCaoZRrkYHaQypYtBwDdZiZblnB3TZnU9py1 "Node and NodeStream")
+![Node and Node Stream](http://www.plantuml.com/plantuml/png/pLN1Rjim3BtdAtHKWI1VKAHTYmxeqAQ3us9dLM9IeR9eIFJMREY_ptASs4df9HasR2VBv7kFf2HIrXE4XT8WPcX0_1W98Phbd0AeuZmjfqB5zQyyu_twsJeJm0_v3KGDtYXFyGZ8GvY3Mmm1bTSG2KCy1EXqzd5PB-Dhfs9Cbj2ipXXiBxN3y2u-0tuRZReDxrZjjhSIbpFqiyevaKy5uS369zM5KtIlIlcnyfei-lCB4QiIWiZ7uaB0Au4tKLmcBVNaeC_ktDbqAWfLrZGkH762V3OebDUvMaSGvES0ncf5i1NhLrjkl9n22V0Yhz77ge30qbMJ9hjJ65u-eVLTBPD9oYb46eiTMmIDtkmP9vE92129IojLx8razxPs1xjyPdbbWDyZQgMVmKZEHUe5fFKa2lKwjz-1mvY0POFnGzux5Qb3S36-rCq3p5dk7k4VQryMLge0dkB_C94Mw1n-ituvjq-k_WmgbW4q60RupqVJSClEa4xfMbxaNb5TbLzk-uyHueVAupGPWzA4OImUXSQYL45vmvJN1hizhRg_abiJy2jQaqRFJTsnnq-kJ0GmbGQP2Ml0awNLM5pPTzbbOy4Ev2p9wQgetFP8KZFNmQzMCiTRJ--aKbidHuVMM7bgR-SJeWFbXKT_KvIqsZFRo5cLNnqS47lYS191ENSKFXTBs1bd-Nhkj_a-b6adb4jNeh7N1ha3F2fArcBPYvSBfxO1i_Gp0Co4HkT0r-xr5qF_qVqmJeUhDwurvyv6IiaJffNi6REDyS0BtdktcJx1XUnkV2uy6hxF0nQt1271v6PntZ5hY6sjPsoKpK78_ebWIGd7CsIUtkMK4DlWbQzbXfxNn8oDUPZRbT4n1-IclnA3jZtUHZy1 "Node and NodeStream")
 
 <details>
 <summary>plantuml source</summary>
@@ -664,6 +664,8 @@ interface NodeStream {
     NodeStream<T> filterNotMatching(Function<? super @NonNull T, ? extends @Nullable U> extractor, U comparand)
 
     void forEach(Consumer<? super @NonNull T> action)
+    R reduce(R identity, BiFunction<? super R, ? super T, ? extends R> accumulate)
+    int sumBy(ToIntFunction<? super T> toInt)
     int count()
     boolean nonEmpty()
     boolean isEmpty()
