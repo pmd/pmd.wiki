@@ -1173,13 +1173,15 @@ Tbh UnnecessaryBoxing should be part of `codestyle.xml`, like UnnecessaryCast, a
 
 ### Other quirks about current rules
 
-* DefaultPackage and CommentDefaultAccessModifier overlap: choose one
-* Could BooleanGetMethodName be merged into LinguisticNaming?
-* SignatureDeclareThrowsException looks useless. Sometimes it isn't up to you.
-* design/UseObjectForClearerAPI <-> codestyle/ExcessiveParameterList
- * the former is just a sub case of the latter, only considers strings
-* AvoidInstantiatingObjectsInLoops
- * super old case, only relevant to hot spots, irrelevant if object does not escape
+*   DefaultPackage and CommentDefaultAccessModifier overlap: choose one
+*   Could BooleanGetMethodName be merged into LinguisticNaming?
+*   SignatureDeclareThrowsException looks useless. Sometimes it isn't up to you.
+*   design/UseObjectForClearerAPI <-> codestyle/ExcessiveParameterList
+    * the former is just a sub case of the latter, only considers strings
+*   AvoidInstantiatingObjectsInLoops
+    * super old case, only relevant to hot spots, irrelevant if object does not escape
 
 -   [ ] Change default properties of some rules, e.g. CloseResource
-    *   CloseResource: closeNotInFinally=true
+    *   CloseResource: closeNotInFinally=true (see also [#3586](https://github.com/pmd/pmd/issues/3586))
+-   [ ] StringBuilder append performance: Suggest String.format instead
+    of StringBuilder, see https://www.javaspecialists.eu/archive/Issue294-String.format-3x-faster-in-Java-17.html
