@@ -1186,3 +1186,4 @@ Tbh UnnecessaryBoxing should be part of `codestyle.xml`, like UnnecessaryCast, a
 -   [ ] StringBuilder append performance: Suggest String.format instead
     of StringBuilder, see https://www.javaspecialists.eu/archive/Issue294-String.format-3x-faster-in-Java-17.html
 *   errorprone/AvoidDuplicateLiterals: Maybe change default value of property `skipAnnotations` to true ?
+    (see https://github.com/pmd/pmd/pull/3663#issuecomment-1003739127)
