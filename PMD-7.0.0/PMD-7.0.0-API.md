@@ -35,6 +35,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     * [CPD API](#cpd-api)
     * [Programmatic API to call PMD and CPD](#programmatic-api-to-call-pmd-and-cpd-1)
     * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
+    * [Analysis Listeners](#analysis-listeners)
+    * [RuleContext API](#rulecontext-api)
     * [Open questions](#open-questions)
 * [Deprecated APIs](#deprecated-apis)
 
@@ -1097,6 +1099,48 @@ RuleSet::apply(RootNode n, RuleContext ctx) {
       }
    }
 }  
+```
+## Analysis Listeners
+
+See [[core] Analysis listeners #3692](https://github.com/pmd/pmd/pull/3692).
+
+**Abstractions**
+
+* GlobalAnalysisListener - main listener for the entry point PMD#processFiles. This listener is queried for
+    FileAnalysisListeners during the analysis.
+* FileAnalysisListener - used during the analysis of a single file
+
+**Use cases**
+
+* Violations and errors are reported through these analysis listeners.
+* No more using `Report` to transport the found violations by default. It's still possible, though, to get
+  a report at the end with all violations.
+* Potentially interesting for IDE integrations.
+
+**Relationship to Renderers**
+
+Renderers receive their violations through these analysis listeners.
+
+**Relationship to RuleContext**
+
+RuleContext is not global to the analysis run anymore, but it only provides an API for rules
+to report violations.
+
+## RuleContext API
+
+**Purpose:** API for rules to notify about found violations. It filters suppressed violations.
+
+**Changed by:** [[core] Analysis listeners #3692](https://github.com/pmd/pmd/pull/3692)
+
+```java
+RuleContext {
+    void addViolation(Node location); // with default rule message
+    void addViolation(Node location, Object... formatArgs); // with default rule message + message args
+    void addViolationWithMessage(Node location, String message);
+    void addViolationWithMessage(Node location, String message, Object... formatArgs);
+    void addViolationWithPosition(Node location, int beginLine, int endLine, String message, Object... formatArgs);
+    void addViolationNoSuppress(RuleViolation rv); // ???
+}
 ```
 
 ## Open questions
