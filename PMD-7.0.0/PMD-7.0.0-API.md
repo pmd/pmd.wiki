@@ -33,8 +33,8 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     * [Properties for Renderer/Formatter API](#properties-for-rendererformatter-api)
     * [Language implementations](#language-implementations)
     * [CPD API](#cpd-api)
-    * [Programmatic API to call PMD and CPD](#programmatic-api-to-call-pmd-and-cpd-1)
-    * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
+    * [Programmatic API to call PMD and CPD and File Collector API](#programmatic-api-to-call-pmd-and-cpd-and-file-collector-api)
+        * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
     * [Analysis Listeners](#analysis-listeners)
     * [RuleContext API](#rulecontext-api)
     * [Open questions](#open-questions)
@@ -171,14 +171,16 @@ PMD outputs, probably Violations, ...)
 **Core Concepts:** DataSource, Configuration, ProgressMonitor, ...
 
 *   Loading files -> file extensions, data sources
+    *   File Collector API
 *   Processing API
     *   progress report
 *   Multifiles Analysis
 *   Error handling: We should avoid flooding users with deprecation warnings. (cross-cutting!)
 
-*   Issues
+*   Issues / PRs
     *   [x] [[core] Replace Ruleset file filters with predicates #2198](https://github.com/pmd/pmd/pull/2198)
     *   [x] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
+    *   [x] [[core] Add file collector and new programmatic API for PMD #3785](https://github.com/pmd/pmd/pull/3785)
     *   [ ] [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
     *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
     *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
@@ -940,12 +942,63 @@ TODO...
     but inclusive on PMD 6.x. See https://github.com/pmd/pmd/commit/5b7ed588ea15961e5909f7c24fca1c4cbb914a52
 *   This change might be worth documenting on [[doc] Documentations improvements tracker #1139](https://github.com/pmd/pmd/issues/1139)
 
-## Programmatic API to call PMD and CPD
+## Programmatic API to call PMD and CPD and File Collector API
 
-*   Main entry point: `net.sourceforg.pmd.PMD.processFiles()`. Returns a `Report`, takes
-    `PMDConfiguration`, `List<RuleSet>`, `Collection<DataSource>`, `List<Renderer>`.
+**Purpose:** API that is used internally by the CLI part of PMD. It selects the files to be analyzed and provides
+    a way to start the analysis using the new `PmdAnalysis` entry point.
 
-## Spitballing on the programmatic usage of PMD
+**Changed by:** [[core] Add file collector and new programmatic API for PMD #3785](https://github.com/pmd/pmd/pull/3785)
+
+**Replaces:** It replaces the old main entry point `net.sourceforg.pmd.PMD.processFiles()`
+
+**Example usage:**
+
+```java
+PMDConfiguration config = new PMDConfiguration();
+config.setDefaultLanguageVersion(LanguageRegistry.findLanguageVersionByTerseName("java 11"));
+config.setInputPaths("src/main/java");
+config.prependClasspath("target/classes");
+config.setMinimumPriority(RulePriority.HIGH);
+config.setRuleSets("rulesets/java/quickstart.xml");
+config.setReportFormat("xml");
+
+try (PmdAnalysis pmd = PmdAnalysis.create(config)) {
+    // optional: here you can add more rulesets
+    pmd.addRuleset(RuleSetLoader.fromPmdConfig(config).loadFromResource("custom-ruleset.xml");
+    // optional: or you can add more files
+    pmd.files().addFile(FileSystems.getDefault().getPath("src", "main", "more-java", "ExtraSource.java");
+
+    // or just call PMD
+    pmd.performAnalysis();
+}
+```
+
+**File Collector API**:
+
+*   `FileCollector PmdAnalysis.files()`
+*   `net.sourceforge.pmd.lang.document.FileCollector`
+    *   `close()`
+    *   `getLog()`
+    *   collection
+        *   `addFile(Path file)`
+        *   `addFile(Path file, Language language)`
+        *   `addFile(TextFile textFile)`
+        *   `addSourceFile(String sourceContents, String pathId)`
+        *   `addDirectory(Path dir)`
+        *   `addFileOrDirectory(Path file)`
+        *   `addZipFile(Path zipFile)`
+    *   configuration
+        *   `setCharset(Charset charset)`
+        *   `relativizeWith(String prefix)`
+    *   filtering
+        *   `exclude(FileCollector excludeCollector)`
+        *   `filterLanguages(Set<Language> languages)`
+
+
+
+### Spitballing on the programmatic usage of PMD
+
+*Note: This is probably outdated!*
 
 * General observations
   * RuleContext is an internal detail, one should not have to provide it themselves
