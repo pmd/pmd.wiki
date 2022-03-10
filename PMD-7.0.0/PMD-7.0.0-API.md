@@ -156,7 +156,9 @@ PMD outputs, probably Violations, ...)
     *   [ ] \[doc] Document all system properties / environment variables, that are understood by PMD.
         E.g. net.sourceforge.pmd.cli.noExit, net.sourceforge.pmd.cli.status, pmd.color.
         Partly, this forms the interface for calling PMD programmatically.
-        Document `pmd.error_recovery` (see [#2885](https://github.com/pmd/pmd/issues/2885))
+        Document `pmd.error_recovery` (see [[core] Error recovery mode #2885](https://github.com/pmd/pmd/issues/2885)).
+        Note: Some are deprecated, see [[core] Deprecate system properties of PMDCommandLineInterface #3299](https://github.com/pmd/pmd/issues/3299)
+        and [[core] Deprecate system properties of CPDCommandLineInterface #3835](https://github.com/pmd/pmd/issues/3835)
     *   [ ] [How to add multiple path in PMD #2571](https://github.com/pmd/pmd/discussions/2571)
 
 
@@ -181,6 +183,7 @@ PMD outputs, probably Violations, ...)
     *   [x] [[core] Replace Ruleset file filters with predicates #2198](https://github.com/pmd/pmd/pull/2198)
     *   [x] [[core] New RuleSet API and deprecations for PMD's entry point APIs #2635](https://github.com/pmd/pmd/pull/2635)
     *   [x] [[core] Add file collector and new programmatic API for PMD #3785](https://github.com/pmd/pmd/pull/3785)
+    *   [x] [[core] Improve PmdAnalysis #3822](https://github.com/pmd/pmd/pull/3822)
     *   [ ] [[core] Fixes 1536: language file filter not applied when a command line spec contains … #120](https://github.com/pmd/pmd/pull/120)
     *   [ ] [[core] Refrain from using File / filename internally in favor of DataSource #2004](https://github.com/pmd/pmd/issues/2004)
     *   [ ] [[xml] Please externalize the mapping of file extensions to languages as preference file #461](https://github.com/pmd/pmd/issues/461)
@@ -948,6 +951,7 @@ TODO...
     a way to start the analysis using the new `PmdAnalysis` entry point.
 
 **Changed by:** [[core] Add file collector and new programmatic API for PMD #3785](https://github.com/pmd/pmd/pull/3785)
+and [x] [[core] Improve PmdAnalysis #3822](https://github.com/pmd/pmd/pull/3822)
 
 **Replaces:** It replaces the old main entry point `net.sourceforg.pmd.PMD.processFiles()`
 
@@ -959,13 +963,13 @@ config.setDefaultLanguageVersion(LanguageRegistry.findLanguageByTerseName("java"
 config.setInputPaths("src/main/java");
 config.prependClasspath("target/classes");
 config.setMinimumPriority(RulePriority.HIGH);
-config.setRuleSets("rulesets/java/quickstart.xml");
+config.addRuleSet("rulesets/java/quickstart.xml");
 config.setReportFormat("xml");
 config.setReportFile("target/pmd-report.xml");
 
 try (PmdAnalysis pmd = PmdAnalysis.create(config)) {
     // optional: add more rulesets
-    pmd.addRuleSet(RuleSetLoader.fromPmdConfig(configuration).loadFromResource("custom-ruleset.xml"));
+    pmd.addRuleSet(pmd.newRuleSetLoader().loadFromResource("custom-ruleset.xml"));
     // optional: add more files
     pmd.files().addFile(FileSystems.getDefault().getPath("src", "main", "more-java", "ExtraSource.java"));
     // optional: add more renderers
@@ -1162,7 +1166,7 @@ See [[core] Analysis listeners #3692](https://github.com/pmd/pmd/pull/3692).
 
 **Abstractions**
 
-* GlobalAnalysisListener - main listener for the entry point PMD#processFiles. This listener is queried for
+* GlobalAnalysisListener - main listener for the entry point PmdAnalysis. This listener is queried for
     FileAnalysisListeners during the analysis.
 * FileAnalysisListener - used during the analysis of a single file
 
