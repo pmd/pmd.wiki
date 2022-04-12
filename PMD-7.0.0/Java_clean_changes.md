@@ -16,6 +16,7 @@
   * [Import and package declarations](#import-and-package-declarations)
   * [Modifier lists](#modifier-lists)
   * [Flattened body declarations](#flattened-body-declarations)
+  * [Module declarations](#module-declarations)
   * todo: new node for anonymous class
 
 * [Method and constructor declarations](#method-and-constructor-declarations)
@@ -1117,6 +1118,80 @@ public @interface FlatAnnotation {
 </td></tr>
 </table>
 
+### Module declarations
+
+* What: Removes the generic Name node and uses instead ClassOrInterfaceType where appropriate. Also
+  uses specific node types for different directives (requires, exports, uses, provides).
+* Why: Simplify queries, support type resolution
+* [#3890 [java] Improve module grammar](https://github.com/pmd/pmd/pull/3890)
+
+<table>
+<tr><th>Code</th><th>Old AST</th><th>New AST</th></tr>
+<tr><td>
+
+``` java
+open module com.example.foo {
+    requires com.example.foo.http;
+    requires java.logging;
+    requires transitive com.example.foo.network;
+
+    exports com.example.foo.bar;
+    exports com.example.foo.internal to com.example.foo.probe;
+
+    uses com.example.foo.spi.Intf;
+
+    provides com.example.foo.spi.Intf with com.example.foo.Impl;
+}
+```
+
+</td><td>
+
+```
+└─ CompilationUnit
+   └─ ModuleDeclaration[ @Image = 'com.example.foo' ][ @Open = true() ]
+      ├─ ModuleDirective[ @Type = 'REQUIRES' ]
+      │  └─ ModuleName[ @Image = 'com.example.foo.http' ]
+      ├─ ModuleDirective[ @Type = 'REQUIRES' ]
+      │  └─ ModuleName[ @Image = 'java.logging' ]
+      ├─ ModuleDirective[ @Type = 'REQUIRES' ][ @RequiresModifier = 'TRANSITIVE' ]
+      │  └─ ModuleName[ @Image = 'com.example.foo.network' ]
+      ├─ ModuleDirective[ @Type = 'EXPORTS' ]
+      │  └─ Name[ @Image = 'com.example.foo.bar' ]
+      ├─ ModuleDirective[ @Type = 'EXPORTS' ]
+      │  ├─ Name[ @Image = 'com.example.foo.internal' ]
+      │  └─ ModuleName[ @Image = 'com.example.foo.probe' ]
+      ├─ ModuleDirective[ @Type = 'USES' ]
+      │  └─ Name[ @Image = 'com.example.foo.spi.Intf' ]
+      └─ ModuleDirective[ @Type = 'PROVIDES' ]
+         ├─ Name[ @Image = 'com.example.foo.spi.Intf' ]
+         └─ Name[ @Image = 'com.example.foo.Impl' ]
+```
+
+</td>
+<td>
+
+```
+└─ CompilationUnit
+   └─ ModuleDeclaration[ @Name = 'com.example.foo' ][ @Open = true() ]
+      ├─ ModuleName[ @Name = 'com.example.foo' ]
+      ├─ ModuleRequiresDirective
+      │  └─ ModuleName[ @Name = 'com.example.foo.http' ]
+      ├─ ModuleRequiresDirective
+      │  └─ ModuleName[ @Name = 'java.logging' ]
+      ├─ ModuleRequiresDirective[ @Transitive = true ]
+      │  └─ ModuleName[ @Name = 'com.example.foo.network' ]
+      ├─ ModuleExportsDirective[ @PackageName = 'com.example.foo.bar' ]
+      ├─ ModuleExportsDirective[ @PackageName = 'com.example.foo.internal' ]
+      │  └─ ModuleName [ @Name = 'com.example.foo.probe' ]
+      ├─ ModuleUsesDirective
+      │  └─ ClassOrInterfaceType[ pmd-java:typeIs("com.example.foo.spi.Intf") ]
+      └─ ModuleProvidesDirective
+         ├─ ClassOrInterfaceType[ pmd-java:typeIs("com.example.foo.spi.Intf") ]
+         └─ ClassOrInterfaceType[ pmd-java:typeIs("com.example.foo.Impl") ]
+```
+
+</td></tr>
+</table>
 
 ## Method and Constructor declarations
 
