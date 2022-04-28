@@ -37,6 +37,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
         * [Spitballing on the programmatic usage of PMD](#spitballing-on-the-programmatic-usage-of-pmd)
     * [Analysis Listeners](#analysis-listeners)
     * [RuleContext API](#rulecontext-api)
+    * [Text Document API](#text-document-api)
     * [Open questions](#open-questions)
 * [Deprecated APIs](#deprecated-apis)
 
@@ -1202,6 +1203,81 @@ RuleContext {
     void addViolationNoSuppress(RuleViolation rv); // ???
 }
 ```
+
+## Text Document API
+
+**Package:** `net.sourceforge.pmd.lang.document`
+
+**Purpose:**
+
+**Changed by:** [[core] Text documents](https://github.com/pmd/pmd/pull/3893)
+
+* Chars: a string slice type. Supports efficient string-like operations without copying the char array
+  of the file.
+  * It is a `CharSequence`
+  * constructors
+    * `wrap(CharSequence chars)`
+  * methods
+    * `writeFully(@NonNull Writer writer)`
+    * `write(@NonNull Writer writer, int start, int count)`
+    * `getChars(int srcBegin, char @NonNull [] cbuf, int dstBegin, int count)`
+    * `appendChars(StringBuilder sb, int off, int len)`
+    * `appendChars(StringBuilder sb)`
+    * `ByteBuffer getBytes(Charset charset)`
+    * `int indexOf(String searched, int fromIndex)`
+    * `int indexOf(int ch, int fromIndex)`
+    * `int lastIndexOf(int ch, int fromIndex)`
+    * `boolean startsWith(String prefix, int fromIndex)`
+    * `boolean startsWith(String prefix)`
+    * `boolean startsWith(char prefix, int fromIndex)`
+    * `boolean endsWith(String suffix)`
+    * `Chars trimStart()`
+    * `Chars trimEnd()`
+    * `Chars trim()`
+    * `Chars trimBlankLines()`
+    * `Chars removeSuffix(String charSeq)`
+    * `boolean contentEquals(CharSequence cs, boolean ignoreCase)`
+    * `boolean contentEquals(CharSequence cs)`
+    * `Chars subSequence(int start, int end)`
+    * `Chars subSequence(int start)`
+    * `Chars slice(TextRegion region)`
+    * `Chars slice(int off, int len)`
+    * `String substring(int start, int end)`
+    * `Iterable<Chars> lines()`
+    * `Stream<Chars> lineStream()`
+    * `Reader newReader()`
+* TextFile
+  * TextFileContent
+    * backing content of a TextFile
+    * Uses Chars
+    * Line terminators are normalized to `\n`
+  * Reading the file computes a checksum which is used by incremental analysis later
+  * TextFile replaces DataSource everywhere in the internals of PMD
+  * factory methods:
+    * `TextFile forPath(Path path, Charset charset, LanguageVersion languageVersion)`
+* TextDocument, built on top of TextFile
+  * Replaces CPD's SourceCode
+* FileLocation. This represents the line/column coordinates of a place in a TextDocument. Used for reporting.
+* Reportable. This is an interface for anything that can provide a FileLocation (Nodes and Tokens currently)
+* TextRegion. This represents a contiguous range of text in a TextDocument with offset/length,
+  which is useful for tokens and for TextAvailableNodes in general.
+  * constructors:
+    * `fromOffsetLength(int startOffset, int length)`
+    * `fromBothOffsets(int startOffset, int endOffset)`
+    * `caretAt(int startOffset)`
+  * methods:
+    * `int getStartOffset()`
+    * `int getEndOffset()`
+    * `int getLength()`
+    * `boolean isEmpty()`
+    * `boolean contains(int offset)`
+    * `boolean contains(TextRegion other)`
+    * `boolean overlaps(TextRegion other)`
+    * `TextRegion growLeft(int delta)`
+    * `TextRegion growRight(int delta)`
+  * static methods:
+    * `@Nullable TextRegion intersect(TextRegion r1, TextRegion r2)`
+    * `TextRegion union(TextRegion r1, TextRegion r2)`
 
 ## Open questions
 
