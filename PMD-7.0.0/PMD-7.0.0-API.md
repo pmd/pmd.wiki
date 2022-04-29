@@ -1208,9 +1208,9 @@ RuleContext {
 
 **Package:** `net.sourceforge.pmd.lang.document`
 
-**Purpose:**
+**Purpose:** Unifying CPD/PMD handling, support modifying files (for autofix)
 
-**Changed by:** [[core] Text documents](https://github.com/pmd/pmd/pull/3893)
+**Changed by:** [[core] Text documents #3893](https://github.com/pmd/pmd/pull/3893)
 
 * Chars: a string slice type. Supports efficient string-like operations without copying the char array
   of the file.
@@ -1253,31 +1253,168 @@ RuleContext {
     * Line terminators are normalized to `\n`
   * Reading the file computes a checksum which is used by incremental analysis later
   * TextFile replaces DataSource everywhere in the internals of PMD
+  * implementations: StringTextFile, NioTextFile, ReaderTextFile
   * factory methods:
-    * `TextFile forPath(Path path, Charset charset, LanguageVersion languageVersion)`
-* TextDocument, built on top of TextFile
-  * Replaces CPD's SourceCode
-* FileLocation. This represents the line/column coordinates of a place in a TextDocument. Used for reporting.
-* Reportable. This is an interface for anything that can provide a FileLocation (Nodes and Tokens currently)
-* TextRegion. This represents a contiguous range of text in a TextDocument with offset/length,
-  which is useful for tokens and for TextAvailableNodes in general.
-  * constructors:
-    * `fromOffsetLength(int startOffset, int length)`
-    * `fromBothOffsets(int startOffset, int endOffset)`
-    * `caretAt(int startOffset)`
+    * `static TextFile forPath(Path path, Charset charset, LanguageVersion languageVersion)`
+    * `static TextFileBuilder builderForPath(Path path, Charset charset, LanguageVersion languageVersion)`
+    * `static TextFile forCharSeq(CharSequence charseq, String pathId, LanguageVersion languageVersion)`
+    * `static TextFileBuilder builderForCharSeq(CharSequence charseq, String pathId, LanguageVersion languageVersion)`
+    * `static TextFile forReader(Reader reader, String pathId, LanguageVersion languageVersion)`
+    * `static TextFileBuilder builderForReader(Reader reader, String pathId, LanguageVersion languageVersion)`
   * methods:
-    * `int getStartOffset()`
-    * `int getEndOffset()`
+    * `LanguageVersion getLanguageVersion()`
+    * `String getDisplayName()`
+    * `TextFileContent readContents()`
+    * `boolean isReadOnly()`
+    * `void writeContents(TextFileContent content)`
+  * TextFileBuilder
+    * methods:
+      * `TextFileBuilder withDisplayName(@Nullable String displayName)`
+      * `TextFile build()`
+
+* TextDocument, built on top of TextFile
+  * interface. implementations: RootTextDocument
+  * Replaces CPD's SourceCode
+  * Provides a view of a TextFile, potentially only selecting part of the whole file.
+    * Addressing by offset/length (TextRange) in the view is relative to the view
+    * Addressing by line/column (toLocation()) is absolute, relative to the underlying file.
+  * Since it is only a view of a TextFile, it can provide (temporary) modifications
+  * Tree:
+    * at the root a RootTextDocument with the original TextFile. Coordinate system based
+      on line+column, absolute in the original TextFile
+    * one or more views, which potentially access only part of the whole original TextFile.
+  * Backed by a TextFile
+  * factories:
+    * `static TextDocument create(TextFile textFile)`
+    * `static TextDocument readOnlyString(final CharSequence source, LanguageVersion lv)`
+    * `static TextDocument readOnlyString(@NonNull CharSequence source, @NonNull String filename, @NonNull LanguageVersion lv)`
+  * methods:
+    * `FileLocation toLocation(TextRegion region)`
+    * `LanguageVersion getLanguageVersion()`
+    * `String getPathId()`
+    * `String getDisplayName()`
+    * `Chars getText()`
+    * `Chars sliceText(TextRegion region)`
+    * `long getCheckSum()`
+    * `Reader newReader()`
     * `int getLength()`
-    * `boolean isEmpty()`
-    * `boolean contains(int offset)`
-    * `boolean contains(TextRegion other)`
-    * `boolean overlaps(TextRegion other)`
-    * `TextRegion growLeft(int delta)`
-    * `TextRegion growRight(int delta)`
-  * static methods:
-    * `@Nullable TextRegion intersect(TextRegion r1, TextRegion r2)`
-    * `TextRegion union(TextRegion r1, TextRegion r2)`
+    * `TextRegion getEntireRegion()`
+    * `TextPos2d lineColumnAtOffset(int offset, boolean inclusive)`
+    * 
+* Position / locations in files
+  * TextPos2d - wraps a line and column tuple. line+column
+  * TextRange2d - wraps a tuple of TextPos2 for start and end positions. Also line+column based.
+  * FileLocation
+    * This represents the line/column coordinates of a place in a TextDocument. Used for reporting.
+    * wraps: filename+textrange2d
+    * factory via: `TextDocument.toLocation(TextRegion)`
+      * `static FileLocation range(String fileName, TextRange2d range2d)`
+    * `TextPos2d getStartPos()`
+    * `TextPos2d getEndPos()`
+    * `TextRange2d toRange2d()`
+  * TextRegion
+    * This represents a contiguous range of text in a TextDocument with offset/length,
+      which is useful for tokens and for TextAvailableNodes in general.
+    * In contrast to "*2d" - this uses offset+length
+      * constructors:
+          * `fromOffsetLength(int startOffset, int length)`
+          * `fromBothOffsets(int startOffset, int endOffset)`
+          * `caretAt(int startOffset)`
+      * methods:
+          * `int getStartOffset()`
+          * `int getEndOffset()`
+          * `int getLength()`
+          * `boolean isEmpty()`
+          * `boolean contains(int offset)`
+          * `boolean contains(TextRegion other)`
+          * `boolean overlaps(TextRegion other)`
+          * `TextRegion growLeft(int delta)`
+          * `TextRegion growRight(int delta)`
+      * static methods:
+          * `@Nullable TextRegion intersect(TextRegion r1, TextRegion r2)`
+          * `TextRegion union(TextRegion r1, TextRegion r2)`
+
+* Reportable
+  * package: `net.sourceforge.pmd.reporting`
+  * This is an interface for anything that can provide a FileLocation (Nodes and Tokens currently)
+  * Implemented by Nodes and Tokens - on these RuleViolations can be reported
+  * methods:
+    * `FileLocation getReportLocation()`
+
+
+![Text Documents](https://www.plantuml.com/plantuml/png/bLJ1Rjim3BtxAtHiB_s6OYa632Yw8YrsPoJM8IfBWKGlAuBkssVQiUagxj9SB9fwuYCVHTrcXiHjuoiAZEa5B9fd_CDtqROD1ZQ7ofXx27KBDVx2b2a6KoCNhglh3lR4YK8jku_0sn-kSDvHtdbuUu06-vtL5bAM3U6RUR8dYxrFFckiXJBrYu1y7CAjjcXVdzgcFxb6S9XCmFrWzSxlvF4-Mc09m74qbyA-Lt-jXvpDEaR-K3yrEuzYvLDTn24aPWFs5OERkLOniC3ii2w8wBl_ewqolP174KWzkrxABa5jaF9A4WVOP4vW-VshVT8JozqfGMLD2S4TxLnYDp5wX60eIoD-1lzM8dv7ScQVY76AyObeixOyK1n1HKTK2BbqlLpZJK8sTbYNvP__g-1EXQZCL4ywLgCf3V2pMNrIc_858JgRd_8E5_mCxuNHTO9IltHiOyECi6hiRorvmGb5wTiJR-VNw5JGwmz38yUkfCdLd4EbEanFWdN0e4Lv2lYCgQ407DFu9jZZWo2us2RRnN7u63F9q6CokyaKofD1lxaf4wYA5YyWBjfJgVxBNbMt65pR-7y0 "Text Documents")
+
+<details>
+<summary>plantuml source</summary>
+<p>
+
+```
+@startuml
+interface TextDocument {
+  LanguageVersion getLanguageVersion()
+  String getPathId()
+  String getDisplayName()
+  Chars getText()
+  Chars sliceText(TextRegion region)
+  long getCheckSum()
+  Reader newReader()
+  FileLocation toLocation(TextRegion region)
+}
+~class RootTextDocument implements TextDocument {
+  TextFile backend
+  TextFileContent content
+  LanguageVersion langVersion
+  String fileName
+  String pathId
+}
+
+interface TextFile {
+  {abstract} LanguageVersion getLanguageVersion()
+  {abstract} String getDisplayName()
+  {abstract} TextFileContent readContents()
+  {abstract} boolean isReadOnly()
+  {abstract} void writeContents(TextFileContent content)
+}
+~class NioTextFile implements TextFile {
+  Path path
+  Charset charset
+  LanguageVersion languageVersion
+  String displayName
+  boolean readOnly
+}
+~class StringTextFile implements TextFile {
+  TextFileContent content
+  String name
+  LanguageVersion languageVersion
+}
+~class ReaderTextFile implements TextFile {
+  String name
+  LanguageVersion languageVersion
+  Reader reader
+}
+abstract class TextFileBuilder {
+  TextFileBuilder withDisplayName(String displayName)
+  TextFile build()
+}
+
+class TextFileContent {
+  Chars cdata
+  String lineTerminator
+  long checkSum
+  SourceCodePositioner positioner
+}
+
+RootTextDocument .. TextFileContent
+StringTextFile .. TextFileContent
+TextFile .. TextFileContent
+TextFile .. TextFileBuilder
+RootTextDocument .. TextFile
+
+@enduml
+```
+
+</p>
+</details>
 
 ## Open questions
 
