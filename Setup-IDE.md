@@ -14,30 +14,43 @@ _Note: this is WIP - once this documentation is matured, it will be moved to the
 
 # Preparation
 
-1.  The first step is, to clone the repository to get the code. Follow the
-    instructions on [[Newcomers'-Guide]].
+1. The first step is, to clone the repository to get the code. Fork the repository <https://github.com/pmd/pmd>
+   on github and clone your personal fork. Assuming your github user name is "johndoe", the command is:
 
-    This first step is needed regardless which IDE you are going to use.
+   ``` shell
+   $ git clone https://github.com/johndoe/pmd.git --depth=10 --no-tags
+    ```
 
-    _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
+   See the [[Newcomers'-Guide]] for detailed instructions.
 
-2.  Make sure, you have [Java Platform (JDK) 11](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java11 or later in order to build PMD - older java versions are not supported.
+   This first step is needed regardless which IDE you are going to use.
 
-3.  To make sure your Maven environment is set-up, run once `./mvnw install`. This will help with Maven IDE integration. It may take some time, because it will download all dependencies, so go brew some coffee to get ready for the steps to come.
+   _Note:_ You can also clone the repository from within your IDE, but this is not described here in this guide.
 
-4.  Clone additionally the `build-tools` repository. It contains some settings, we'll later use
-    for configuring IDE:
+2. Clone additionally the `build-tools` repository. It contains some settings, we'll later use
+   for configuring IDE:
 
     ``` shell
     $ git clone https://github.com/pmd/build-tools.git
     ```
 
+3. Make sure, you have [Java Platform (JDK) 11](http://www.oracle.com/technetwork/java/javase/downloads/index.html) installed. Note: You have to use java11 or later in order to build PMD - older java versions are not supported.
+
+4. To make sure your Maven environment is correctly setup, we'll build pmd once:
+
+   ```shell
+   $ cd pmd
+   $ ./mvnw clean verify
+   ```
+   
+   This will help with Maven IDE integration. It may take some time, because it will download all dependencies,
+   so go brew some coffee to get ready for the steps to come.
 
 # Eclipse
 
 1.  Download the latest [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads/eclipse-packages/)
-2.  Install it by extract it into a directory of your choice
-3.  Start `eclipse`. You'll be asked for a workspace. It's recommended to use a extra, separate new workspace for PMD, because you'll import many projects. Otherwise you might clutter your existing workspace with PMD projects.
+2.  Install it by extracting it into a directory of your choice
+3.  Start `eclipse`. You'll be asked for a workspace. It's recommended to use an extra, separate new workspace for PMD, because you'll import many projects. Otherwise you might clutter your existing workspace with PMD projects.
 4.  Close the welcome screen, if it is shown.
 5.  Select menu `File`, `Import...`. In the dialog, select `Maven / Existing Maven Projects` and click `Next`.
 6.  As `Root Directory` select the directory, into which PMD's repository has been cloned.
@@ -54,14 +67,16 @@ To verify, that the basics work, right-click on the `pmd-java` project and selec
 
 ## Code Templates, Formatter
 
-1.  Menu `Window` -> `Preferences`
-2.  Under `Java / Code Style / Code Templates`:
-    Click `Import...` and choose the file `eclipse/pmd-eclipse-codetemplates.xml` from the "build-tools" repository.
-3.  Under `Java / Code Style / Formatter`:
-    Click `Import...` and choose the file `eclipse/pmd-eclipse-code-formatter.xml` from the "build-tools" repository.
-4.  Under `Java / Code Style / Clean Up`:
-    Click `Import...` and choose the file `eclipse/pmd-eclipse-code-cleanup.xml` from the "build-tools" repository.
-5.  Click `Apply and Close`
+1. Menu `Window` -> `Preferences`
+2. Under `Java / Code Style / Code Templates`:
+   Click `Import...` and choose the file `eclipse/pmd-eclipse-codetemplates.xml` from the "build-tools" repository.
+3. Under `Java / Code Style / Formatter`:
+   Click `Import...` and choose the file `eclipse/pmd-eclipse-code-formatter.xml` from the "build-tools" repository.
+4. Under `Java / Code Style / Clean Up`:
+   Click `Import...` and choose the file `eclipse/pmd-eclipse-code-cleanup.xml` from the "build-tools" repository.
+5. Under `Java / Code STyle / Organize Imports`:
+   Click `Import...` and choose the file `eclipse/pmd-eclipse-imports.importorder` from the build-tools" repository.
+6. Click `Apply and Close`
 
 ## Checkstyle
 
@@ -112,46 +127,56 @@ Right click in the editor window and select "Run as -> Java Application".
 
 # IntelliJ IDEA
 
-1.  Download the community edition of IntelliJ IDEA from [jetbrains](https://www.jetbrains.com/idea/download/).
-2.  Install it, that means, extract the archive
-3.  Start it with `bin/idea.sh`
-4.  In the startup dialog, choose `Import Project` and select the folder, into which PMD's repository has been cloned. Make sure, you have previously build PMD on command line via `./mvnw install`, as described in the prepration.
-5.  Select "Import from external model" and choose "Maven" down below.
-6.  You can keep the default settings, you also don't need to select any profiles.
-7.  In a later dialog, select the path to your installed Java JDK. You have to use at least Java 9 here.
-8.  Finish the wizard and wait a bit, until all PMD modules appear on the left.
+1. Download the community edition of IntelliJ IDEA from [jetbrains](https://www.jetbrains.com/idea/download/).
+2. Install it, that means, extract the archive
+3. Start it with `bin/idea.sh`
+4. In the startup dialog, choose the button `Open` and select the folder, into which PMD's repository has been cloned.
+   Then select "Trust Project". After that, IJ will automatically detect that PMD is a maven project and import it.
+   Make sure, you have previously built PMD on command line via `./mvnw clean verify`, as described in the preparation
+   step.
+5. If you are using IJ for the first time, you'll need to configure the path to your installed Java SDK. You
+   have to use at least Java 9 here.
+   If the dialog doesn't show automatically, you can open it with menu `File > Project Structure` (CTRL+ALT+SHIFT+S).
+   On the left, choose "Platform Settings > SDK" and add your Java SDK. Then choose "Project Settings > Project" and
+   select the SDK for PMD.
+6. Finish the wizard and wait a bit, until all PMD modules appear on the left.
 
 ## Running Unit Tests
 
-*   Right click on "pmd-java" and select "Run 'All Tests'"
-*   You can run individual unit tests or a single unit test class by right clicking, or CTRL + SHIFT + F10. You can debug the current Run configuration using SHIFT + F9.
+* Right click on "pmd-java" and select "Run 'All Tests'"
+* You can run individual unit tests or a single unit test class by right-clicking, or CTRL + SHIFT + F10. 
+  You can debug the current Run configuration using SHIFT + F9.
 
 ## Setting up Checkstyle
 
 If you don't have the Checkstyle plugin:
 
-* Open `File > Settings` and navigate to "Plugins" on the left
+* Open `File > Settings` (CTRL+ALT+S) and navigate to "Plugins" on the left
 * Click on "Browse repositories" on the bottom
 * Search for "Checkstyle-IDEA" and click "Install"
 * When done, restart IJ
 
 Once you have the Checkstyle plugin:
 
-* Open `File > Settings` and navigate to "Other settings > Checkstyle" on the left
+* Open `File > Settings` (CTRL+ALT+S) and navigate to "Tools > Checkstyle" on the left
 * Make sure to select the latest Checkstyle version and click Apply
 * Add a configuration file with the Add button on the right
 * Choose a descriptive name, then tick "Use a Checkstyle file accessible via HTTP" and enter the following URL:
-```
-https://raw.githubusercontent.com/pmd/build-tools/master/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
-```
+    ```
+    https://raw.githubusercontent.com/pmd/build-tools/master/src/main/resources/net/sourceforge/pmd/pmd-checkstyle-config.xml
+    ```
+* Tick the "Active" checkbox for this added checkstyle configuration
 
 ## Formatter and inspection configuration
 
-Take some time to tweak your code style settings (formatter) so that it conforms with our Checkstyle config. To do that, go to `File > Settings` then navigate to "Editor > Code Style > Java".
+Import the code style settings (formatter) so that it conforms with our Checkstyle config.
+To do that, go to `File > Settings` (CTLR+ALT+S) then navigate to "Editor > Code Style > Java".
+Click on the cogwheel symbol, choose "Import Scheme > IntelliJ IDEA code style XML" and choose the file
+`intellij-idea/PMD-code-style-java.xml` from the build-tools repository.
 
-Similarly, configure your inspections so that they conform to the code style, for example flagging switch statements with no `default` case. This takes some time but can make your code much cleaner.
+Take some time to tweak the inspections so that they conform to the code style, for example flagging switch statements
+with no `default` case. This takes some time but can make your code much cleaner.
 To do that, go to `File > Settings` then navigate to "Inspections > Java".
-
 
 ## Running the designer
 
@@ -161,12 +186,21 @@ The designer lives now in a separate repository, that you'll need to clone first
 $ git clone https://github.com/pmd/pmd-designer.git
 ```
 
-* We recommend creating and saving a new run configuration (see [IJ doc](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html)), using the "Application" template. On IJ < 2017.3, there is also a "JavaFX Application" template.
+See [Contributing Guide](https://github.com/pmd/pmd-designer/blob/master/CONTRIBUTING.md) of the Designer for details.
+
+* We recommend creating and saving a new run configuration (see
+  [IJ doc](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html)),
+  using the "Application" template. On IJ < 2017.3, there is also a "JavaFX Application" template.
 * When editing the run configuration, add `-v` to the program arguments, to get debug output
 * Be sure to use the classpath of the `pmd-ui` module
 
 ## Known Issues
-*   Some compilation errors: If you didn't build PMD from command line outside of IDEA, then the sources, that are usually generated during the build, are not available. You can right click on the PMD project and select "Maven -> Generate Sources and Update Folders". It seems, that IDEA doesn't use the correct JDK when executing this command. Try again - it seems, it works on the second try only. After that, the folder are there, but IDEA doesn't use them. Select "Maven -> Reimport".
-* When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath when running. You need to run `mvn process-resources -pl pmd-ui`.
-* As a quickfix for the two problems above, `mvn compile` is quick to execute when your Ivy dependency cache is up-to-date.
-* If, when building the whole project, IJ fails on `pmd-scala`, remove the module from `File > Project Structure...` .
+* Some compilation errors: If you didn't build PMD from command line outside of IDEA, then the sources,
+  that are usually generated during the build, are not available. You can right-click on the PMD project and
+  select "Maven > Generate Sources and Update Folders". It seems, that IDEA doesn't use the correct JDK when
+  executing this command. Try again - it seems, it works on the second try only. After that, the folder are there,
+  but IDEA doesn't use them. Select "Maven > Reimport".
+* When editing FXML or CSS files for the designer, IJ sometimes fails to put the updated version in the classpath
+  when running. You need to run `mvn process-resources -pl pmd-ui`.
+* As a quickfix for the two problems above, `mvn compile` is quick to execute when your Maven dependency cache
+  is up-to-date.
