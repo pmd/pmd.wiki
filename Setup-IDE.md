@@ -208,7 +208,7 @@ Once you have the Checkstyle plugin:
 Import the code style settings (formatter) so that it conforms with our Checkstyle config.
 To do that, go to `File > Settings` (CTLR+ALT+S) then navigate to "Editor > Code Style > Java".
 Click on the cogwheel symbol, choose "Import Scheme > IntelliJ IDEA code style XML" and choose the file
-`intellij-idea/PMD-code-style-java.xml` from the build-tools repository.
+`intellij-idea/PMD-code-style.xml` from the build-tools repository.
 
 Take some time to tweak the inspections so that they conform to the code style, for example flagging switch statements
 with no `default` case. This takes some time but can make your code much cleaner.
