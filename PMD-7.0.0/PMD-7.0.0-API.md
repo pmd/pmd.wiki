@@ -146,7 +146,7 @@ PMD outputs, probably Violations, ...)
 **Users:**
 
 
-*   Issues
+*   Issues / PRs
     *   [x] [[core] Error recovery mode #2885](https://github.com/pmd/pmd/issues/2885)
     *   [x] [[core] Add error recovery mode #2901](https://github.com/pmd/pmd/pull/2901)
     *   [ ] [[core] Consolidate PMD CLI into a single command #2234](https://github.com/pmd/pmd/issues/2234)
@@ -161,6 +161,7 @@ PMD outputs, probably Violations, ...)
         Note: Some are deprecated, see [[core] Deprecate system properties of PMDCommandLineInterface #3299](https://github.com/pmd/pmd/issues/3299)
         and [[core] Deprecate system properties of CPDCommandLineInterface #3835](https://github.com/pmd/pmd/issues/3835)
     *   [ ] [How to add multiple path in PMD #2571](https://github.com/pmd/pmd/discussions/2571)
+    *   [ ] [[core] Use PicoCli and unify PMD usage under a single main #4059](https://github.com/pmd/pmd/pull/4059)
 
 
 ## Programmatic API to call PMD and CPD
@@ -1210,7 +1211,11 @@ RuleContext {
 
 **Purpose:** Unifying CPD/PMD handling, support modifying files (for autofix)
 
-**Changed by:** [[core] Text documents #3893](https://github.com/pmd/pmd/pull/3893)
+**Changed by:**
+* [[core] Text documents #3893](https://github.com/pmd/pmd/pull/3893)
+* [[core] Text documents escapes #4044](https://github.com/pmd/pmd/pull/4044)
+
+**Description:**
 
 * Chars: a string slice type. Supports efficient string-like operations without copying the char array
   of the file.
