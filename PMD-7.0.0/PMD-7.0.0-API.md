@@ -17,6 +17,7 @@ Main Issue: [[core] Define clearly private and public API #995](https://github.c
     * [Rule API](#rule-api)
     * [Reporting API](#reporting-api)
     * [Language Implementing API](#language-implementing-api)
+    * [Language registry](#language-registry)
     * [XPath](#xpath)
     * [Debugging Support](#debugging-support)
     * [Miscellaneous](#miscellaneous)
@@ -545,6 +546,13 @@ enum JavaVersion {
     *   [ ] [[java] Generate visitor delegation logic #1786](https://github.com/pmd/pmd/issues/1786)
     *   [ ] [[core] Language properties](https://github.com/pmd/pmd/issues/2518)
 
+## Language registry
+
+*   Issues / PRs
+    *   [ ] [[core] Language lifecycle #3782](https://github.com/pmd/pmd/issues/3782)
+    *   [x] [[core] Make LanguageRegistry non static #3918](https://github.com/pmd/pmd/issues/3918)
+    *   [x] [[core] Make LanguageRegistry not static #4049](https://github.com/pmd/pmd/pull/4049)
+
 ## XPath
 
 *   XML schema of AST
@@ -938,7 +946,6 @@ TODO...
     * the ast itself
     * suppressions
     * see [#3085](https://github.com/pmd/pmd/pull/3085)
-
 
 ## CPD API
 
