@@ -1,4 +1,5 @@
 * [[PMD 7.0.0|PMD-7.0.0]]
+    * [[Status|PMD-7.0.0-Status]]
     * [[New Logo|PMD-7.0.0-New-Logo]]
     * [[API|PMD-7.0.0-API]]
     * [[Full Antlr Support|PMD-7.0.0-Full-Antlr-Support]]
