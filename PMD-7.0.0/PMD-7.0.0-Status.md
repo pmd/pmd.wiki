@@ -480,6 +480,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * [x] #3218 [ [java] Generalize UnnecessaryCast to flag all unnecessary casts #3218 ](https://github.com/pmd/pmd/issues/3218)
 * [x] #3221 [ [java] PrematureDeclaration false positive for unused variables #3221 ](https://github.com/pmd/pmd/issues/3221)
 * [x] #3351 [ [java] ConstructorCallsOverridableMethod ignores abstract methods #3351 ](https://github.com/pmd/pmd/issues/3351)
+* [x] #3400 [ [java] AvoidUsingOctalValues FN with underscores #3400 ](https://github.com/pmd/pmd/issues/3400)
 * [x] #3754 [ [java] SingularField false positive with read in while condition #3754 ](https://github.com/pmd/pmd/issues/3754)
 
 ### Probably done or not necessary anymore
@@ -492,7 +493,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * XPath
   * [ ] #1787 [ [core] Match abstract types in XPath queries #1787 ](https://github.com/pmd/pmd/issues/1787)
 * Miscellaneous
-  * [ ] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896)
+  * [x] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896)
   * [ ] #2611 [ Should we restrict the usage of generics in our codebase? #2611 ](https://github.com/pmd/pmd/issues/2611)
 * Java
   * [x] #2973 [ [java] New rules: UnnecessaryBoxing and PrimitiveWrapperInstantiation #2973 ](https://github.com/pmd/pmd/issues/2973)
@@ -516,7 +517,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
 * Java
   * [x] #1019 [ [java] Breaking Java Grammar changes for PMD 7.0.0 #1019 ](https://github.com/pmd/pmd/issues/1019)
-  * [ ] #2894 [ [java] Improve MissingBreakInSwitch #2894 ](https://github.com/pmd/pmd/issues/2894)
+  * [x] #2894 [ [java] Improve MissingBreakInSwitch #2894 ](https://github.com/pmd/pmd/issues/2894)
   * [ ] #3123 [ [java] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
   * [x] #3124 [ [java] UnnecessaryLocalBeforeReturn - remove property statementOrderMatters #3124 ](https://github.com/pmd/pmd/issues/3124)
 * Kotlin
