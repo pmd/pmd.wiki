@@ -483,6 +483,9 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * [x] #3754 [ [java] SingularField false positive with read in while condition #3754 ](https://github.com/pmd/pmd/issues/3754)
 
 ### Probably done or not necessary anymore
+* Core
+  * [x] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
+  * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
 * Documentation
   * [ ] #2514 [ [doc][java] Language specific documentation for java #2514 ](https://github.com/pmd/pmd/issues/2514)
   * [ ] #2516 [ [doc] Using the benchmarking feature of PMD #2516 ](https://github.com/pmd/pmd/issues/2516)
@@ -492,7 +495,9 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896)
   * [ ] #2611 [ Should we restrict the usage of generics in our codebase? #2611 ](https://github.com/pmd/pmd/issues/2611)
 * Java
-  * [ ] #2973 [ [java] New rules: UnnecessaryBoxing and PrimitiveWrapperInstantiation #2973 ](https://github.com/pmd/pmd/issues/2973)
+  * [x] #2973 [ [java] New rules: UnnecessaryBoxing and PrimitiveWrapperInstantiation #2973 ](https://github.com/pmd/pmd/issues/2973)
+  * [x] #3750 [ [java] Make symbol table support instanceof pattern bindings #3750 ](https://github.com/pmd/pmd/issues/3750)
+  * [ ] #3752 [ [java] Expose annotations in symbol API #3752 ](https://github.com/pmd/pmd/issues/3752)
 
 ### Open PRs
 * [ ] #4050 [ [core] Implement violation decorators #4050 ](https://github.com/pmd/pmd/pull/4050)
@@ -503,15 +508,17 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 
 ### Unclear
 * API / Core
+  * [ ] #194  [ [core] Render config errors #194 ](https://github.com/pmd/pmd/issues/194)
   * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
   * [ ] #995  [ [core] Define clearly private and public API #995 ](https://github.com/pmd/pmd/issues/995)
+  * [ ] #1371 [ [RFC] [POC] - report missing classes #1371 ](https://github.com/pmd/pmd/pull/1371)
   * [ ] #1569 [ [cpd][core] Add displaying total number of tokens per file #1569 ](https://github.com/pmd/pmd/issues/1569)
   * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
-  * [ ] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
 * Java
   * [x] #1019 [ [java] Breaking Java Grammar changes for PMD 7.0.0 #1019 ](https://github.com/pmd/pmd/issues/1019)
   * [ ] #2894 [ [java] Improve MissingBreakInSwitch #2894 ](https://github.com/pmd/pmd/issues/2894)
   * [ ] #3123 [ [java] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
+  * [x] #3124 [ [java] UnnecessaryLocalBeforeReturn - remove property statementOrderMatters #3124 ](https://github.com/pmd/pmd/issues/3124)
 * Kotlin
   * [ ] #419  [ [kotlin] Add support for Kotlin #419 ](https://github.com/pmd/pmd/issues/419)
 
@@ -522,7 +529,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] sf #1537 [#1537 [core] Implement strict ruleset parsing](https://sourceforge.net/p/pmd/bugs/1537/)
   * [ ] sf #1466 [#1466 [core] Support sharing properties across mutliple rules](https://sourceforge.net/p/pmd/bugs/1466/)
   * [ ] #120  [ [core] Fixes 1536: language file filter not applied when a command line spec contains … #120 ](https://github.com/pmd/pmd/pull/120)
-  * [ ] #194  [ [core] Render config errors #194 ](https://github.com/pmd/pmd/issues/194)
   * [ ] #237  [ [core] RFC: Analyzing embedded snippets from other languages #237 ](https://github.com/pmd/pmd/issues/237)
   * [ ] #292  [ [core] Support configurable tabsize for AST node position in reports #292 ](https://github.com/pmd/pmd/issues/292)
   * [ ] #461  [ [xml] Please externalize the mapping of file extensions to languages as preference file #461 ](https://github.com/pmd/pmd/issues/461)
@@ -532,7 +538,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #1027 [ [core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027 ](https://github.com/pmd/pmd/issues/1027)
   * [ ] #1204 [ [core] Allow numeric properties to be within an unbounded range #1204 ](https://github.com/pmd/pmd/issues/1204)
   * [ ] #1335 [ [core] questions for getting all ruleset #1335 ](https://github.com/pmd/pmd/issues/1335)
-  * [ ] #1371 [ [RFC] [POC] - report missing classes #1371 ](https://github.com/pmd/pmd/pull/1371)
   * [ ] #1473 [ [test] Rule tests don't handle Rule configuration errors #1473 ](https://github.com/pmd/pmd/issues/1473)
   * [ ] #1540 [ [pom] Maven POM Rules don't check files named "pom.xml" #1540 ](https://github.com/pmd/pmd/issues/1540)
   * [ ] #1763 [ [core]CPD: supporting regular expression for "--exclude" option #1763 ](https://github.com/pmd/pmd/issues/1763)
@@ -540,6 +545,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #1995 [ [core] PMD should display number of rules violated or errors found #1995 ](https://github.com/pmd/pmd/issues/1995)
   * [ ] #2004 [ [core] Refrain from using File / filename internally in favor of DataSource #2004 ](https://github.com/pmd/pmd/issues/2004)
   * [ ] #2087 [ [core] Allow to specify command line options via properties file #2087 ](https://github.com/pmd/pmd/issues/2087)
+  * [ ] #2227 [ [core] Format of message attribute should be checked early #2227 ](https://github.com/pmd/pmd/issues/2227)
   * [ ] #2499 [ [core] Support for ANTLR based grammars with Swift as an example language #2499 ](https://github.com/pmd/pmd/issues/2499)
   * [ ] #2500 [ [core] Clarify API for Antlr based languages #2500 ](https://github.com/pmd/pmd/issues/2500)
   * [ ] #2163 [ [java] Classloader not being closed after PMD run #2163 ](https://github.com/pmd/pmd/issues/2163)
@@ -556,13 +562,13 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #3868 [ [core] Simplify and improve rule configuration validation #3868 ](https://github.com/pmd/pmd/issues/3868)
   * [ ] #3869 [ [core] Turn PropertySource into PropertyBundle #3869 ](https://github.com/pmd/pmd/issues/3869)
   * [ ] #3901 [ [core] Remove config errors #3901 ](https://github.com/pmd/pmd/issues/3901)
-  * [ ] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
   * [ ] #3903 [ [core] Consolidate reporting package #3903 ](https://github.com/pmd/pmd/issues/3903)
   * [ ] #3904 [ [core] Make renderers have access to the context of violations #3904 ](https://github.com/pmd/pmd/issues/3904)
   * [ ] #3905 [ [core] Stabilize tree export API #3905 ](https://github.com/pmd/pmd/issues/3905)
   * [ ] #3913 [ [cli] Disable progress bar when running in non-interactive mode #3913 ](https://github.com/pmd/pmd/issues/3913)
-  * [ ] #3916 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
+  * [ ] #3917 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
   * [ ] #3919 [ [core] [cpd] Merge CPD and PMD language #3919 ](https://github.com/pmd/pmd/issues/3919)
+  * [ ] #3920 [ [core] Support global rules that report at the end of analysis #3920 ](https://github.com/pmd/pmd/issues/3920)
   * [ ] #3923 [ [core] Error reporting implementation #3923 ](https://github.com/pmd/pmd/issues/3923)
   * [ ] #4065 [ [core] Rename TokenMgrError to LexException #4065 ](https://github.com/pmd/pmd/issues/4065)
   * [ ] #4069 [ [core] --short-names option is broken in PMD 7 #4069 ](https://github.com/pmd/pmd/issues/4069)
@@ -591,7 +597,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #2217 [ [core] Generate XSD for attributes and elements exposed through XPath #2217 ](https://github.com/pmd/pmd/issues/2217)
 * Miscellaneous
   * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
-  * [ ] #3792 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
+  * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
 * Languages
   * Apex
     * [ ] #2667 [ [apex] Integrate nawforce/ApexLink to build robust Unused rule #2667 ](https://github.com/pmd/pmd/issues/2667)
@@ -621,14 +627,19 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #3192 [ [java] Improve UseArraysAsList #3192 ](https://github.com/pmd/pmd/issues/3192)
     * [ ] #3212 [ [java] Enhance UseStandardCharsets to flag some constructors of IO-related classes #3212 ](https://github.com/pmd/pmd/issues/3212)
     * [ ] #3216 [ [java] New rule: UnnecessaryVarargsArrayCreation #3216 ](https://github.com/pmd/pmd/issues/3216)
+    * [ ] #3217 [ [java] Deprecate rule UseVarargs #3217 ](https://github.com/pmd/pmd/issues/3217) - on master
     * [ ] #3219 [ [java] Make UnnecessaryCast check casts in invocation contexts #3219 ](https://github.com/pmd/pmd/issues/3219)
+    * [ ] #3228 [ [java] Replace FieldDeclarationsShouldBeAtStartOfClass with GroupInitializationLogic #3228 ](https://github.com/pmd/pmd/issues/3228)
+    * [ ] #3295 [ [java] Deprecate AvoidDeeplyNestedIfStmts #3295 ](https://github.com/pmd/pmd/issues/3295) - on master
     * [ ] #3353 [ [java] UseDiamondOperator misses a few reports where diamond could be used #3353 ](https://github.com/pmd/pmd/issues/3353)
     * [ ] #3362 [ [java] MissingBreakInSwitch should consider switch expressions #3362 ](https://github.com/pmd/pmd/issues/3362)
+    * [ ] #3459 [ [java] Rename rule SimplifyConditional #3459 ](https://github.com/pmd/pmd/issues/3459)
     * [ ] #3646 [ [java] Type resolution error with deeply nested lambda #3646 ](https://github.com/pmd/pmd/issues/3646)
+    * [ ] #3741 [ [java] Deprecate UseObjectForClearerAPI #3741 ](https://github.com/pmd/pmd/issues/3741) - on master
     * [ ] #3748 [ [java] Make UnnecessaryImport handle unresolved static imports more gracefully #3748 ](https://github.com/pmd/pmd/issues/3748)
-    * [ ] #3750 [ [java] Make symbol table support instanceof pattern bindings #3750 ](https://github.com/pmd/pmd/issues/3750)
     * [ ] #3751 [ [java] Rename some node types #3751 ](https://github.com/pmd/pmd/issues/3751)
-    * [ ] #3752 [ [java] Expose annotations in symbol API #3752 ](https://github.com/pmd/pmd/issues/3752)
+    * [ ] #3776 [ [java] New rule: AssertStatementWithSideEffect #3776 ](https://github.com/pmd/pmd/issues/3776)
+    * [ ] #3914 [ [java] Make "unresolved symbol" semantic warnings trace or debug logs #3914 ](https://github.com/pmd/pmd/issues/3914)
   * PHP
     * [ ] #2592 [ [php] Deprecate language module? #2592 ](https://github.com/pmd/pmd/issues/2592)
   * PLSQL
@@ -640,10 +651,14 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 
 ### Issues in projects outside pmd/pmd
 
-* pmd/designer
+* [pmd/designer](https://github.com/pmd/designer)
+  * Branch: `compat-7.0` 
   * #43 [Update PMD 7 Logo in the Designer #43](https://github.com/pmd/pmd-designer/issues/43)
-* pmd/pmd-eclipse-plugin
+* [pmd/pmd-eclipse-plugin](https://github.com/pmd/pmd-eclipse-plugin)
+  * Branch: no branch yet 
   * #122 [Update PMD 7 Logo in eclipse pmd plugin #122](https://github.com/pmd/pmd-eclipse-plugin/issues/122)
+* [apache/maven-pmd-plugin](https://github.com/apache/maven-pmd-plugin)
+  * Branch: `pmd7`
 
 ## Notes
 
