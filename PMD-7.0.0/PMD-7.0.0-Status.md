@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-09
+Last Update: 2023-01-10
 
 ## Issue Status
 
@@ -666,6 +666,14 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * doc: architecture decision - checker-qual, when to use `@Nullable`, when to use `Optional`.
   See [Optional vs. Nullable](https://github.com/pmd/pmd/pull/1759) for details.
 * doc: Use [Java Clean Changes](https://github.com/pmd/pmd/wiki/Java_clean_changes)
+* doc: Issue triage documentation (howto)
+  * labels: is:unreproducible, needs-user-input
+  * "I just want a way to identify issues I've looked at and can do nothing about, to avoid rereading them when they're missing a category or something"
+  * Using labels consequently would allow to generate changelogs
+    * E.g. https://github.com/pmd/pmd-github-action/releases/tag/v1.2.1
+    * By https://github.com/github_changelog_generator/github_changelog_generator
+    * There is also https://github.com/release-drafter/release-drafter
+
 
 ## Roadmap
 
