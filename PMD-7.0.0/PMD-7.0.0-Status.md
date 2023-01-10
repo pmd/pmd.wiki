@@ -631,6 +631,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #3217 [ [java] Deprecate rule UseVarargs #3217 ](https://github.com/pmd/pmd/issues/3217) - on master
     * [ ] #3219 [ [java] Make UnnecessaryCast check casts in invocation contexts #3219 ](https://github.com/pmd/pmd/issues/3219)
     * [ ] #3228 [ [java] Replace FieldDeclarationsShouldBeAtStartOfClass with GroupInitializationLogic #3228 ](https://github.com/pmd/pmd/issues/3228)
+    * [ ] #3273 [ [java] Rename rule UseDiamondOperator to UnnecessaryTypeArguments #3273 ](https://github.com/pmd/pmd/issues/3273)
     * [ ] #3295 [ [java] Deprecate AvoidDeeplyNestedIfStmts #3295 ](https://github.com/pmd/pmd/issues/3295) - on master
     * [ ] #3353 [ [java] UseDiamondOperator misses a few reports where diamond could be used #3353 ](https://github.com/pmd/pmd/issues/3353)
     * [ ] #3362 [ [java] MissingBreakInSwitch should consider switch expressions #3362 ](https://github.com/pmd/pmd/issues/3362)
@@ -641,6 +642,11 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #3751 [ [java] Rename some node types #3751 ](https://github.com/pmd/pmd/issues/3751)
     * [ ] #3776 [ [java] New rule: AssertStatementWithSideEffect #3776 ](https://github.com/pmd/pmd/issues/3776)
     * [ ] #3914 [ [java] Make "unresolved symbol" semantic warnings trace or debug logs #3914 ](https://github.com/pmd/pmd/issues/3914)
+    * [ ] #4286 [ [java] Rename rule SwitchStmtsShouldHaveDefault to NonExhaustiveSwitchStatement #4286 ](https://github.com/pmd/pmd/issues/4286)
+    * [ ] #4287 [ [java] Rename rule MethodArgumentCouldBeFinal to FormalParameterCouldBeFinal #4287 ](https://github.com/pmd/pmd/issues/4287)
+    * [ ] #4288 [ [java] Document that CallSuperFirst/CallSuperLast are Android specific #4288 ](https://github.com/pmd/pmd/issues/4288)
+    * [ ] #4289 [ [java] Improve ForLoopCanBeForeach to use StablePathMatcher #4289 ](https://github.com/pmd/pmd/issues/4289)
+    * [ ] #4290 [ [java] Improve UseStringBufferForStringAppends to report on variable declaration #4290 ](https://github.com/pmd/pmd/issues/4290)
   * PHP
     * [ ] #2592 [ [php] Deprecate language module? #2592 ](https://github.com/pmd/pmd/issues/2592)
   * PLSQL
