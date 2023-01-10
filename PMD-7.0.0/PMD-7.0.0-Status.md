@@ -592,6 +592,14 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #2515 [ [doc] Update the Writing Documentation page itself #2515 ](https://github.com/pmd/pmd/issues/2515)
   * [ ] #2517 [ [doc] Provide a high-level overview of PMD's building blocks #2517 ](https://github.com/pmd/pmd/issues/2517)
   * [ ] #3175 [ [doc] Document language module features #3175 ](https://github.com/pmd/pmd/issues/3175)
+  * [ ] #4292 [ [doc] Update Project Documentation #4292 ](https://github.com/pmd/pmd/issues/4292)
+  * [ ] #4293 [ [doc] Short project history #4293 ](https://github.com/pmd/pmd/issues/4293)
+  * [ ] #4294 [ [doc] Migration Guide for upgrading PMD 6 --> 7 #4294 ](https://github.com/pmd/pmd/issues/4294)
+  * [ ] #4295 [ [doc] Generate a complete rule catalog in a machine-readable format #4295 ](https://github.com/pmd/pmd/issues/4295)
+  * [ ] #4296 [ [doc] Create a simple online Ruleset Editor #4296 ](https://github.com/pmd/pmd/issues/4296)
+  * [ ] #4297 [ [doc] Produce example configs for rule properties #4297 ](https://github.com/pmd/pmd/issues/4297)
+  * [ ] #4298 [ [doc] Improve rule index #4298 ](https://github.com/pmd/pmd/issues/4298)
+  * [ ] #4299 [ [doc] Provide use-case based default rulesets #4299 ](https://github.com/pmd/pmd/issues/4299)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
@@ -679,6 +687,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * E.g. https://github.com/pmd/pmd-github-action/releases/tag/v1.2.1
     * By https://github.com/github_changelog_generator/github_changelog_generator
     * There is also https://github.com/release-drafter/release-drafter
+* doc: API evolution (`@InternalApi`, `@Deprecated`, ...)
 
 
 ## Roadmap
