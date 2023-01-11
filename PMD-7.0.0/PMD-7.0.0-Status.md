@@ -8,7 +8,7 @@ Last Update: 2023-01-10
 These should go away and be merged into only one PMD 7 tracking issue (possibly into #3898).
 
 * #1139 [ [doc] Documentations improvements tracker #1139 ](https://github.com/pmd/pmd/issues/1139)
-* #1432 [ [core] Discussion & implementation plan for property framework changes #1432 ](https://github.com/pmd/pmd/issues/1432)
+* #1432 [ [core] Implementation plan for property framework changes #1432 ](https://github.com/pmd/pmd/issues/1432)
 * #1931 [ [all] Integrate new PMD logo #1931 ](https://github.com/pmd/pmd/issues/1931)
 * #2523 [ [core] XPath Improvements for PMD 7 #2523 ](https://github.com/pmd/pmd/issues/2523)
 * #2524 [ PMD 7 Miscellaneous Tasks #2524 ](https://github.com/pmd/pmd/issues/2524)
@@ -574,6 +574,11 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4065 [ [core] Rename TokenMgrError to LexException #4065 ](https://github.com/pmd/pmd/issues/4065)
   * [ ] #4069 [ [core] --short-names option is broken in PMD 7 #4069 ](https://github.com/pmd/pmd/issues/4069)
   * [ ] #4120 [ [core] Explicitly name all language versions #4120 ](https://github.com/pmd/pmd/issues/4120)
+  * [ ] #4301 [ [core] Remove deprecated property concrete classes #4301 ](https://github.com/pmd/pmd/issues/4301)
+  * [ ] #4302 [ [core] Migrate Property Framework API to Java 8 #4302 ](https://github.com/pmd/pmd/issues/4302)
+  * [ ] #4304 [ [core] Implement blank properties #4304 ](https://github.com/pmd/pmd/issues/4304)
+  * [ ] #4305 [ [core] New property syntax in XML #4305 ](https://github.com/pmd/pmd/issues/4305)
+  * [ ] #4306 [ [core] Add additional property value validations #4306 ](https://github.com/pmd/pmd/issues/4306)
 * Documentation
   * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
   * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
@@ -600,6 +605,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4297 [ [doc] Produce example configs for rule properties #4297 ](https://github.com/pmd/pmd/issues/4297)
   * [ ] #4298 [ [doc] Improve rule index #4298 ](https://github.com/pmd/pmd/issues/4298)
   * [ ] #4299 [ [doc] Provide use-case based default rulesets #4299 ](https://github.com/pmd/pmd/issues/4299)
+  * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
