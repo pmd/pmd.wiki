@@ -582,6 +582,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4313 [ [core] Remove support for <lang>-<ruleset> hyphen notation for ruleset references #4313](https://github.com/pmd/pmd/issues/4313)
   * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI otion --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
   * [ ] #4315 [ [core] Implement new ruleset schema #4315 ](https://github.com/pmd/pmd/issues/4315)
+  * [ ] #4318 [ [core] Remove Node::getImage usages #4318 ](https://github.com/pmd/pmd/issues/4318)
 * Documentation
   * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
   * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
@@ -610,6 +611,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4299 [ [doc] Provide use-case based default rulesets #4299 ](https://github.com/pmd/pmd/issues/4299)
   * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
   * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
+  * [ ] #4319 [ [doc] Document TypeRes API and Symbols API #4319 ](https://github.com/pmd/pmd/issues/4319)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
@@ -670,6 +672,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #4288 [ [java] Document that CallSuperFirst/CallSuperLast are Android specific #4288 ](https://github.com/pmd/pmd/issues/4288)
     * [ ] #4289 [ [java] Improve ForLoopCanBeForeach to use StablePathMatcher #4289 ](https://github.com/pmd/pmd/issues/4289)
     * [ ] #4290 [ [java] Improve UseStringBufferForStringAppends to report on variable declaration #4290 ](https://github.com/pmd/pmd/issues/4290)
+    * [ ] #4316 [ [java] Expose permitted subclasses in symbol API #4316 ](https://github.com/pmd/pmd/issues/4316)
+    * [ ] #4317 [ [java] Some AST nodes should not be TypeNodes #4317 ](https://github.com/pmd/pmd/issues/4317)
   * PHP
     * [ ] #2592 [ [php] Deprecate language module? #2592 ](https://github.com/pmd/pmd/issues/2592)
   * PLSQL
