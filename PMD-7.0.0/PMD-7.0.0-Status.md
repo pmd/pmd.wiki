@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-10
+Last Update: 2023-01-11
 
 ## Issue Status
 
@@ -491,7 +491,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #2514 [ [doc][java] Language specific documentation for java #2514 ](https://github.com/pmd/pmd/issues/2514)
   * [ ] #2516 [ [doc] Using the benchmarking feature of PMD #2516 ](https://github.com/pmd/pmd/issues/2516)
 * XPath
-  * [ ] #1787 [ [core] Match abstract types in XPath queries #1787 ](https://github.com/pmd/pmd/issues/1787)
 * Miscellaneous
   * [x] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896)
   * [ ] #2611 [ Should we restrict the usage of generics in our codebase? #2611 ](https://github.com/pmd/pmd/issues/2611)
@@ -606,13 +605,17 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4298 [ [doc] Improve rule index #4298 ](https://github.com/pmd/pmd/issues/4298)
   * [ ] #4299 [ [doc] Provide use-case based default rulesets #4299 ](https://github.com/pmd/pmd/issues/4299)
   * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
+  * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
+  * [ ] #1787 [ [core] Match abstract types in XPath queries #1787 ](https://github.com/pmd/pmd/issues/1787)
   * [ ] #2217 [ [core] Generate XSD for attributes and elements exposed through XPath #2217 ](https://github.com/pmd/pmd/issues/2217)
+  * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
 * Miscellaneous
   * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
   * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
+  * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
 * Languages
   * Apex
     * [ ] #2667 [ [apex] Integrate nawforce/ApexLink to build robust Unused rule #2667 ](https://github.com/pmd/pmd/issues/2667)
@@ -671,12 +674,13 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #4105 [ [scala] Scala is currently exported as both a CPD and PMD language, but has no PMD rules #4105 ](https://github.com/pmd/pmd/issues/4105)
 
 ### Issues in projects outside pmd/pmd
-
+* [pmd/pmd.github.io](https://github.com/pmd/pmd.github.io)
+  * Branch: `pmd7`
 * [pmd/designer](https://github.com/pmd/designer)
   * Branch: `compat-7.0` 
   * #43 [Update PMD 7 Logo in the Designer #43](https://github.com/pmd/pmd-designer/issues/43)
 * [pmd/pmd-eclipse-plugin](https://github.com/pmd/pmd-eclipse-plugin)
-  * Branch: no branch yet 
+  * Branch: no branch yet :question:
   * #122 [Update PMD 7 Logo in eclipse pmd plugin #122](https://github.com/pmd/pmd-eclipse-plugin/issues/122)
 * [apache/maven-pmd-plugin](https://github.com/apache/maven-pmd-plugin)
   * Branch: `pmd7`
