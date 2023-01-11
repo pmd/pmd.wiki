@@ -578,6 +578,10 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4304 [ [core] Implement blank properties #4304 ](https://github.com/pmd/pmd/issues/4304)
   * [ ] #4305 [ [core] New property syntax in XML #4305 ](https://github.com/pmd/pmd/issues/4305)
   * [ ] #4306 [ [core] Add additional property value validations #4306 ](https://github.com/pmd/pmd/issues/4306)
+  * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
+  * [ ] #4313 [ [core] Remove support for <lang>-<ruleset> hyphen notation for ruleset references #4313](https://github.com/pmd/pmd/issues/4313)
+  * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI otion --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
+  * [ ] #4315 [ [core] Implement new ruleset schema #4315 ](https://github.com/pmd/pmd/issues/4315)
 * Documentation
   * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
   * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
@@ -606,7 +610,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4299 [ [doc] Provide use-case based default rulesets #4299 ](https://github.com/pmd/pmd/issues/4299)
   * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
   * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
-  * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
