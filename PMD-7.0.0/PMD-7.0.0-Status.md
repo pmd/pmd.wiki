@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-11
+Last Update: 2023-01-12
 
 ## Issue Status
 
@@ -583,6 +583,9 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI otion --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
   * [ ] #4315 [ [core] Implement new ruleset schema #4315 ](https://github.com/pmd/pmd/issues/4315)
   * [ ] #4318 [ [core] Remove Node::getImage usages #4318 ](https://github.com/pmd/pmd/issues/4318)
+  * [ ] #4321 [ [core] Rule API refactoring #4321 ](https://github.com/pmd/pmd/issues/4321)
+  * [ ] #4322 [ [core] Language-agnostic comment handling #4322 ](https://github.com/pmd/pmd/issues/4322)
+  * [ ] #4323 [ [core] Refactor CPD integration #4323 ](https://github.com/pmd/pmd/issues/4323)
 * Documentation
   * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
   * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
@@ -612,6 +615,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
   * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
   * [ ] #4319 [ [doc] Document TypeRes API and Symbols API #4319 ](https://github.com/pmd/pmd/issues/4319)
+  * [ ] #4324 [ [doc] Update roadmap document #4324 ](https://github.com/pmd/pmd/issues/4324)
 * XPath
   * [ ] #1170 [ [core] Make boolean XPath attributes accessible with their prefix #1170 ](https://github.com/pmd/pmd/issues/1170)
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
@@ -625,6 +629,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #4310 [ Minor license switch: From "BSD-style" to standard BSD-3-Clause #4310 ](https://github.com/pmd/pmd/issues/4310)
 * Languages
   * Apex
+    * [ ] #2128 [ [apex] Merge NCSS count rules for Apex #2128 ](https://github.com/pmd/pmd/issues/2128)
     * [ ] #2667 [ [apex] Integrate nawforce/ApexLink to build robust Unused rule #2667 ](https://github.com/pmd/pmd/issues/2667)
     * [ ] #2717 [ [apex] Fix False Negatives with Salesforce-specific Dataflow/Multifile #2717 ](https://github.com/pmd/pmd/issues/2717)
     * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
@@ -674,11 +679,13 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #4290 [ [java] Improve UseStringBufferForStringAppends to report on variable declaration #4290 ](https://github.com/pmd/pmd/issues/4290)
     * [ ] #4316 [ [java] Expose permitted subclasses in symbol API #4316 ](https://github.com/pmd/pmd/issues/4316)
     * [ ] #4317 [ [java] Some AST nodes should not be TypeNodes #4317 ](https://github.com/pmd/pmd/issues/4317)
+    * [ ] #4325 [ [java] Add Javadoc parsing #4325 ](https://github.com/pmd/pmd/issues/4325)
   * PHP
     * [ ] #2592 [ [php] Deprecate language module? #2592 ](https://github.com/pmd/pmd/issues/2592)
   * PLSQL
     * [ ] #1500 [ [plsql] Rework grammar for better maintainability #1500 ](https://github.com/pmd/pmd/issues/1500)
     * [ ] #4216 [ [plsql] Document DBURI data source possibility #4216 ](https://github.com/pmd/pmd/issues/4216)
+    * [ ] #4326 [ [plsql] Merge NCSS count rules for PL/SQL #4326 ](https://github.com/pmd/pmd/issues/4326)
   * Kotlin
   * Scala
     * [ ] #4105 [ [scala] Scala is currently exported as both a CPD and PMD language, but has no PMD rules #4105 ](https://github.com/pmd/pmd/issues/4105)
@@ -692,6 +699,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * [pmd/pmd-eclipse-plugin](https://github.com/pmd/pmd-eclipse-plugin)
   * Branch: no branch yet :question:
   * #122 [Update PMD 7 Logo in eclipse pmd plugin #122](https://github.com/pmd/pmd-eclipse-plugin/issues/122)
+* [pmd/pmd-examples](https://github.com/pmd/pmd-examples)
+  * Branch: no branch yet :question:
 * [apache/maven-pmd-plugin](https://github.com/apache/maven-pmd-plugin)
   * Branch: `pmd7`
 

@@ -1,3 +1,26 @@
+:warning: This document is very outdated and it needs to be reviewed - [ [doc] Update roadmap document #4324 ](https://github.com/pmd/pmd/issues/4324)
+
+***
+
+Comments/Ideas taken from [#3898](https://github.com/pmd/pmd/issues/3898) on 2023-01-12:
+
+These are enhancements that we could perform later than PMD 7.0.0 and are not necessary for the release.
+They might be "nice to haves" should we have time to look into them
+(for some of them @oowekyala has PoCs in his branches).
+
+- [ ] Support groovy rules
+- [ ] Virtual file system (VFS) to back TextFile, would be useful in particular for CPD and renderers
+    - We need to get rid of Path, eg `Paths.get(textFile.getDisplayName())` will be wrong in many cases, and many renderers do that
+    - I added 2 methods to TextFile to represent different concerns (getDisplayName for rendering, getPathId for identity and caching)
+    - These are still interpreted as Paths in some places which is inappropriate. They are strings so expose no "containment" information, which is required by some renderers.
+    - A VFS with some abstract "Paths" could fix this situation, and also enable #3131 easily
+- [ ] Caching improvements (temp dir <-> zip file rotation for caching, give renderers a sandbox to render pieces of the report concurrently)
+- [ ] AST-based copy paste detection (I implemented that but expect it to work better when we're further ahead with the CPD refactoring)
+- [ ] SSA (single static assignment) representation for Java DFA
+- [ ] Concurrent renderers ("rendering server" thread)
+
+***
+
 This is taken from [future.md](https://github.com/pmd/pmd/blob/d484469fdf43f72fa4b629e8605a4cc0fb0fdf20/src/site/markdown/overview/future.md), enriched with the [mailing list discussions](https://sourceforge.net/p/pmd/mailman/message/35474532/) and moved to the wiki here, so that it hopefully becomes a living document...
 
 ***
