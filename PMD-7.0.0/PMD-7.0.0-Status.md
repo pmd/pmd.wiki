@@ -591,6 +591,7 @@ done = done according to 7_0_0_release_notes.md
   * [ ] #4321 [ [core] Rule API refactoring #4321 ](https://github.com/pmd/pmd/issues/4321)
   * [ ] #4322 [ [core] Language-agnostic comment handling #4322 ](https://github.com/pmd/pmd/issues/4322)
   * [ ] #4323 [ [core] Refactor CPD integration #4323 ](https://github.com/pmd/pmd/issues/4323)
+  * [ ] #4327 [ [core] Reduce priority levels #4327 ](https://github.com/pmd/pmd/issues/4327)
 * Documentation
   * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
   * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
@@ -632,6 +633,7 @@ done = done according to 7_0_0_release_notes.md
   * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
   * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
   * [ ] #4310 [ Minor license switch: From "BSD-style" to standard BSD-3-Clause #4310 ](https://github.com/pmd/pmd/issues/4310)
+  * [ ] #4328 [ [ci] Improve Github Actions workflow #4328 ](https://github.com/pmd/pmd/issues/4328)
 * Languages
   * Apex
     * [ ] #2128 [ [apex] Merge NCSS count rules for Apex #2128 ](https://github.com/pmd/pmd/issues/2128)
