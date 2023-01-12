@@ -210,7 +210,6 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #2917 [ [java] New Java XPath functions #2917 ](https://github.com/pmd/pmd/pull/2917)
     * [x] #3113 [ [java] Usage resolution for java variables #3113 ](https://github.com/pmd/pmd/pull/3113)
     * [x] #3120 [ [java] Java 16 support (pmd7) #3120 ](https://github.com/pmd/pmd/pull/3120)
-    * [x] #3238 [ [java] Improve ExprContext, fix FNs of UnnecessaryCast #3238 ](https://github.com/pmd/pmd/pull/3238)
     * [x] #3270 [ [java] Improve resilience to broken classpath #3270 ](https://github.com/pmd/pmd/pull/3270)
     * [x] #3414 [ [java] Support JDK 17 (LTS) (PMD 7) #3414 ](https://github.com/pmd/pmd/pull/3414)
     * [x] #3448 [ [java] Remove deprecated rules in pmd 7 #3448 ](https://github.com/pmd/pmd/pull/3448)
@@ -228,7 +227,6 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #3757 [ [java] Improve ASTMethodDeclaration::isOverridden #3757 ](https://github.com/pmd/pmd/pull/3757)
     * [x] #3763 [ [java] Ambiguous reference error in valid code #3763 ](https://github.com/pmd/pmd/issues/3763)
     * [x] #3764 [ [java] Fix #3763 - ambiguity error #3764 ](https://github.com/pmd/pmd/pull/3764)
-    * [x] #3786 [ [java] SimplifyBooleanReturns should consider operator precedence #3786 ](https://github.com/pmd/pmd/issues/3786)
     * [x] #3795 [ [java] Fix #3786 - make SimplifyBooleanReturns consider parentheses. #3795 ](https://github.com/pmd/pmd/pull/3795)
     * [x] #3827 [ [java] Fix handling of classes with dollars in their names #3827 ](https://github.com/pmd/pmd/pull/3827)
     * [x] #3838 [ [java] Merge "Support JDK 18 #3837" into pmd/7.0.x #3838 ](https://github.com/pmd/pmd/pull/3838)
@@ -272,7 +270,6 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
       * [x] #3189 [ [java] Update rule LinguisticNaming #3189 ](https://github.com/pmd/pmd/pull/3189)
       * [x] #3191 [ [java] Update rule BrokenNullCheck #3191 ](https://github.com/pmd/pmd/pull/3191)
       * [x] #3194 [ [java] Update rule UnnecessaryModifier #3194 ](https://github.com/pmd/pmd/pull/3194)
-      * [x] #3195 [ [java] Improve rule UnnecessaryReturn to detect more cases #3195 ](https://github.com/pmd/pmd/pull/3195)
       * [x] #3199 [ [java] Update rule PrematureDeclaration #3199 ](https://github.com/pmd/pmd/pull/3199)
       * [x] #3204 [ [java] Update rule UnnecessaryCast, make it flag any unnecessary cast #3204 ](https://github.com/pmd/pmd/pull/3204)
       * [x] #3227 [ [java] Update rule OnlyOneReturn #3227 ](https://github.com/pmd/pmd/pull/3227)
@@ -459,41 +456,50 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * [x] #2579 [ [java] MissingBreakInSwitch detects the lack of break in the last case #2579 ](https://github.com/pmd/pmd/issues/2579)
 * [x] #2587 [ [java] AvoidArrayLoops could also check for list copy through iterated List.add() #2587 ](https://github.com/pmd/pmd/issues/2587)
 * [x] #2650 [ [java] UseTryWithResources false positive when AutoCloseable helper used #2650 ](https://github.com/pmd/pmd/issues/2650)
-* [x] #2748 [ [java] UnnecessaryCast false positive with unchecked cast #2748 ](https://github.com/pmd/pmd/issues/2748)
 * [x] #2712 [ [java] AssertJ SimplifyStartsWith false-positive #2712 ](https://github.com/pmd/pmd/issues/2712)
 * [x] #2739 [ [java] UselessParentheses false positive for string concatenation #2739 ](https://github.com/pmd/pmd/issues/2739)
+* [x] #2748 [ [java] UnnecessaryCast false positive with unchecked cast #2748 ](https://github.com/pmd/pmd/issues/2748)
 * [x] #2796 [ [java] UnusedAssignment false positive with call chains #2796 ](https://github.com/pmd/pmd/issues/2796)
 * [x] #2797 [ [java] MissingOverride long-standing issues #2797 ](https://github.com/pmd/pmd/issues/2797)
-* [x] #2822 [ [java] LooseCoupling rule: Extend to cover user defined implementations and interfaces #2822 ](https://github.com/pmd/pmd/issues/2822)
 * [x] #2806 [ [java] SwitchStmtsShouldHaveDefault false-positive with Java 14 switch non-fallthrough branches #2806 ](https://github.com/pmd/pmd/issues/2806)
+* [x] #2822 [ [java] LooseCoupling rule: Extend to cover user defined implementations and interfaces #2822 ](https://github.com/pmd/pmd/issues/2822)
 * [x] #2843 [ [java] Fix UnusedAssignment FP with field accesses #2843 ](https://github.com/pmd/pmd/pull/2843)
 * [x] #2880 [ [java] CompareObjectsWithEquals - false negative with type res #2880 ](https://github.com/pmd/pmd/issues/2880)
 * [x] #2882 [ [java] UseTryWithResources - false negative for explicit close #2882 ](https://github.com/pmd/pmd/issues/2882)
 * [x] #2883 [ [java] JUnitAssertionsShouldIncludeMessage false positive with method call #2883 ](https://github.com/pmd/pmd/issues/2883)
 * [x] #2890 [ [java] UnusedPrivateMethod false positive with generics #2890 ](https://github.com/pmd/pmd/issues/2890)
 * [x] #2893 [ [java] Remove special cases from rule EmptyCatchBlock #2893 ](https://github.com/pmd/pmd/issues/2893)
+* [x] #2894 [ [java] Improve MissingBreakInSwitch #2894 ](https://github.com/pmd/pmd/issues/2894)
 * [x] #2946 [ [java] SwitchStmtsShouldHaveDefault false positive on enum inside enums #2946 ](https://github.com/pmd/pmd/issues/2946)
 * [x] #3071 [ [java] BrokenNullCheck FP with PMD 6.30.0 #3071 ](https://github.com/pmd/pmd/issues/3071)
 * [x] #3087 [ [java] UnnecessaryBooleanAssertion overlaps with SimplifiableTestAssertion #3087 ](https://github.com/pmd/pmd/issues/3087)
 * [x] #3100 [ [java] UseCorrectExceptionLogging FP in 6.31.0 #3100 ](https://github.com/pmd/pmd/issues/3100)
 * [x] #3173 [ [java] UseProperClassLoader false positive #3173 ](https://github.com/pmd/pmd/issues/3173)
+* [x] #3195 [ [java] Improve rule UnnecessaryReturn to detect more cases #3195 ](https://github.com/pmd/pmd/pull/3195)
 * [x] #3218 [ [java] Generalize UnnecessaryCast to flag all unnecessary casts #3218 ](https://github.com/pmd/pmd/issues/3218)
 * [x] #3221 [ [java] PrematureDeclaration false positive for unused variables #3221 ](https://github.com/pmd/pmd/issues/3221)
+* [x] #3238 [ [java] Improve ExprContext, fix FNs of UnnecessaryCast #3238 ](https://github.com/pmd/pmd/pull/3238)
 * [x] #3351 [ [java] ConstructorCallsOverridableMethod ignores abstract methods #3351 ](https://github.com/pmd/pmd/issues/3351)
 * [x] #3400 [ [java] AvoidUsingOctalValues FN with underscores #3400 ](https://github.com/pmd/pmd/issues/3400)
 * [x] #3754 [ [java] SingularField false positive with read in while condition #3754 ](https://github.com/pmd/pmd/issues/3754)
+* [x] #3786 [ [java] SimplifyBooleanReturns should consider operator precedence #3786 ](https://github.com/pmd/pmd/issues/3786)
 
 ### Probably done or not necessary anymore
+
+done = done according to 7_0_0_release_notes.md
+
 * Core
-  * [x] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
+  * [x] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828) done
   * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
 * Documentation
   * [ ] #2514 [ [doc][java] Language specific documentation for java #2514 ](https://github.com/pmd/pmd/issues/2514)
   * [ ] #2516 [ [doc] Using the benchmarking feature of PMD #2516 ](https://github.com/pmd/pmd/issues/2516)
 * XPath
 * Miscellaneous
-  * [x] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896)
+  * [x] #896  [ [all] Use slf4j #896 ](https://github.com/pmd/pmd/issues/896) done
   * [ ] #2611 [ Should we restrict the usage of generics in our codebase? #2611 ](https://github.com/pmd/pmd/issues/2611)
+* Apex
+  * [ ] #2667 [ [apex] Integrate nawforce/ApexLink to build robust Unused rule #2667 ](https://github.com/pmd/pmd/issues/2667) done
 * Java
   * [x] #2973 [ [java] New rules: UnnecessaryBoxing and PrimitiveWrapperInstantiation #2973 ](https://github.com/pmd/pmd/issues/2973)
   * [x] #3750 [ [java] Make symbol table support instanceof pattern bindings #3750 ](https://github.com/pmd/pmd/issues/3750)
@@ -516,11 +522,10 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
 * Java
   * [x] #1019 [ [java] Breaking Java Grammar changes for PMD 7.0.0 #1019 ](https://github.com/pmd/pmd/issues/1019)
-  * [x] #2894 [ [java] Improve MissingBreakInSwitch #2894 ](https://github.com/pmd/pmd/issues/2894)
   * [ ] #3123 [ [java] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
   * [x] #3124 [ [java] UnnecessaryLocalBeforeReturn - remove property statementOrderMatters #3124 ](https://github.com/pmd/pmd/issues/3124)
 * Kotlin
-  * [ ] #419  [ [kotlin] Add support for Kotlin #419 ](https://github.com/pmd/pmd/issues/419)
+  * [ ] #419  [ [kotlin] Add support for Kotlin #419 ](https://github.com/pmd/pmd/issues/419) done
 
 
 ### Open
@@ -630,7 +635,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * Languages
   * Apex
     * [ ] #2128 [ [apex] Merge NCSS count rules for Apex #2128 ](https://github.com/pmd/pmd/issues/2128)
-    * [ ] #2667 [ [apex] Integrate nawforce/ApexLink to build robust Unused rule #2667 ](https://github.com/pmd/pmd/issues/2667)
     * [ ] #2717 [ [apex] Fix False Negatives with Salesforce-specific Dataflow/Multifile #2717 ](https://github.com/pmd/pmd/issues/2717)
     * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
     * [ ] #4311 [ [apex] AST cleanups #4311 ](https://github.com/pmd/pmd/issues/4311)
