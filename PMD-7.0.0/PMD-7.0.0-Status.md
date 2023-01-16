@@ -55,8 +55,10 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #2696 [ [core] Remove DFA #2696 ](https://github.com/pmd/pmd/pull/2696)
   * `in:cli`
     * [x] #2234 [ [core] Consolidate PMD CLI into a single command #2234 ](https://github.com/pmd/pmd/issues/2234)
+    * [x] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
     * [x] #3866 [ [core] Add CLI Progress Bar #3866 ](https://github.com/pmd/pmd/pull/3866)
     * [x] #4059 [ [core] Use PicoCli and unify PMD usage under a single main #4059 ](https://github.com/pmd/pmd/pull/4059)
+    * [x] #4233 [ [cli] Move CLI progressbar rendering to pmd-cli #4233 ](https://github.com/pmd/pmd/pull/4233)
   * `in:metrics`
     * [x] #2292 [ [core] Simplify metrics framework (for PMD 7) #2292 ](https://github.com/pmd/pmd/pull/2292)
     * [x] #3162 [ [core] Update metrics framework and some rules #3162 ](https://github.com/pmd/pmd/pull/3162)
@@ -528,15 +530,12 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 
 * Core
   * `in:cli`
-    * [ ] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
-      * :heavy_check_mark: Can be closed once [PR #4233](https://github.com/pmd/pmd/pull/4233) is merged
   * Renderer and Reporting and Violation API
     * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
       * :heavy_check_mark: Can be closed once [PR #4050](https://github.com/pmd/pmd/pull/4050) is merged
 
 ### Open PRs
 * `in:cli`
-  * [ ] #4233 [ [cli] Move CLI progressbar rendering to pmd-cli #4233 ](https://github.com/pmd/pmd/pull/4233)
   * [ ] #4235 [ [core,cli] Move some tests into pmd-cli #4235 ](https://github.com/pmd/pmd/pull/4235)
 * `in:testing`
   * [ ] #4155 [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
