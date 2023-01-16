@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-13
+Last Update: 2023-01-16
 
 ## Issue Status
 
@@ -72,8 +72,11 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #1698 [ [core,swift] Antlr Base Parser adapter and Swift Implementation #1698 ](https://github.com/pmd/pmd/pull/1698)
     * [x] #1774 [ [core] Antlr visitor rules #1774 ](https://github.com/pmd/pmd/pull/1774)
     * [x] #2463 [ [core,swift] Refactor antlr implementation #2463 ](https://github.com/pmd/pmd/pull/2463)
-  * Violation Suppressing
+  * Renderer and Reporting and Violation API
     * [x] #2055 [ [core] Violation suppressors #2055 ](https://github.com/pmd/pmd/pull/2055)
+    * [x] #3203 [ [core] Replace RuleViolationFactory implementations with ViolationDecorator #3203 ](https://github.com/pmd/pmd/issues/3203)
+    * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
+    * [x] #4050 [ [core] Implement violation decorators #4050 ](https://github.com/pmd/pmd/pull/4050)
     * [x] #4057 [ [core] Fix lazy init for allSuppressors in DefaultRuleViolationFactory #4057 ](https://github.com/pmd/pmd/pull/4057)
   * Error Handling and Reporting
     * [x] #2808 [ [core] Consider some Errors recoverable #2808 ](https://github.com/pmd/pmd/pull/2808)
@@ -527,8 +530,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * `in:cli`
     * [ ] #3828 [ [core] Progress reporting #3828 ](https://github.com/pmd/pmd/issues/3828)
       * :heavy_check_mark: Can be closed once [PR #4233](https://github.com/pmd/pmd/pull/4233) is merged
-  * Violation Suppressing
-    * [ ] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
+  * Renderer and Reporting and Violation API
+    * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
       * :heavy_check_mark: Can be closed once [PR #4050](https://github.com/pmd/pmd/pull/4050) is merged
 
 ### Open PRs
@@ -538,7 +541,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * `in:testing`
   * [ ] #4155 [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
 * unlabelled
-  * [ ] #4050 [ [core] Implement violation decorators #4050 ](https://github.com/pmd/pmd/pull/4050)
   * [ ] #4060 [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
 
 ### Unclear
@@ -610,10 +612,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
   * ANTLR Support
     * [ ] #2500 [ [core] Clarify API for Antlr based languages #2500 ](https://github.com/pmd/pmd/issues/2500)
-  * Violation Suppressing
-    * [ ] #648  [ [core] Warn on unneeded suppression #648 ](https://github.com/pmd/pmd/issues/648)
   * Rule API
-    * [ ] #3203 [ [core] Replace RuleviolationFactory implementations with ViolationDecorator #3203 ](https://github.com/pmd/pmd/issues/3203)
     * [ ] #3917 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
     * [ ] #3920 [ [core] Support global rules that report at the end of analysis #3920 ](https://github.com/pmd/pmd/issues/3920)
     * [ ] #4321 [ [core] Rule API refactoring #4321 ](https://github.com/pmd/pmd/issues/4321)
@@ -623,7 +622,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #3816 [ [core] Error reporting vs logging #3816 ](https://github.com/pmd/pmd/issues/3816)
     * [ ] #3901 [ [core] Remove config errors #3901 ](https://github.com/pmd/pmd/issues/3901)
     * [ ] #3923 [ [core] Error reporting implementation #3923 ](https://github.com/pmd/pmd/issues/3923)
-  * Renderer and Reporting API
+  * Renderer and Reporting and Violation API
+    * [ ] #648  [ [core] Warn on unneeded suppression #648 ](https://github.com/pmd/pmd/issues/648)
     * [ ] #3753 [ [core] Enhancements to Renderer API #3753 ](https://github.com/pmd/pmd/issues/3753)
     * [ ] #3903 [ [core] Consolidate reporting package #3903 ](https://github.com/pmd/pmd/issues/3903)
     * [ ] #3904 [ [core] Make renderers have access to the context of violations #3904 ](https://github.com/pmd/pmd/issues/3904)
