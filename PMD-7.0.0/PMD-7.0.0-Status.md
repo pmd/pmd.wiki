@@ -176,6 +176,7 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
       * [x] #910  [ [java] AST inconsistency between primitive and reference type arrays #910 ](https://github.com/pmd/pmd/issues/910)
       * [x] #997  [ [java] Java8 parsing corner case with annotated array types #997 ](https://github.com/pmd/pmd/issues/997)
       * [x] #998  [ [java] AST inconsistencies around FormalParameter #998 ](https://github.com/pmd/pmd/issues/998)
+      * [x] #1019 [ [java] Breaking Java Grammar changes for PMD 7.0.0 #1019 ](https://github.com/pmd/pmd/issues/1019)
       * [x] #1128 [ [java] Improve ASTLocalVariableDeclaration #1128 ](https://github.com/pmd/pmd/issues/1128)
       * [x] #1150 [ [java] ClassOrInterfaceType AST improvements #1150 ](https://github.com/pmd/pmd/issues/1150)
       * [x] #1367 [ [java] Parsing error on annotated inner class #1367 ](https://github.com/pmd/pmd/issues/1367)
@@ -422,6 +423,7 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
   * JSP
     * [x] #2294 [ [vf, jsp] Adapt JSP & VF modules to new javacc wrapper #2294 ](https://github.com/pmd/pmd/pull/2294)
   * Kotlin
+    * [x] #419  [ [kotlin] Add support for Kotlin #419 ](https://github.com/pmd/pmd/issues/419) done
     * [x] #3808 [ [kotlin] Kotlin support #3808 ](https://github.com/pmd/pmd/pull/3808)
   * Matlab
     * [x] #2359 [ [matlab] Use new javacc wrapper script in Matlab module #2359 ](https://github.com/pmd/pmd/pull/2359)
@@ -552,14 +554,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #1371 [ [RFC] [POC] - report missing classes #1371 ](https://github.com/pmd/pmd/pull/1371)
     * [ ] #2499 [ [core] Support for ANTLR based grammars with Swift as an example language #2499 ](https://github.com/pmd/pmd/issues/2499)
     * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
-* Java
-  * `in:ast`
-    * [x] #1019 [ [java] Breaking Java Grammar changes for PMD 7.0.0 #1019 ](https://github.com/pmd/pmd/issues/1019)
-  * unlabelled
-    * [ ] #3123 [ [java] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
-    * [x] #3124 [ [java] UnnecessaryLocalBeforeReturn - remove property statementOrderMatters #3124 ](https://github.com/pmd/pmd/issues/3124)
-* Kotlin
-  * [ ] #419  [ [kotlin] Add support for Kotlin #419 ](https://github.com/pmd/pmd/issues/419) done
 
 
 ### Open
@@ -647,6 +641,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #2508 [ [doc] Create a Getting started series to replace the getting-started panel #2508 ](https://github.com/pmd/pmd/issues/2508)
     * [ ] #2509 [ [doc] Create/rework FAQ page #2509 ](https://github.com/pmd/pmd/issues/2509)
     * [ ] #2516 [ [doc] Using the benchmarking feature of PMD #2516 ](https://github.com/pmd/pmd/issues/2516)
+    * [ ] #3123 [ [doc] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
     * [ ] #4216 [ [plsql] Document DBURI data source possibility #4216 ](https://github.com/pmd/pmd/issues/4216)
     * [ ] #4292 [ [doc] Update Project Documentation #4292 ](https://github.com/pmd/pmd/issues/4292)
     * [ ] #4293 [ [doc] Short project history #4293 ](https://github.com/pmd/pmd/issues/4293)
@@ -685,6 +680,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
   * [ ] #1787 [ [core] Match abstract types in XPath queries #1787 ](https://github.com/pmd/pmd/issues/1787)
   * [ ] #2217 [ [core] Generate XSD for attributes and elements exposed through XPath #2217 ](https://github.com/pmd/pmd/issues/2217)
   * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
+  * [ ] #4338 [ [xpath] Custom XPath attributes for ANTLR based languages #4338 ](https://github.com/pmd/pmd/issues/4338)
 * Miscellaneous
   * [ ] #4310 [ Minor license switch: From "BSD-style" to standard BSD-3-Clause #4310 ](https://github.com/pmd/pmd/issues/4310)
   * [ ] #4328 [ [ci] Improve Github Actions workflow #4328 ](https://github.com/pmd/pmd/issues/4328)
@@ -728,6 +724,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * Rule Improvements
       * [ ] #2197 [ [java] Make SystemPrintln configurable #2197 ](https://github.com/pmd/pmd/issues/2197)
       * [ ] #3122 [ [java] LocalVariableCouldBeFinal should consider blank local variables #3122 ](https://github.com/pmd/pmd/issues/3122)
+      * [ ] #3124 [ [java] UnnecessaryLocalBeforeReturn - remove property statementOrderMatters #3124 ](https://github.com/pmd/pmd/issues/3124)
       * [ ] #3192 [ [java] Improve UseArraysAsList #3192 ](https://github.com/pmd/pmd/issues/3192)
       * [ ] #3212 [ [java] Enhance UseStandardCharsets to flag some constructors of IO-related classes #3212 ](https://github.com/pmd/pmd/issues/3212)
       * [ ] #3219 [ [java] Make UnnecessaryCast check casts in invocation contexts #3219 ](https://github.com/pmd/pmd/issues/3219)
@@ -759,6 +756,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * unlabelled
       * [ ] #4326 [ [plsql] Merge NCSS count rules for PL/SQL #4326 ](https://github.com/pmd/pmd/issues/4326)
   * Kotlin
+    * [ ] #4337 [ [kotlin] Improve Kotlin AST #4337 ](https://github.com/pmd/pmd/issues/4337)
+    * [ ] #4339 [ [kotlin] Support symbol table and type resolution #4339 ](https://github.com/pmd/pmd/issues/4339)
   * Scala
     * [ ] #4105 [ [scala] Scala is currently exported as both a CPD and PMD language, but has no PMD rules #4105 ](https://github.com/pmd/pmd/issues/4105)
 
