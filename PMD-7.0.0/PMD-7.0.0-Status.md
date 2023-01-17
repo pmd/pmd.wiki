@@ -92,6 +92,7 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #2198 [ [core] Replace Ruleset file filters with predicates #2198 ](https://github.com/pmd/pmd/pull/2198)
     * [x] #2248 [ [core] Cleanup language version handlers #2248 ](https://github.com/pmd/pmd/pull/2248)
     * [x] #2490 [ [core] Simplify the rulechain #2490 ](https://github.com/pmd/pmd/pull/2490)
+    * [x] #2499 [ [core] Support for ANTLR based grammars with Swift as an example language #2499 ](https://github.com/pmd/pmd/issues/2499)
     * [x] #2706 [ [java] Rename visitor methods to reduce overloading #2706 ](https://github.com/pmd/pmd/pull/2706)
     * [x] #2742 [ [core] Remove deprecated things about rules #2742 ](https://github.com/pmd/pmd/pull/2742)
     * [x] #3085 [ [core] Improve Parser interface #3085 ](https://github.com/pmd/pmd/pull/3085)
@@ -551,8 +552,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
   * unlabelled
     * [ ] #995  [ [core] Define clearly private and public API #995 ](https://github.com/pmd/pmd/issues/995)
-    * [ ] #1371 [ [RFC] [POC] - report missing classes #1371 ](https://github.com/pmd/pmd/pull/1371)
-    * [ ] #2499 [ [core] Support for ANTLR based grammars with Swift as an example language #2499 ](https://github.com/pmd/pmd/issues/2499)
     * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
 
 
