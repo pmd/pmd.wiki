@@ -548,7 +548,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 ### Unclear
 * API / Core
   * `in:pmd-internals`
-    * [ ] #194  [ [core] Render config errors #194 ](https://github.com/pmd/pmd/issues/194)
     * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
   * unlabelled
     * [ ] #995  [ [core] Define clearly private and public API #995 ](https://github.com/pmd/pmd/issues/995)
