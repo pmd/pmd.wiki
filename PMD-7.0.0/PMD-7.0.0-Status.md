@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-17
+Last Update: 2023-01-18
 
 ## Issue Status
 
@@ -703,6 +703,8 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
       * [ ] #1548 [ [java] Instantiation rules cannot tell apart java.lang primitive wrappers and same named classes #1548 ](https://github.com/pmd/pmd/issues/1548)
       * [ ] #1780 [ [java] Error while processing class when super constructor is called from static inner class #1780 ](https://github.com/pmd/pmd/issues/1780)
       * [ ] #4316 [ [java] Expose permitted subclasses in symbol API #4316 ](https://github.com/pmd/pmd/issues/4316)
+      * [ ] #4334 [ [java] Symbol API Annotation support completeness #4334 ](https://github.com/pmd/pmd/issues/4334)
+      * [ ] #4335 [ [java] Symbol API language completeness #4335 ](https://github.com/pmd/pmd/issues/4335)
     * `in:type-resolution`
       * [ ] #913  [ [java] Incorrect type resolution with classes having the same name #913 ](https://github.com/pmd/pmd/issues/913)
       * [ ] #2743 [ [java] False positive violation of SwitchStmtsShouldHaveDefault when using local variable inference #2743 ](https://github.com/pmd/pmd/issues/2743)
