@@ -559,8 +559,42 @@ These are the issues, that should really be done before the PMD 7 release...
       * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
     * [ ] #3782 [ [core] Language lifecycle #3782 ](https://github.com/pmd/pmd/issues/3782)
       * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
-* cleanup stuff (remove deprecated API, promote experimental api)
+* cleanup stuff (remove deprecated API, promote experimental api, DeprecatedUntil700)
+  * `in:pmd-internals`
+    * [ ] #1027 [ [core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027 ](https://github.com/pmd/pmd/issues/1027)
+  * `in:ruleset-xml`
+    * [ ] #4313 [ [core] Remove support for <lang>-<ruleset> hyphen notation for ruleset references #4313](https://github.com/pmd/pmd/issues/4313)
+    * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI option --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
+  * `in:testing`
+    * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
+  * Property API
+    * [ ] #4301 [ [core] Remove deprecated property concrete classes #4301 ](https://github.com/pmd/pmd/issues/4301)
+    * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
+  * ANTLR Support
+    * [ ] #2500 [ [core] Clarify API for Antlr based languages #2500 ](https://github.com/pmd/pmd/issues/2500)
+      * maybe just make sure to document the limitations (see the open kotlin tasks)
+  * Rule API
+    * [ ] #3917 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
+  * Renderer and Reporting and Violation API
+    * [ ] #3903 [ [core] Consolidate reporting package #3903 ](https://github.com/pmd/pmd/issues/3903)
+  * `in:xpath`
+    * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
+  * unlabelled
+    * [ ] #3905 [ [core] Stabilize tree export API #3905 ](https://github.com/pmd/pmd/issues/3905)
+* language specific
+  * Apex
+    * `in:grammer`
+      * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
+        * almost done
+        * PMD7 wouldn't depend anymore on jorje (smaller footprint, etc.)
 * documentation stuff
+
+### Small stuff
+* API / Core
+  * `in:grammar`
+    * [ ] #4065 [ [core] Rename TokenMgrError to LexException #4065 ](https://github.com/pmd/pmd/issues/4065)
+      * it's small
+      * it can be considered as cleanup
 
 
 ### Open
@@ -583,36 +617,25 @@ These are the issues, that should really be done before the PMD 7 release...
     * [ ] #4323 [ [core] Refactor CPD integration #4323 ](https://github.com/pmd/pmd/issues/4323)
   * `in:grammar`
     * [ ] #292  [ [core] Support configurable tabsize for AST node position in reports #292 ](https://github.com/pmd/pmd/issues/292)
-    * [ ] #4065 [ [core] Rename TokenMgrError to LexException #4065 ](https://github.com/pmd/pmd/issues/4065)
   * `in:pmd-internals`
     * [ ] #461  [ [xml] Please externalize the mapping of file extensions to languages as preference file #461 ](https://github.com/pmd/pmd/issues/461)
-    * [ ] #1027 [ [core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027 ](https://github.com/pmd/pmd/issues/1027)
-    * [ ] #2004 [ [core] Refrain from using File / filename internally in favor of DataSource #2004 ](https://github.com/pmd/pmd/issues/2004)
   * `in:ruleset-xml`
     * [ ] #2227 [ [core] Format of message attribute should be checked early #2227 ](https://github.com/pmd/pmd/issues/2227)
     * [ ] #3868 [ [core] Simplify and improve rule configuration validation #3868 ](https://github.com/pmd/pmd/issues/3868)
-    * [ ] #4313 [ [core] Remove support for <lang>-<ruleset> hyphen notation for ruleset references #4313](https://github.com/pmd/pmd/issues/4313)
-    * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI otion --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
     * [ ] #4315 [ [core] Implement new ruleset schema #4315 ](https://github.com/pmd/pmd/issues/4315)
     * [ ] #4330 [ [core] Implement strict ruleset parsing #4330 ](https://github.com/pmd/pmd/issues/4330)
     * [ ] #4331 [ [core] Support sharing properties across mutliple rules #4331 ](https://github.com/pmd/pmd/issues/4331)
   * `in:testing`
     * [ ] #1473 [ [test] Rule tests don't handle Rule configuration errors #1473 ](https://github.com/pmd/pmd/issues/1473)
     * [ ] #3131 [ [core] Support multiple files in rule tests #3131 ](https://github.com/pmd/pmd/issues/3131)
-    * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
   * Property API
     * [ ] #1204 [ [core] Allow numeric properties to be within an unbounded range #1204 ](https://github.com/pmd/pmd/issues/1204)
     * [ ] #3869 [ [core] Turn PropertySource into PropertyBundle #3869 ](https://github.com/pmd/pmd/issues/3869)
-    * [ ] #4301 [ [core] Remove deprecated property concrete classes #4301 ](https://github.com/pmd/pmd/issues/4301)
     * [ ] #4302 [ [core] Migrate Property Framework API to Java 8 #4302 ](https://github.com/pmd/pmd/issues/4302)
     * [ ] #4304 [ [core] Implement blank properties #4304 ](https://github.com/pmd/pmd/issues/4304)
     * [ ] #4305 [ [core] New property syntax in XML #4305 ](https://github.com/pmd/pmd/issues/4305)
     * [ ] #4306 [ [core] Add additional property value validations #4306 ](https://github.com/pmd/pmd/issues/4306)
-    * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
-  * ANTLR Support
-    * [ ] #2500 [ [core] Clarify API for Antlr based languages #2500 ](https://github.com/pmd/pmd/issues/2500)
   * Rule API
-    * [ ] #3917 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
     * [ ] #3920 [ [core] Support global rules that report at the end of analysis #3920 ](https://github.com/pmd/pmd/issues/3920)
     * [ ] #4321 [ [core] Rule API refactoring #4321 ](https://github.com/pmd/pmd/issues/4321)
     * [ ] #4327 [ [core] Reduce priority levels and add confidence value #4327 ](https://github.com/pmd/pmd/issues/4327)
@@ -624,7 +647,6 @@ These are the issues, that should really be done before the PMD 7 release...
   * Renderer and Reporting and Violation API
     * [ ] #648  [ [core] Warn on unneeded suppression #648 ](https://github.com/pmd/pmd/issues/648)
     * [ ] #3753 [ [core] Enhancements to Renderer API #3753 ](https://github.com/pmd/pmd/issues/3753)
-    * [ ] #3903 [ [core] Consolidate reporting package #3903 ](https://github.com/pmd/pmd/issues/3903)
     * [ ] #3904 [ [core] Make renderers have access to the context of violations #3904 ](https://github.com/pmd/pmd/issues/3904)
   * General Language Plugin Support
     * [ ] #120  [ [core] Language file filter not applied when a command line spec contains … #120 ](https://github.com/pmd/pmd/pull/120)
@@ -636,7 +658,6 @@ These are the issues, that should really be done before the PMD 7 release...
     * [ ] #1540 [ [pom] Maven POM Rules don't check files named "pom.xml" #1540 ](https://github.com/pmd/pmd/issues/1540)
     * [ ] #2163 [ [core] Classloader not being closed after PMD run #2163 ](https://github.com/pmd/pmd/issues/2163)
     * [ ] #2873 [ [core] Utility classes in pmd 7 #2873 ](https://github.com/pmd/pmd/issues/2873)
-    * [ ] #3905 [ [core] Stabilize tree export API #3905 ](https://github.com/pmd/pmd/issues/3905)
 * `in:documentation`
   * User Documentation
     * [ ] #893  [ [doc] Improve documentation for Suppression #893 ](https://github.com/pmd/pmd/issues/893)
@@ -684,7 +705,6 @@ These are the issues, that should really be done before the PMD 7 release...
   * [ ] #1676 [ [core] Select XPath version in violationSuppressXPath #1676 ](https://github.com/pmd/pmd/issues/1676)
   * [ ] #1787 [ [core] Match abstract types in XPath queries #1787 ](https://github.com/pmd/pmd/issues/1787)
   * [ ] #2217 [ [core] Generate XSD for attributes and elements exposed through XPath #2217 ](https://github.com/pmd/pmd/issues/2217)
-  * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
   * [ ] #4338 [ [xpath] Custom XPath attributes for ANTLR based languages #4338 ](https://github.com/pmd/pmd/issues/4338)
 * Miscellaneous
   * [ ] #4310 [ Minor license switch: From "BSD-style" to standard BSD-3-Clause #4310 ](https://github.com/pmd/pmd/issues/4310)
@@ -693,8 +713,6 @@ These are the issues, that should really be done before the PMD 7 release...
   * Apex
     * `in:ast`
       * [ ] #4311 [ [apex] AST cleanups #4311 ](https://github.com/pmd/pmd/issues/4311)
-    * `in:grammer`
-      * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
     * Rule Changes
       * [ ] #2128 [ [apex] Merge NCSS count rules for Apex #2128 ](https://github.com/pmd/pmd/issues/2128)
       * [ ] #2717 [ [apex] Fix False Negatives with Salesforce-specific Dataflow/Multifile #2717 ](https://github.com/pmd/pmd/issues/2717)
