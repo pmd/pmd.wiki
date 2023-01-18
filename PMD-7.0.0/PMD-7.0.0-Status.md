@@ -97,6 +97,7 @@ These should go away and be merged into only one PMD 7 tracking issue (possibly 
     * [x] #2742 [ [core] Remove deprecated things about rules #2742 ](https://github.com/pmd/pmd/pull/2742)
     * [x] #3085 [ [core] Improve Parser interface #3085 ](https://github.com/pmd/pmd/pull/3085)
     * [x] #3692 [ [core] Analysis listeners #3692 ](https://github.com/pmd/pmd/pull/3692)
+    * [x] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
     * [x] #3810 [ [core] Remove processing stages #3810 ](https://github.com/pmd/pmd/pull/3810)
     * [x] #3819 [ [core] Merge PmdAnalysis into pmd/7.0.x #3819 ](https://github.com/pmd/pmd/pull/3819)
     * [x] #3893 [ [core] Text documents #3893 ](https://github.com/pmd/pmd/pull/3893)
@@ -532,26 +533,35 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 ### Almost done
 
 * Core
-  * `in:cli`
-  * Renderer and Reporting and Violation API
-    * [x] #3902 [ [core] Violation decorators #3902 ](https://github.com/pmd/pmd/issues/3902)
-      * :heavy_check_mark: Can be closed once [PR #4050](https://github.com/pmd/pmd/pull/4050) is merged
+  * `in:pmd-internals`
+    * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
+      - done once PR #.... is merged
 
 ### Open PRs
 * `in:cli`
   * [ ] #4235 [ [core,cli] Move some tests into pmd-cli #4235 ](https://github.com/pmd/pmd/pull/4235)
 * `in:testing`
   * [ ] #4155 [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
+* `in:pmd-internals`
 * unlabelled
   * [ ] #4060 [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
 
 ### Unclear
 * API / Core
-  * `in:pmd-internals`
-    * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
   * unlabelled
     * [ ] #995  [ [core] Define clearly private and public API #995 ](https://github.com/pmd/pmd/issues/995)
-    * [ ] #3784 [ [core] Text documents epic #3784 ](https://github.com/pmd/pmd/issues/3784)
+
+### Blocking issues for PMD 7
+These are the issues, that should really be done before the PMD 7 release...
+
+* stuff, that is almost done (because we have an open PR for it)
+  * `in:testing`
+    * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
+  * General Language Plugin Support
+    * [ ] #2518 [ [core] Language properties #2518 ](https://github.com/pmd/pmd/issues/2518)
+    * [ ] #3782 [ [core] Language lifecycle #3782 ](https://github.com/pmd/pmd/issues/3782)
+* cleanup stuff (remove deprecated API, promote experimental api)
+* documentation stuff
 
 
 ### Open
@@ -591,7 +601,6 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #1473 [ [test] Rule tests don't handle Rule configuration errors #1473 ](https://github.com/pmd/pmd/issues/1473)
     * [ ] #3131 [ [core] Support multiple files in rule tests #3131 ](https://github.com/pmd/pmd/issues/3131)
     * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
-    * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
   * Property API
     * [ ] #1204 [ [core] Allow numeric properties to be within an unbounded range #1204 ](https://github.com/pmd/pmd/issues/1204)
     * [ ] #3869 [ [core] Turn PropertySource into PropertyBundle #3869 ](https://github.com/pmd/pmd/issues/3869)
@@ -620,9 +629,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
     * [ ] #3904 [ [core] Make renderers have access to the context of violations #3904 ](https://github.com/pmd/pmd/issues/3904)
   * General Language Plugin Support
     * [ ] #120  [ [core] Language file filter not applied when a command line spec contains … #120 ](https://github.com/pmd/pmd/pull/120)
-    * [ ] #2518 [ [core] Language properties #2518 ](https://github.com/pmd/pmd/issues/2518)
     * [ ] #3779 [ [core] Stop falling back on Java when language is unknown #3779 ](https://github.com/pmd/pmd/issues/3779)
-    * [ ] #3782 [ [core] Language lifecycle #3782 ](https://github.com/pmd/pmd/issues/3782)
     * [ ] #4120 [ [core] Explicitly name all language versions #4120 ](https://github.com/pmd/pmd/issues/4120)
   * unlabelled
     * [ ] #237  [ [core] RFC: Analyzing embedded snippets from other languages #237 ](https://github.com/pmd/pmd/issues/237)
