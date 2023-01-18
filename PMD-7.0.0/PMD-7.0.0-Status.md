@@ -535,7 +535,7 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * Core
   * `in:pmd-internals`
     * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
-      - done once PR #.... is merged
+      - done once PR [ [core] Remove deprecated classes/methods (finish #881) #4342 ](https://github.com/pmd/pmd/pull/4342) is merged
 
 ### Open PRs
 * `in:cli`
@@ -543,13 +543,9 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 * `in:testing`
   * [ ] #4155 [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
 * `in:pmd-internals`
+  * [ ] #4342 [ [core] Remove deprecated classes/methods (finish #881) #4342 ](https://github.com/pmd/pmd/pull/4342)
 * unlabelled
   * [ ] #4060 [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
-
-### Unclear
-* API / Core
-  * unlabelled
-    * [ ] #995  [ [core] Define clearly private and public API #995 ](https://github.com/pmd/pmd/issues/995)
 
 ### Blocking issues for PMD 7
 These are the issues, that should really be done before the PMD 7 release...
@@ -557,9 +553,12 @@ These are the issues, that should really be done before the PMD 7 release...
 * stuff, that is almost done (because we have an open PR for it)
   * `in:testing`
     * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
+      * PR: [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
   * General Language Plugin Support
     * [ ] #2518 [ [core] Language properties #2518 ](https://github.com/pmd/pmd/issues/2518)
+      * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
     * [ ] #3782 [ [core] Language lifecycle #3782 ](https://github.com/pmd/pmd/issues/3782)
+      * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
 * cleanup stuff (remove deprecated API, promote experimental api)
 * documentation stuff
 
@@ -654,6 +653,7 @@ These are the issues, that should really be done before the PMD 7 release...
     * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
   * Developer Documentation
     * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
+    * [ ] #995  [ [doc] Document API evolution principles as ADR #995 ](https://github.com/pmd/pmd/issues/995)
     * [ ] #2433 [ [doc] Further (java)doc improvements #2433 ](https://github.com/pmd/pmd/issues/2433)
     * [ ] #2492 [ [doc] Promote wiki pages to standard doc pages #2492 ](https://github.com/pmd/pmd/issues/2492)
     * [ ] #2501 [ [doc] Verify ANTLR Documentation #2501 ](https://github.com/pmd/pmd/issues/2501)
