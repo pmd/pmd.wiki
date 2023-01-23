@@ -1,3 +1,7 @@
+:warning: This page is outdated. Please refer to [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
+
+---
+
 This page collects features considered for the next major release PMD 7.0.0.
 
 Milestone: https://github.com/pmd/pmd/milestone/19

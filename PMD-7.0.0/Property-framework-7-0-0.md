@@ -1,3 +1,7 @@
+:warning: This page is outdated. Please refer to [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
+
+---
+
 # Properties framework 7.0.0 changes
 
 7.0.0, with Java 8 and a new ruleset schema, give us an opportunity to largely improve the properties framework. See the [advantages](#all-in-all).

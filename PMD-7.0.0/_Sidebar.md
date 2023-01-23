@@ -1,3 +1,4 @@
+* [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) 
 * [[PMD 7.0.0|PMD-7.0.0]]
     * [[Status|PMD-7.0.0-Status]]
     * [[New Logo|PMD-7.0.0-New-Logo]]

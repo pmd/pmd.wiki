@@ -1,3 +1,7 @@
+:warning: This page is outdated. Please refer to [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
+
+---
+
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
 Last Update: 2023-01-23

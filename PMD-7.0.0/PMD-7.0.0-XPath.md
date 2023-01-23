@@ -1,3 +1,7 @@
+:warning: This page is outdated. Please refer to [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
+
+---
+
 Main Issue: [[core] XPath Improvements for PMD 7 #2523](https://github.com/pmd/pmd/issues/2523)
 
 # Status

@@ -1,3 +1,6 @@
+:warning: This page is outdated. Please refer to [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
+
+---
 
 > This is WIP detailed doc about individual AST changes.
 
