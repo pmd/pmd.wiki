@@ -7,18 +7,20 @@ Last Update: 2023-01-23
 ### Tracking issues
 These should go away and be merged into only one PMD 7 tracking issue (possibly into #3898).
 
-* #1139 [ [doc] Documentations improvements tracker #1139 ](https://github.com/pmd/pmd/issues/1139)
-* #1432 [ [core] Implementation plan for property framework changes #1432 ](https://github.com/pmd/pmd/issues/1432)
-* #1931 [ [all] Integrate new PMD logo #1931 ](https://github.com/pmd/pmd/issues/1931)
-* #2523 [ [core] XPath Improvements for PMD 7 #2523 ](https://github.com/pmd/pmd/issues/2523)
-* #2524 [ PMD 7 Miscellaneous Tasks #2524 ](https://github.com/pmd/pmd/issues/2524)
-* #2612 [ [core] Ruleset schema compatibility steps #2612 ](https://github.com/pmd/pmd/issues/2612)
-* #2701 [ [java] Java-grammar progress document #2701 ](https://github.com/pmd/pmd/issues/2701)
 * #3898 [ PMD 7 tracking issue #3898 ](https://github.com/pmd/pmd/issues/3898)
-* #3915 [ [java] Java rule changes for PMD 7 #3915 ](https://github.com/pmd/pmd/issues/3915)
-* #3916 [ [core] Package consolidations for PMD 7 #3916 ](https://github.com/pmd/pmd/issues/3916)
 
 ### Definitively Done
+* Old Tracking Issues
+  * #1139 [ [doc] Documentations improvements tracker #1139 ](https://github.com/pmd/pmd/issues/1139)
+  * #1432 [ [core] Implementation plan for property framework changes #1432 ](https://github.com/pmd/pmd/issues/1432)
+  * #1931 [ [all] Integrate new PMD logo #1931 ](https://github.com/pmd/pmd/issues/1931)
+  * #2523 [ [core] XPath Improvements for PMD 7 #2523 ](https://github.com/pmd/pmd/issues/2523)
+  * #2524 [ PMD 7 Miscellaneous Tasks #2524 ](https://github.com/pmd/pmd/issues/2524)
+  * #2612 [ [core] Ruleset schema compatibility steps #2612 ](https://github.com/pmd/pmd/issues/2612)
+  * #2701 [ [java] Java-grammar progress document #2701 ](https://github.com/pmd/pmd/issues/2701)
+  * #3915 [ [java] Java rule changes for PMD 7 #3915 ](https://github.com/pmd/pmd/issues/3915)
+  * #3916 [ [core] Package consolidations for PMD 7 #3916 ](https://github.com/pmd/pmd/issues/3916)
+
 * Core
   * `in:ast`
     * [x] #880  [ [core] Make visitors generic #880 ](https://github.com/pmd/pmd/issues/880)
@@ -532,91 +534,9 @@ These are fixed on the pmd/7.0.x branch, but not closed yet. They should be on t
 
 ### Almost done
 
-* Core
-  * `in:pmd-internals`
-    * [ ] #881  [ [all] Breaking API changes for 7.0.0 #881 ](https://github.com/pmd/pmd/issues/881)
-      - done once PR [ [core] Remove deprecated classes/methods (finish #881) #4342 ](https://github.com/pmd/pmd/pull/4342) is merged
+See [ PMD 7 Tracking Issue #3898 ](https://github.com/pmd/pmd/issues/3898) for the current status.
 
-### Open PRs
-* `in:cli`
-  * [ ] #4235 [ [core,cli] Move some tests into pmd-cli #4235 ](https://github.com/pmd/pmd/pull/4235)
-* `in:testing`
-  * [ ] #4155 [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
-* `in:pmd-internals`
-  * [ ] #4342 [ [core] Remove deprecated classes/methods (finish #881) #4342 ](https://github.com/pmd/pmd/pull/4342)
-* unlabelled
-  * [ ] #4060 [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
-
-### Blocking issues for PMD 7
-These are the issues, that should really be done before the PMD 7 release...
-
-* stuff, that is almost done (because we have an open PR for it)
-  * `in:testing`
-    * [ ] #3797 [ [all] Use JUnit5 #3797 ](https://github.com/pmd/pmd/issues/3797)
-      * PR: [ Migrate to JUnit5 - Part 3 #4155 ](https://github.com/pmd/pmd/pull/4155)
-  * General Language Plugin Support
-    * [ ] #2518 [ [core] Language properties #2518 ](https://github.com/pmd/pmd/issues/2518)
-      * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
-    * [ ] #3782 [ [core] Language lifecycle #3782 ](https://github.com/pmd/pmd/issues/3782)
-      * PR: [ [core] Language lifecycle #4060 ](https://github.com/pmd/pmd/pull/4060)
-* cleanup stuff (remove deprecated API, promote experimental api, DeprecatedUntil700)
-  * `in:pmd-internals`
-    * [ ] #1027 [ [core] Apply the new PropertyDescriptor<Pattern> type where applicable #1027 ](https://github.com/pmd/pmd/issues/1027)
-  * `in:ruleset-xml`
-    * [ ] #4313 [ [core] Remove support for <lang>-<ruleset> hyphen notation for ruleset references #4313](https://github.com/pmd/pmd/issues/4313)
-    * [ ] #4314 [ [core] Deprecate/Remove ruleset compatibility filter (RuleSetFactoryCompatibility) and CLI option --no-ruleset-compatibility #4314 ](https://github.com/pmd/pmd/issues/4314)
-  * `in:testing`
-    * [ ] #2435 [ [test] Remove duplicated Dummy language module #2435 ](https://github.com/pmd/pmd/issues/2435)
-  * Property API
-    * [ ] #4301 [ [core] Remove deprecated property concrete classes #4301 ](https://github.com/pmd/pmd/issues/4301)
-    * [ ] #4312 [ [core] Remove unnecessary property color and system property pmd.color in TextColorRenderer #4312 ](https://github.com/pmd/pmd/issues/4312)
-  * ANTLR Support
-    * [ ] #2500 [ [core] Clarify API for Antlr based languages #2500 ](https://github.com/pmd/pmd/issues/2500)
-      * maybe just make sure to document the limitations (see the open kotlin tasks)
-  * Rule API
-    * [ ] #3917 [ [core] Consolidate nspmd.lang.rule package #3917 ](https://github.com/pmd/pmd/issues/3917)
-  * Renderer and Reporting and Violation API
-    * [ ] #3903 [ [core] Consolidate reporting package #3903 ](https://github.com/pmd/pmd/issues/3903)
-  * `in:xpath`
-    * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
-  * unlabelled
-    * [ ] #3905 [ [core] Stabilize tree export API #3905 ](https://github.com/pmd/pmd/issues/3905)
-    * [ ] #4348 [ [core] Consolidate @InternalApi classes #4348 ](https://github.com/pmd/pmd/issues/4348)
-    * [ ] #4349 [ [core] Cleanup remaining experimental and deprecated API #4349 ](https://github.com/pmd/pmd/issues/4349)
-* language specific
-  * Apex
-    * `in:grammer`
-      * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
-        * almost done
-        * PMD7 wouldn't depend anymore on jorje (smaller footprint, etc.)
-  * Java
-    * `in:ast`
-      * [ ] #1307 [ [java] AccessNode API changes #1307 ](https://github.com/pmd/pmd/issues/1307)
-      * [ ] #3751 [ [java] Rename some node types #3751 ](https://github.com/pmd/pmd/issues/3751)
-      * [ ] #4317 [ [java] Some AST nodes should not be TypeNodes #4317 ](https://github.com/pmd/pmd/issues/4317)
-* `in:documentation`
-  * User Documentation
-    * [ ] #3123 [ [doc] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
-    * [ ] #4294 [ [doc] Migration Guide for upgrading PMD 6 --> 7 #4294 ](https://github.com/pmd/pmd/issues/4294)
-    * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
-  * Developer Documentation
-    * [ ] #995  [ [doc] Document API evolution principles as ADR #995 ](https://github.com/pmd/pmd/issues/995)
-    * [ ] #2501 [ [doc] Verify ANTLR Documentation #2501 ](https://github.com/pmd/pmd/issues/2501)
-    * [ ] #2511 [ [doc] Review guides for writing java/xpath rules for correctness with PMD 7 #2511 ](https://github.com/pmd/pmd/issues/2511)
-    * [ ] #3175 [ [doc] Document language module features #3175 ](https://github.com/pmd/pmd/issues/3175)
-    * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
-    * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
-    * [ ] #4319 [ [doc] Document TypeRes API and Symbols API #4319 ](https://github.com/pmd/pmd/issues/4319)
-
-### Small stuff
-* API / Core
-  * `in:grammar`
-    * [ ] #4065 [ [core] Rename TokenMgrError to LexException #4065 ](https://github.com/pmd/pmd/issues/4065)
-      * it's small
-      * it can be considered as cleanup
-
-
-### Open
+### Open -> 7.x
 * API / Core
   * `in:autofixes`
     * [ ] #693  [ [core] Autofixes feature development #693 ](https://github.com/pmd/pmd/issues/693)
@@ -828,14 +748,11 @@ Release candidates:
 * provide a way to already update and use PMD 7 downstream (e.g. to test integrations)
 
 ### Release Candidate 1
-**Topic**: Finish Java module
-
-Create this as a tracking issue on its own
+**Topic**: Finish open PRs and finish Java module
 
 ### Release Candidate 2
-**Topic**: Finish Rules and documentation
+**Topic**: Finish Documentation
 
 ### Release Candidate 3
-**Topic**: Finish API, delete deprecated stuff, release notes
+**Topic**: Cleanup, Release Notes, Prepare dependant projects
 
-### Release Candiate 4?
