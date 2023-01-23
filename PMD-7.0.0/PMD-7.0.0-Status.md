@@ -1,6 +1,6 @@
 This document aims to provide an up-to-date status overview of where we are with PMD 7.
 
-Last Update: 2023-01-18
+Last Update: 2023-01-23
 
 ## Issue Status
 
@@ -581,13 +581,32 @@ These are the issues, that should really be done before the PMD 7 release...
     * [ ] #4309 [ [core] Cleanups in XPath area #4309 ](https://github.com/pmd/pmd/issues/4309)
   * unlabelled
     * [ ] #3905 [ [core] Stabilize tree export API #3905 ](https://github.com/pmd/pmd/issues/3905)
+    * [ ] #4348 [ [core] Consolidate @InternalApi classes #4348 ](https://github.com/pmd/pmd/issues/4348)
+    * [ ] #4349 [ [core] Cleanup remaining experimental and deprecated API #4349 ](https://github.com/pmd/pmd/issues/4349)
 * language specific
   * Apex
     * `in:grammer`
       * [ ] #3766 [ [apex] Replace Jorje with fully open source front-end #3766 ](https://github.com/pmd/pmd/issues/3766)
         * almost done
         * PMD7 wouldn't depend anymore on jorje (smaller footprint, etc.)
-* documentation stuff
+  * Java
+    * `in:ast`
+      * [ ] #1307 [ [java] AccessNode API changes #1307 ](https://github.com/pmd/pmd/issues/1307)
+      * [ ] #3751 [ [java] Rename some node types #3751 ](https://github.com/pmd/pmd/issues/3751)
+      * [ ] #4317 [ [java] Some AST nodes should not be TypeNodes #4317 ](https://github.com/pmd/pmd/issues/4317)
+* `in:documentation`
+  * User Documentation
+    * [ ] #3123 [ [doc] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
+    * [ ] #4294 [ [doc] Migration Guide for upgrading PMD 6 --> 7 #4294 ](https://github.com/pmd/pmd/issues/4294)
+    * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
+  * Developer Documentation
+    * [ ] #995  [ [doc] Document API evolution principles as ADR #995 ](https://github.com/pmd/pmd/issues/995)
+    * [ ] #2501 [ [doc] Verify ANTLR Documentation #2501 ](https://github.com/pmd/pmd/issues/2501)
+    * [ ] #2511 [ [doc] Review guides for writing java/xpath rules for correctness with PMD 7 #2511 ](https://github.com/pmd/pmd/issues/2511)
+    * [ ] #3175 [ [doc] Document language module features #3175 ](https://github.com/pmd/pmd/issues/3175)
+    * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
+    * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
+    * [ ] #4319 [ [doc] Document TypeRes API and Symbols API #4319 ](https://github.com/pmd/pmd/issues/4319)
 
 ### Small stuff
 * API / Core
@@ -666,27 +685,18 @@ These are the issues, that should really be done before the PMD 7 release...
     * [ ] #2508 [ [doc] Create a Getting started series to replace the getting-started panel #2508 ](https://github.com/pmd/pmd/issues/2508)
     * [ ] #2509 [ [doc] Create/rework FAQ page #2509 ](https://github.com/pmd/pmd/issues/2509)
     * [ ] #2516 [ [doc] Using the benchmarking feature of PMD #2516 ](https://github.com/pmd/pmd/issues/2516)
-    * [ ] #3123 [ [doc] Differences in rules in pmd 7 vs pmd 6 #3123 ](https://github.com/pmd/pmd/issues/3123)
     * [ ] #4216 [ [plsql] Document DBURI data source possibility #4216 ](https://github.com/pmd/pmd/issues/4216)
     * [ ] #4292 [ [doc] Update Project Documentation #4292 ](https://github.com/pmd/pmd/issues/4292)
     * [ ] #4293 [ [doc] Short project history #4293 ](https://github.com/pmd/pmd/issues/4293)
-    * [ ] #4294 [ [doc] Migration Guide for upgrading PMD 6 --> 7 #4294 ](https://github.com/pmd/pmd/issues/4294)
-    * [ ] #4307 [ Update PMD 7 Logo on various places #4307 ](https://github.com/pmd/pmd/issues/4307)
   * Developer Documentation
     * [ ] #906  [ [doc] Provide step-by-step guides to enhance PMD #906 ](https://github.com/pmd/pmd/issues/906)
-    * [ ] #995  [ [doc] Document API evolution principles as ADR #995 ](https://github.com/pmd/pmd/issues/995)
     * [ ] #2433 [ [doc] Further (java)doc improvements #2433 ](https://github.com/pmd/pmd/issues/2433)
     * [ ] #2492 [ [doc] Promote wiki pages to standard doc pages #2492 ](https://github.com/pmd/pmd/issues/2492)
-    * [ ] #2501 [ [doc] Verify ANTLR Documentation #2501 ](https://github.com/pmd/pmd/issues/2501)
     * [ ] #2510 [ [doc] Rework rule guidelines #2510 ](https://github.com/pmd/pmd/issues/2510)
-    * [ ] #2511 [ [doc] Review guides for writing java/xpath rules for correctness with PMD 7 #2511 ](https://github.com/pmd/pmd/issues/2511)
     * [ ] #2512 [ [doc] Review documentation for features and usage of the designer for correctness with PMD 7 #2512 ](https://github.com/pmd/pmd/issues/2512)
     * [ ] #2517 [ [doc] Provide a high-level overview of PMD's building blocks #2517 ](https://github.com/pmd/pmd/issues/2517)
-    * [ ] #3175 [ [doc] Document language module features #3175 ](https://github.com/pmd/pmd/issues/3175)
-    * [ ] #4303 [ [doc] Document new property framework #4303 ](https://github.com/pmd/pmd/issues/4303)
-    * [ ] #4308 [ [doc] Document XPath API @NoAttribute and @DeprecatedAttribute #4308 ](https://github.com/pmd/pmd/issues/4308)
-    * [ ] #4319 [ [doc] Document TypeRes API and Symbols API #4319 ](https://github.com/pmd/pmd/issues/4319)
     * [ ] #4324 [ [doc] Update roadmap document #4324 ](https://github.com/pmd/pmd/issues/4324)
+    * [ ] #4347 [ [doc] Document usage of checker-qual @Nullable as ADR #4347 ](https://github.com/pmd/pmd/issues/4347)
   * General Doc Improvements
     * [ ] #2503 [ [doc] Integrate plantuml into doc generation #2503 ](https://github.com/pmd/pmd/issues/2503)
     * [ ] #2513 [ [doc] Merge CI integrations into Other tools / integrations #2513 ](https://github.com/pmd/pmd/issues/2513)
@@ -717,10 +727,6 @@ These are the issues, that should really be done before the PMD 7 release...
       * [ ] #2128 [ [apex] Merge NCSS count rules for Apex #2128 ](https://github.com/pmd/pmd/issues/2128)
       * [ ] #2717 [ [apex] Fix False Negatives with Salesforce-specific Dataflow/Multifile #2717 ](https://github.com/pmd/pmd/issues/2717)
   * Java
-    * `in:ast`
-      * [ ] #1307 [ [java] AccessNode API changes #1307 ](https://github.com/pmd/pmd/issues/1307)
-      * [ ] #3751 [ [java] Rename some node types #3751 ](https://github.com/pmd/pmd/issues/3751)
-      * [ ] #4317 [ [java] Some AST nodes should not be TypeNodes #4317 ](https://github.com/pmd/pmd/issues/4317)
     * `in:cli`
       * [ ] #3914 [ [java] Make "unresolved symbol" semantic warnings trace or debug logs #3914 ](https://github.com/pmd/pmd/issues/3914)
     * `in:symbol-table`
@@ -766,10 +772,10 @@ These are the issues, that should really be done before the PMD 7 release...
       * [ ] #3459 [ [java] Rename rule SimplifyConditional #3459 ](https://github.com/pmd/pmd/issues/3459)
       * [ ] #4286 [ [java] Rename rule SwitchStmtsShouldHaveDefault to NonExhaustiveSwitchStatement #4286 ](https://github.com/pmd/pmd/issues/4286)
       * [ ] #4287 [ [java] Rename rule MethodArgumentCouldBeFinal to FormalParameterCouldBeFinal #4287 ](https://github.com/pmd/pmd/issues/4287)
-    * Rule Deprecations - to be done on master...
-      * [ ] #3217 [ [java] Deprecate rule UseVarargs #3217 ](https://github.com/pmd/pmd/issues/3217) - on master
-      * [ ] #3295 [ [java] Deprecate AvoidDeeplyNestedIfStmts #3295 ](https://github.com/pmd/pmd/issues/3295) - on master
-      * [ ] #3741 [ [java] Deprecate UseObjectForClearerAPI #3741 ](https://github.com/pmd/pmd/issues/3741) - on master
+    * Rule Deprecations - to be done on pmd6...
+      * [ ] #3217 [ [java] Deprecate rule UseVarargs #3217 ](https://github.com/pmd/pmd/issues/3217) - on pmd6
+      * [ ] #3295 [ [java] Deprecate AvoidDeeplyNestedIfStmts #3295 ](https://github.com/pmd/pmd/issues/3295) - on pmd6
+      * [ ] #3741 [ [java] Deprecate UseObjectForClearerAPI #3741 ](https://github.com/pmd/pmd/issues/3741) - on pmd6
     * unlabelled
       * [ ] #730  [ [java] Single Line Warnings #730 ](https://github.com/pmd/pmd/issues/730)
       * [ ] #4325 [ [java] Add Javadoc parsing #4325 ](https://github.com/pmd/pmd/issues/4325)
@@ -803,19 +809,14 @@ These are the issues, that should really be done before the PMD 7 release...
 ## Notes
 
 * doc: architecture decision - checker-qual, when to use `@Nullable`, when to use `Optional`.
-  See [Optional vs. Nullable](https://github.com/pmd/pmd/pull/1759) for details.
+  * -> [ [doc] Document usage of checker-qual @Nullable as ADR #4347 ](https://github.com/pmd/pmd/issues/4347)
 * doc: Use [Java Clean Changes](https://github.com/pmd/pmd/wiki/Java_clean_changes)
-* doc: Issue triage documentation (howto)
-  * labels: is:unreproducible, needs-user-input
-  * "I just want a way to identify issues I've looked at and can do nothing about, to avoid rereading them when they're missing a category or something"
-  * Using labels consequently would allow to generate changelogs
-    * E.g. https://github.com/pmd/pmd-github-action/releases/tag/v1.2.1
-    * By https://github.com/github_changelog_generator/github_changelog_generator
-    * There is also https://github.com/release-drafter/release-drafter
-* doc: API evolution (`@InternalApi`, `@Deprecated`, ...)
-
+  * -> [ [doc] Migration Guide for upgrading PMD 6 --> 7 #4294 ](https://github.com/pmd/pmd/issues/4294)
+* doc: Issue triage documentation (howto) -> [ [doc] Update Project Documentation #4292 ](https://github.com/pmd/pmd/issues/4292)
 * check for: `@Experimental`, `@Deprecated`, `@DeprecatedUntil700`
+  * -> [ [core] Cleanup remaining experimental and deprecated API #4349 ](https://github.com/pmd/pmd/issues/4349)
 * maybe move `@InternalApi` into `internal` packages
+  * -> [ [core] Consolidate @InternalApi classes #4348 ](https://github.com/pmd/pmd/issues/4348)
 
 ## Roadmap
 
