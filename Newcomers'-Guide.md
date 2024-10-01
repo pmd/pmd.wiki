@@ -55,15 +55,15 @@ pull requests later for your fix.
 
     Enter this directory with `cd pmd`. The following commands are executed within this directory.
 
-4.  Create a branch for your bug fix based on the "master" branch and directly switch to it:
+4.  Create a branch for your bug fix based on the "main" branch and directly switch to it:
 
     ``` shell
-    $ git checkout -b <branchname> master
+    $ git checkout -b <branchname> main
     ```
 
     Assuming, you are working on issue 123, then you can create a branch called "issue-123".
 
-    _Note:_ It's best practice, to create a separate branch ("topic branch") for the fix and not work on the master branch.
+    _Note:_ It's best practice, to create a separate branch ("topic branch") for the fix and not work on the main branch.
 
 5.  Now work on the fix and make sure, your changes are actually working. Rebuild pmd and run the tests, e.g.
 
@@ -111,7 +111,7 @@ add the label "is:WIP" (work in progress) to the pull request.
 
 Now you need to wait a bit. One of the maintainers or other contributors will have a look at your pull request.
 There are two possible outcomes of the review:
-* The PR is accepted as is and is finally merged into the master branch.
+* The PR is accepted as is and is finally merged into the main branch.
 * The PR is not accepted in the first round and some changes are requested. In that case, you can add additionally commits to your branch and push the branch afterwards. Let the reviewer know, that you have fixed/changed the PR.
 
 While you are waiting for the review, you can also have a look at other PRs and review those. This not only helps the maintainers, it's also another way to learn PMD's code base.
@@ -133,12 +133,12 @@ $ git remote add upstream https://github.com/pmd/pmd
 From now on, whenever you have finished work on a pull request and want to
 start the next, you can update your local fork like this:
 
-We'll first switch back to the master branch and then pull all the changes from
+We'll first switch back to the main branch and then pull all the changes from
 upstream and push it to your fork:
 
 ``` shell
-$ git checkout master
-$ git pull --ff-only upstream master
+$ git checkout main
+$ git pull --ff-only upstream main
 $ git push origin
 ```
 
@@ -147,7 +147,7 @@ where you have write access and "upstream" is the main PMD repository, where you
 only have read access.
 
 _Note:_ The pull command has the option `--ff-only`, which does only a fast-forward-merge
-of the upstream changes. If you have ever committed locally something to your master
+of the upstream changes. If you have ever committed locally something to your main
 branch then the pull command will fail. That's why it is important to always
 work on topic branches.
 
@@ -156,7 +156,7 @@ Continue by creating a new topic branch:
 
 
 ``` shell
-$ git checkout -b <new_branchname> master
+$ git checkout -b <new_branchname> main
 ```
 
 
