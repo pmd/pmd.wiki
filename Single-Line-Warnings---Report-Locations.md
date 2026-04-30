@@ -1,11 +1,22 @@
-* See https://github.com/pmd/pmd/issues/730
-* https://github.com/pmd/pmd/issues/3769
+* See [[java] Single Line Warnings #730](https://github.com/pmd/pmd/issues/730)
+* See [[java] Review reported locations of rules #3769](https://github.com/pmd/pmd/issues/3769)
+
+## Legend
+
+Test case existing: There is a test case, that verifies begin line and end line of a reported violation. The test case is titled "Verify location of violation".
+
+🔴: No test case exists
+🟢: Test case exists and is reviewed for correctness
+🟢❓: Test case exists, but is not reviewed for correctness. It might only cement the status quo, which might be incorrect.
+
+S/M/B - S: reports on single token; M: reports on multiple tokens, but one statement, could span multiple lines; B: reports on multiple statements or entire block, very likely multiple lines.
+
 
 ## Java Progress
 * Total rules: 293
-* Done with #6084: 37 -> 13%
+* Done with [#6084](https://github.com/pmd/pmd/pull/6084): 37 -> 13%
 
-| Rule                                                                                                                                                        | Test case existing | Tackled by #6084 | S/M/B                            |
+| Rule                                                                                                                                                        | Test case existing | Tackled by [#6084](https://github.com/pmd/pmd/pull/6084) | S/M/B                            |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|------------------|----------------------------------|
 | Best Practices                                                                                                                                              |                    |                  |                                  |
 | [AbstractClassWithoutAbstractMethod](https://docs.pmd-code.org/latest/pmd_rules_java_bestpractices.html#abstractclasswithoutabstractmethod)                 | 🔴                 | 🟢               | S (class identifier)             |
